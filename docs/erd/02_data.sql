@@ -1,7 +1,7 @@
 -- 02_data.sql  |  data contoh Scholampia (tugas kelompok P21)
 -- Kelompok 3, kelas E
 --
--- jalanin 01_skema.sql dulu, baru file ini. tabelnya harus masih kosong.
+-- jalanin 01_skema.sql dulu, baru file ini, tabelnya harus masih kosong.
 -- tabel induk diisi duluan biar gak kena error FK (#1452).
 -- kolom password isinya hash bcrypt
 --
@@ -111,16 +111,3 @@ INSERT INTO sesi_mentoring (id_mentoring, id_user, id_penyelenggara, topik_mento
 (3, 6, 3, 'Sosialisasi Tahapan Seleksi Tes Tulis dan Wawancara Djarum Beasiswa Plus', '2026-12-12 10:00:00', 'https://meet.google.com/sch-djarum-02', 'selesai'),
 (4, 6, 1, 'Konsultasi Pemilihan Universitas Tujuan dan LoA Unconditional LPDP', '2026-12-22 14:00:00', NULL, 'menunggu'),
 (5, 5, 2, 'Klinik Persiapan Karya Unggulan dan Bahasa Inggris PILMAPRES 2027', '2026-12-20 13:00:00', NULL, 'dibatalkan');
-
--- cek cepat jumlah baris (blok lalu jalankan kalau mau, hapus tanda -- nya)
--- harusnya: 8, 5, 8, 6, 7, 14, 5, 5, 5, 5
--- SELECT 'user' AS tabel, COUNT(*) AS jumlah FROM `user`
--- UNION ALL SELECT 'paket_langganan', COUNT(*) FROM paket_langganan
--- UNION ALL SELECT 'penyelenggara', COUNT(*) FROM penyelenggara
--- UNION ALL SELECT 'jenjang', COUNT(*) FROM jenjang
--- UNION ALL SELECT 'program', COUNT(*) FROM program
--- UNION ALL SELECT 'program_jenjang', COUNT(*) FROM program_jenjang
--- UNION ALL SELECT 'artikel_edukasi', COUNT(*) FROM artikel_edukasi
--- UNION ALL SELECT 'analisis_risiko', COUNT(*) FROM analisis_risiko
--- UNION ALL SELECT 'transaksi_langganan', COUNT(*) FROM transaksi_langganan
--- UNION ALL SELECT 'sesi_mentoring', COUNT(*) FROM sesi_mentoring;
