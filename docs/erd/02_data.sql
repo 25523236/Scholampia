@@ -3,9 +3,9 @@
 --
 -- jalanin 01_skema.sql dulu, baru file ini. tabelnya harus masih kosong.
 -- tabel induk diisi duluan biar gak kena error FK (#1452).
--- kolom password isinya hash bcrypt, password aslinya jangan ditaruh di repo ya.
+-- kolom password isinya hash bcrypt
 --
--- yang sengaja dikosongin / gak punya pasangan (buat ngetes LEFT JOIN + IS NULL):
+-- yang sengaja dikosongin/gak punya pasangan (buat ngetes LEFT JOIN + IS NULL):
 --   jenjang 6 belum dipakai program mana pun
 --   penyelenggara 4, 5, 8 belum punya sesi mentoring
 --   paket 1 dan 5 belum pernah dibeli
