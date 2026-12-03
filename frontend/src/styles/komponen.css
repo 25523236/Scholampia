@@ -1,0 +1,38 @@
+/* tombol */
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: var(--space-2); padding: 0.6rem 1.25rem; border: 2px solid transparent; border-radius: var(--radius-pill); font: inherit; font-weight: 600; cursor: pointer; }
+.btn-primary { background: var(--c-navy); color: #fff; }
+.btn-primary:hover { background: var(--c-navy-dark); }
+.btn-blue { background: var(--c-blue); color: #fff; }
+.btn-outline { background: transparent; color: var(--c-navy); border-color: var(--c-navy); }
+.btn-block { width: 100%; }
+
+/* badge dan chip */
+.badge { display: inline-block; padding: 0.1rem 0.75rem; border-radius: var(--radius-pill); font-size: 0.75rem; color: #fff; }
+.badge-navy { background: var(--c-navy); }
+.badge-blue { background: var(--c-blue); }
+.badge-green { background: var(--c-green); }
+.badge-gold { background: var(--c-gold); }
+.chip { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 6px; background: var(--c-chip); font-size: 0.75rem; font-weight: 600; }
+
+/* kartu */
+.card { background: var(--c-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-5); }
+
+/* form */
+.input { width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--c-border); border-radius: 12px; font: inherit; background: #fff; }
+
+/* navbar */
+.navbar { background: var(--c-navy); color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.25); position: sticky; top: 0; z-index: 10; }
+.navbar__inner { display: flex; align-items: center; gap: var(--space-5); min-height: var(--nav-h); }
+.navbar__logo { font-weight: 800; letter-spacing: 0.08em; font-size: 1.25rem; }
+.navbar__menu { display: flex; gap: var(--space-5); margin-inline: auto; }
+.navbar__link { padding-block: var(--space-1); border-bottom: 2px solid transparent; }
+.navbar__link.is-active { border-bottom-color: #fff; }
+.navbar__profile { padding: 0.5rem 1.25rem; border-radius: var(--radius-pill); background: rgba(255,255,255,.1); }
+.navbar__toggle { display: none; margin-left: auto; background: none; border: 0; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+/* footer */
+.footer { background: var(--c-navy); color: #fff; margin-top: var(--space-7); padding-block: var(--space-6); }
+.footer__grid { display: grid; gap: var(--space-5); grid-template-columns: 2fr 1fr 1fr 1fr; }
+.footer__title { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin: 0 0 var(--space-2); }
+.footer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-size: 0.9rem; opacity: 0.9; }
+.footer__tagline { font-size: 1.25rem; font-weight: 700; margin: 0 0 var(--space-2); }
