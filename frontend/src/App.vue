@@ -1,11 +1,15 @@
-<script setup></script>
+<script setup>
+import { useRoute } from 'vue-router'
+import TheNavbar from './components/layout/TheNavbar.vue'
+import TheFooter from './components/layout/TheFooter.vue'
+
+const route = useRoute()
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <TheNavbar v-if="!route.meta.blank" />
+  <main class="app-main">
+    <RouterView />
+  </main>
+  <TheFooter v-if="!route.meta.blank" />
 </template>
-
-<style scoped></style>
