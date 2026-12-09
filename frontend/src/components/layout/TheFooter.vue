@@ -1,37 +1,61 @@
 <script setup>
-const jelajahi = [
-    { to: '/beasiswa', label: 'Katalog' },
-    { to: '/edukasi', label: 'Edukasi' },
-    { to: '/mentorship', label: 'Mentoring' },
-    { to: '/cek-keaslian', label: 'Cek Resiko AI' },
-]
+// footer sesuai prototipe baru: tagline, "Tentang Scholampia", dan ikon media sosial.
+import { assetUrl } from '../../utils/format'
+
+// halaman-halaman ini belum ada di prototipe, jadi masih teks biasa (bukan link)
 const tentang = ['Tentang Kami', 'Kontak Kami', 'Privacy Policy', 'Syarat dan Ketentuan']
+
+// href '#' = placeholder. ganti ke akun resmi Scholampia kalau sudah ada
+const sosmed = [
+  { nama: 'WhatsApp', ikon: 'whatsapp.png', href: '#' },
+  { nama: 'TikTok', ikon: 'tiktok.png', href: '#' },
+  { nama: 'Instagram', ikon: 'instagram.png', href: '#' },
+  { nama: 'Facebook', ikon: 'facebook.png', href: '#' },
+]
 </script>
 
 <template>
-<footer class="footer">
+  <footer class="footer">
     <div class="footer__grid container">
-        <div>
+      <div>
         <p class="footer__tagline">Raih peluang, tanpa tertipu</p>
-        <p>Temukan lomba dan beasiswa yang jelas penyelenggaraannya, lengkap dengan timeline dan syaratnya.</p>
+        <p class="footer__teks">Temukan lomba dan beasiswa yang jelas penyelenggaraannya, lengkap dengan timeline dan syaratnya.</p>
         <small>©2026</small>
-    </div>
-    <div>
-        <h3 class="footer__title">Jelajahi</h3>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Tentang Scholampia</h2>
         <ul class="footer__list">
-            <li v-for="l in jelajahi" :key="l.to"><RouterLink :to="l.to">{{ l.label }}</RouterLink></li>
+          <li v-for="t in tentang" :key="t">{{ t }}</li>
         </ul>
-    </div>
-    <div>
-        <h3 class="footer__title">Tentang Scholampia</h3>
-        <ul class="footer__list">
-            <li v-for="t in tentang" :key="t">{{ t }}</li>
+      </div>
+
+      <div class="footer__ikuti">
+        <h2 class="footer__title">Ikuti Kami</h2>
+        <p class="footer__kecil">Informasi lomba dan beasiswa terbaru</p>
+        <ul class="footer__sosmed">
+          <li v-for="s in sosmed" :key="s.nama">
+            <a :href="s.href" :aria-label="s.nama"><img :src="assetUrl('assets/img/brand/' + s.ikon)" alt="" width="44" height="43" /></a>
+          </li>
         </ul>
+      </div>
     </div>
-    <div>
-        <h3 class="footer__title">Ikuti Kami</h3>
-        <p>Info lomba dan beasiswa terbaru.</p>
-    </div>
-    </div>
-    </footer>
+  </footer>
 </template>
+
+<style scoped>
+.footer { margin-top: var(--space-7); padding-block: var(--space-6); background: var(--c-navy); color: #fff; }
+.footer__grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+.footer__tagline { margin: 0 0 var(--space-2); font-size: 1.25rem; font-weight: 700; }
+.footer__teks { margin: 0 0 var(--space-3); max-width: 38ch; }
+.footer__title { margin: 0 0 var(--space-2); font-size: 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.footer__list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: 0.9rem; opacity: 0.9; }
+.footer__kecil { margin: 0 0 var(--space-3); font-size: 0.9rem; opacity: 0.9; }
+.footer__sosmed { display: grid; grid-template-columns: repeat(4, 44px); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+
+@media (min-width: 760px) {
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+  .footer__ikuti { text-align: center; }
+  .footer__sosmed { grid-template-columns: repeat(2, 44px); justify-content: center; }
+}
+</style>

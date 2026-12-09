@@ -1,3 +1,5 @@
+/* hal-hal kecil soal aksesibilitas: outline fokus, warna seleksi teks,
+   dan matiin animasi buat orang yang minta "reduce motion" di sistemnya */
 :focus-visible { outline: 3px solid var(--c-blue); outline-offset: 2px; }
 ::selection { background: var(--c-blue); color: #fff; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -1,0 +1,140 @@
+[
+  {
+    "id": 1,
+    "nama": "Lembaga Pengelola Dana Pendidikan (LPDP)",
+    "jenis": "lembaga_resmi",
+    "email": "bantuan.lpdp@kemenkeu.go.id",
+    "kontak": "1500652",
+    "website": "https://lpdp.kemenkeu.go.id",
+    "sosmed": null,
+    "foto": "assets/img/mentor/lpdp.png",
+    "riwayat": "Penyelenggara resmi beasiswa magister dan doktoral Kementerian Keuangan RI.",
+    "statusVerifikasi": "terverifikasi",
+    "peran": "penyelenggara-beasiswa",
+    "keahlian": "Persyaratan dan tahapan seleksi beasiswa LPDP",
+    "programIds": [1],
+    "jadwal": [
+      { "id": 4, "topik": "Konsultasi Pemilihan Universitas Tujuan dan LoA Unconditional LPDP", "waktu": "2026-12-22 14:00:00", "tautan": null, "status": "menunggu" }
+    ]
+  },
+  {
+    "id": 2,
+    "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemdiktisaintek)",
+    "jenis": "lembaga_resmi",
+    "email": "puspresnas@kemdikbud.go.id",
+    "kontak": "021-5703303",
+    "website": "https://pusatprestasinasional.kemdikbud.go.id",
+    "sosmed": null,
+    "foto": "assets/img/mentor/kemdikti.png",
+    "riwayat": "Penyelenggara resmi kompetisi nasional mahasiswa seperti GEMASTIK, PKM, dan PILMAPRES.",
+    "statusVerifikasi": "terverifikasi",
+    "peran": "penyelenggara-lomba",
+    "keahlian": "Mekanisme dan penilaian kompetisi nasional mahasiswa",
+    "programIds": [4, 5, 6],
+    "jadwal": [
+      { "id": 5, "topik": "Klinik Persiapan Karya Unggulan dan Bahasa Inggris PILMAPRES 2027", "waktu": "2026-12-20 13:00:00", "tautan": null, "status": "dibatalkan" }
+    ]
+  },
+  {
+    "id": 3,
+    "nama": "Djarum Foundation",
+    "jenis": "lembaga_resmi",
+    "email": "info@djarumbeasiswaplus.org",
+    "kontak": "021-53653555",
+    "website": "https://djarumbeasiswaplus.org",
+    "sosmed": null,
+    "foto": "assets/img/mentor/djarum.png",
+    "riwayat": "Penyelenggara program Djarum Beasiswa Plus beserta pelatihan soft skills bagi mahasiswa S1/D4.",
+    "statusVerifikasi": "terverifikasi",
+    "peran": "penyelenggara-beasiswa",
+    "keahlian": "Tahapan seleksi tes tulis dan wawancara Djarum Beasiswa Plus",
+    "programIds": [2],
+    "jadwal": [
+      { "id": 3, "topik": "Sosialisasi Tahapan Seleksi Tes Tulis dan Wawancara Djarum Beasiswa Plus", "waktu": "2026-12-12 10:00:00", "tautan": "https://meet.google.com/sch-djarum-02", "status": "selesai" }
+    ]
+  },
+  {
+    "id": 4,
+    "nama": "Bank Indonesia Institute",
+    "jenis": "lembaga_resmi",
+    "email": "bicara@bi.go.id",
+    "kontak": "131",
+    "website": "https://www.bi.go.id",
+    "sosmed": null,
+    "foto": "assets/img/mentor/bi.png",
+    "riwayat": "Penyelenggara Beasiswa Bank Indonesia dan komunitas Generasi Baru Indonesia (GenBI).",
+    "statusVerifikasi": "terverifikasi",
+    "peran": "penyelenggara-beasiswa",
+    "keahlian": "Persyaratan Beasiswa Bank Indonesia dan komunitas GenBI",
+    "programIds": [3],
+    "jadwal": []
+  },
+  {
+    "id": 5,
+    "nama": "Kompas Gramedia",
+    "jenis": "lembaga_resmi",
+    "email": "corporate@kompasgramedia.com",
+    "kontak": "021-53677834",
+    "website": "https://www.kompasgramedia.com",
+    "sosmed": null,
+    "foto": null,
+    "riwayat": "Penyelenggara berbagai kompetisi jurnalistik, esai nasional, dan inovasi digital mahasiswa.",
+    "statusVerifikasi": "menunggu",
+    "peran": "penyelenggara-lomba",
+    "keahlian": "",
+    "programIds": [7],
+    "jadwal": []
+  },
+  {
+    "id": 6,
+    "nama": "Aulia Rahma Sari, S.Kom., M.Sc.",
+    "jenis": "alumni_pemenang",
+    "email": null,
+    "kontak": null,
+    "website": null,
+    "sosmed": null,
+    "foto": "assets/img/mentor/aulia.jpg",
+    "riwayat": "Awardee Beasiswa LPDP Reguler Luar Negeri (University of Manchester) & Juara 2 GEMASTIK UX Design.",
+    "statusVerifikasi": "terverifikasi",
+    "peran": "alumni-beasiswa",
+    "keahlian": "Esai kontribusi, persiapan wawancara LPDP",
+    "programIds": [1],
+    "jadwal": [
+      { "id": 1, "topik": "Bedah Esai Kontribusi dan Persiapan Wawancara Beasiswa LPDP", "waktu": "2026-12-15 19:30:00", "tautan": "https://meet.google.com/sch-lpdp-001", "status": "terjadwal" }
+    ]
+  },
+  {
+    "id": 7,
+    "nama": "Muhammad Farhan Hakim, S.T.",
+    "jenis": "alumni_pemenang",
+    "email": null,
+    "kontak": null,
+    "website": null,
+    "sosmed": null,
+    "foto": "assets/img/mentor/farhan.jpg",
+    "riwayat": "Beswan Djarum Angkatan 39 & Peraih Medali Emas PIMNAS Bidang Karsa Cipta.",
+    "statusVerifikasi": "terverifikasi",
+    "peran": "pemenang-lomba",
+    "keahlian": "Proposal kompetisi, manajemen tim lomba",
+    "programIds": [2, 4],
+    "jadwal": [
+      { "id": 2, "topik": "Strategi Penyusunan Proposal GEMASTIK dan Manajemen Tim Lomba", "waktu": "2026-12-18 16:00:00", "tautan": "https://zoom.us/j/98123456701", "status": "terjadwal" }
+    ]
+  },
+  {
+    "id": 8,
+    "nama": "Clarissa Putri Wijaya, S.E.",
+    "jenis": "alumni_pemenang",
+    "email": null,
+    "kontak": null,
+    "website": null,
+    "sosmed": null,
+    "foto": null,
+    "riwayat": "Penerima Beasiswa Bank Indonesia & Finalis Mahasiswa Berprestasi Nasional.",
+    "statusVerifikasi": "menunggu",
+    "peran": "alumni-beasiswa",
+    "keahlian": "",
+    "programIds": [3],
+    "jadwal": []
+  }
+]

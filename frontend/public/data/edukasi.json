@@ -1,0 +1,47 @@
+{
+  "ciri": [
+    { "id": 1, "judul": "Pungutan biaya ilegal", "isi": "Pendaftaran gratis tiba-tiba meminta biaya administrasi atau transfer ke rekening pribadi." },
+    { "id": 2, "judul": "Sertifikat berbayar", "isi": "Kewajiban membayar hanya untuk mengklaim sertifikat atau piagam." },
+    { "id": 3, "judul": "Pemenang tidak wajar", "isi": "Jumlah pemenang terlalu banyak, atau pemenang adalah orang dalam atau fiktif." },
+    { "id": 4, "judul": "Mengejar engagement", "isi": "Syarat wajib follow, like, dan share secara berlebihan demi menambah pengikut." },
+    { "id": 5, "judul": "Penyelenggara tidak jelas", "isi": "Tidak ada profil, kontak resmi, atau rekam jejak yang bisa dicek." },
+    { "id": 6, "judul": "Data pribadi berlebihan", "isi": "Diminta PIN, kata sandi, kode OTP, atau dokumen identitas lewat tautan yang tidak jelas." }
+  ],
+  "checklist": [
+    "Penyelenggara punya profil dan kontak resmi",
+    "Pendaftaran tidak memungut biaya yang tidak jelas",
+    "Jumlah dan cara penentuan pemenang masuk akal"
+  ],
+  "banding": {
+    "judul": "Poster Asli vs Poster Palsu",
+    "asli": {
+      "gambar": "assets/img/edukasi/poster-asli.png",
+      "alt": "Contoh poster beasiswa asli dengan logo lembaga, kriteria jelas, dan kanal resmi",
+      "label": "Terverifikasi",
+      "poin": [
+        "Biaya: 100% gratis dan tidak pernah meminta biaya sepeser pun selama proses seleksi.",
+        "Situs Web: Informasi resmi hanya diakses melalui situs web resmi lembaga, kampus, atau pemerintah (misalnya menggunakan domain .go.id, .or.id, atau .ac.id).",
+        "Proses Seleksi: Memiliki kriteria dan tahapan seleksi yang terbuka, jelas, serta transparan (seperti persyaratan nilai/IPK minimal, seleksi berkas, tes, dan wawancara).",
+        "Kontak & Pengirim: Menggunakan saluran komunikasi dan kontak resmi terverifikasi milik lembaga."
+      ]
+    },
+    "palsu": {
+      "gambar": "assets/img/edukasi/poster-palsu.png",
+      "alt": "Contoh poster beasiswa palsu dengan janji pasti lolos dan permintaan biaya administrasi",
+      "label": "Palsu",
+      "poin": [
+        "Biaya: Meminta uang transfer, biaya administrasi, registrasi, atau jaminan di awal pendaftaran.",
+        "Situs Web: Menggunakan blog gratisan (seperti .blogspot atau .wordpress), tautan singkat (seperti bit.ly), atau mengarahkan langsung ke WhatsApp pribadi.",
+        "Proses Seleksi: Memberikan janji manis \"100% dijamin lolos\" tanpa adanya seleksi ketat atau kualifikasi yang jelas.",
+        "Keamanan Data: Meminta data pribadi sensitif seperti PIN, password, atau nomor rekening pribadi."
+      ]
+    }
+  },
+  "artikel": [
+    { "id": 1, "judul": "Waspada Modus Tebus Sertifikat Berbayar Setelah Pengumuman Lomba", "kategori": "Modus Penipuan Lomba", "tanggal": "2026-12-02" },
+    { "id": 2, "judul": "Cara Mengecek Keaslian Domain dan Verifikasi Kontak Penyelenggara Beasiswa", "kategori": "Panduan Verifikasi", "tanggal": "2026-12-04" },
+    { "id": 3, "judul": "Mengenal Ciri Engagement Farming pada Poster Lomba di Media Sosial", "kategori": "Literasi Digital", "tanggal": "2026-12-06" },
+    { "id": 4, "judul": "Data Pribadi yang Tidak Boleh Diberikan Saat Mendaftar Beasiswa", "kategori": "Keamanan Data Pribadi", "tanggal": "2026-12-08" },
+    { "id": 5, "judul": "Checklist 5 Langkah Verifikasi Mandiri Sebelum Membayar Biaya Lomba", "kategori": "Panduan Verifikasi", "tanggal": "2026-12-10" }
+  ]
+}
