@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Foto belum tersedia">
+  <circle cx="60" cy="60" r="56" fill="#fff" stroke="#003654" stroke-width="8"/>
+  <circle cx="60" cy="46" r="18" fill="#003654"/>
+  <path d="M24 98c4-20 20-28 36-28s32 8 36 28c-10 10-22 14-36 14s-26-4-36-14z" fill="#003654"/>
+</svg>

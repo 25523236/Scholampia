@@ -1,35 +1,49 @@
+/* design token scholampia.
+   semua warna, jarak, dan ukuran dikumpulin di sini biar kalau mau ganti cukup satu tempat.
+   warna diambil langsung dari prototipe (pakai color picker), kecuali emas yang
+   digelapin dikit (#b58b02 -> #8f6c00) supaya tulisan putih di atasnya tetap kebaca (kontras >= 4.5). */
 :root {
-    --c-navy: #003553;
-    --c-navy-dark: #00263b;
-    --c-blue: #0d77b5;
-    --c-green: #2e8b2e;
-    --c-green-soft: #a8d8b0;
-    --c-gold: #c9a227;
-    --c-red: #c0392b;
-    --c-red-soft: #f2a6a6;
-    --c-yellow-soft: #fbe08a;
-    --c-bg: #f7f7f7;
-    --c-card: #ffffff;
-    --c-text: #111827;
-    --c-muted: #5b6670;
-    --c-border: #d9dee3;
-    --c-chip: #dcdfe3;
-    
-    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Playfair Display', Georgia, serif;
+  /* warna utama */
+  --c-navy: #003654;
+  --c-navy-dark: #00263b;
+  --c-blue: #0b73ae;
+  --c-green: #25872d;
+  --c-gold: #8f6c00;
 
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.5rem;
-    --space-6: 2rem;
-    --space-7: 3rem;
+  /* warna status (hasil cek risiko, status pembayaran, dll) */
+  --c-green-soft: #a2d6b3;
+  --c-red: #bf0a0a;
+  --c-red-soft: #ec9fa0;
+  --c-yellow: #fbc000;
+  --c-yellow-soft: #fde187;
+  --c-ok: #00b80f;
 
-    --radius-card: 16px;
-    --radius-pill: 999px;
-    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.18);
+  /* netral */
+  --c-bg: #f7f7f7;
+  --c-card: #ffffff;
+  --c-text: #111827;
+  --c-muted: #5b6670;
+  --c-border: #d9dee3;
+  --c-chip: #d9d9d9;
 
-    --container: 1200px;
-    --nav-h: 72px;
+  /* font: Inter buat teks biasa, Playfair buat judul besar di dashboard */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  /* jarak (skala 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-card: 16px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.18);
+
+  --container: 1200px;
+  --nav-h: 72px;
 }

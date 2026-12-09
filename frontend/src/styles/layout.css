@@ -1,17 +1,31 @@
+/* reset kecil + kerangka halaman (container, grid kartu, layout filter).
+   ditulis mobile-first: default-nya layar kecil, layar besar diatur di responsif.css */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-body); color: var(--c-text); background: var(--c-bg); line-height: 1.5; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
+h1, h2, h3 { line-height: 1.25; }
+
+/* #app dibuat flex kolom supaya footer selalu nempel di bawah walau konten pendek */
 #app { min-height: 100vh; display: flex; flex-direction: column; }
 .app-main { flex: 1; }
 
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--space-4); }
 .page { padding-block: var(--space-6); }
-.page-title { font-size: 2rem; font-weight: 700; margin: 0 0 var(--space-2); }
+.page-title { font-size: 1.75rem; font-weight: 800; margin: 0 0 var(--space-2); }
 .page-sub { margin: 0 0 var(--space-5); color: var(--c-muted); }
+.section-title { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin: var(--space-6) 0 var(--space-4); }
+.section-head a { color: var(--c-blue); font-weight: 600; font-size: 0.9rem; }
 
-/* daftar kartu: otomatis 1 / 2 / 3 kolom */
-.grid-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+/* daftar kartu: jumlah kolom nyesuain lebar layar sendiri (1 / 2 / 3 kolom) */
+.grid-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 
-/* sidebar filter + konten */
+/* sidebar filter + konten: 1 kolom di hp, 2 kolom di desktop (diatur di responsif.css) */
 .layout-filter { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+
+/* dua kartu sejajar (detail program, mentor, pembayaran, cek keaslian) */
+.two-col { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+.stack { display: grid; gap: var(--space-5); align-content: start; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

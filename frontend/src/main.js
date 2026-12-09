@@ -1,3 +1,5 @@
+// titik masuk aplikasi: bikin app Vue, pasang router, lalu tempel ke <div id="app"> di index.html.
+// urutan import CSS penting: token dulu (isi variabel), baru file lain yang memakainya.
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
