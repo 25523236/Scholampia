@@ -25,7 +25,7 @@ Maraknya penyelenggaraan beasiswa dan perlombaan palsu/bodong yang bertujuan mer
 
 ## 4. Anggota Kelompok
 Anggota Kelompok 3 
-1. Assyifa Nur Fauziyah Jaelani (25523200) -- Project Manager
-2. Diah Putri Pertiwi (25523236)
-3. Firstly Javierrazel Hermawan (25523158)
-4. Hafidz Afrian (25523142)
+1. Assyifa Nur Fauziyah Jaelani (25523200) -- Project Manager & Full Stack Developer
+2. Diah Putri Pertiwi (25523236) -- Back End Developer
+3. Firstly Javierrazel Hermawan (25523158) -- UI/UX Designer & Back End Developer
+4. Hafidz Afrian (25523142) -- Back End Developer
