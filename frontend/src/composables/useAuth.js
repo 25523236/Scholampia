@@ -63,24 +63,65 @@ export function useAuth() {
 
   const paketAktifId = computed(() => (isPremium.value ? state.user.paketId : 1))
 
-  function masuk(email, sandi) {
-    const akun = semuaAkun().find((a) => a.email === email.trim().toLowerCase())
-    if (!akun) return { ok: false, pesan: 'Email belum terdaftar.' }
-    if (sandi.length < 6) return { ok: false, pesan: 'Kata sandi minimal 6 karakter.' }
-    // akun buatan sendiri: sandinya dicek beneran. akun demo: bebas (minimal 6 karakter)
-    if (akun.sandi && akun.sandi !== sandi) return { ok: false, pesan: 'Kata sandi salah.' }
-    simpanUser(akun)
-    return { ok: true }
+  async function masuk(email, sandi) {
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost/scholampia/backend/api'
+    try {
+      const res = await fetch(`${apiUrl}/login.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password: sandi }),
+      })
+      const data = await res.json()
+
+      if (!res.ok || data.status !== 'ok') {
+        return { ok: false, pesan: data.pesan || 'Gagal masuk.' }
+      }
+
+      // Sesuaikan format field dari DB agar kompatibel dengan isPremium / paketAktifId di Vue
+      const u = data.user
+      const isPrem = u.status_langganan === 'Premium aktif'
+      simpanUser({
+        ...u,
+        paketId: isPrem ? 3 : 1,
+        paketBerakhir: u.berakhir_langganan || null,
+      })
+
+      return { ok: true }
+    } catch {
+      return { ok: false, pesan: 'Tidak dapat terhubung ke server backend.' }
+    }
   }
 
-  function daftar({ nama, email, jenjang, sandi }) {
-    const emailRapi = email.trim().toLowerCase()
-    if (semuaAkun().some((a) => a.email === emailRapi)) return { ok: false, pesan: 'Email sudah terdaftar.' }
-    // !! sandi disimpan polos di localStorage cuma buat simulasi. di backend nanti pakai password_hash()
-    const akunBaru = { email: emailRapi, nama: nama.trim(), jenjang, sandi, paketId: 1, paketBerakhir: null }
-    tulis(KUNCI_AKUN, [...baca(KUNCI_AKUN, []), akunBaru])
-    simpanUser(akunBaru)
-    return { ok: true }
+  async function daftar({ nama, email, jenjang, sandi }) {
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost/scholampia/backend/api'
+    try {
+      const res = await fetch(`${apiUrl}/register.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nama: nama.trim(),
+          email: email.trim().toLowerCase(),
+          jenjang,
+          password: sandi,
+        }),
+      })
+      const data = await res.json()
+
+      if (!res.ok || data.status !== 'ok') {
+        return { ok: false, pesan: data.pesan || 'Gagal mendaftar.' }
+      }
+
+      const u = data.user
+      simpanUser({
+        ...u,
+        paketId: 1,
+        paketBerakhir: null,
+      })
+
+      return { ok: true }
+    } catch {
+      return { ok: false, pesan: 'Tidak dapat terhubung ke server backend.' }
+    }
   }
 
   function keluar() {

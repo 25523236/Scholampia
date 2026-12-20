@@ -13,7 +13,7 @@ function koneksi(): PDO
     $host = getenv('DB_HOST') ?: '127.0.0.1';
     $port = getenv('DB_PORT') ?: '3306';
     $user = getenv('DB_USER') ?: 'root';
-    $pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : 'root';
+    $pass = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
     $nama = 'scholampia';
 
     $pdo = new PDO("mysql:host=$host;port=$port;dbname=$nama;charset=utf8mb4", $user, $pass, [

@@ -16,9 +16,10 @@ const form = reactive({ email: '', sandi: '' })
 const error = ref('')
 const modalLupa = ref(false)
 
-function kirim() {
+async function kirim() {
   if (!form.email.trim() || !form.sandi) return (error.value = 'Email dan kata sandi wajib diisi.')
-  const hasil = masuk(form.email, form.sandi)
+  error.value = ''
+  const hasil = await masuk(form.email, form.sandi)
   if (!hasil.ok) return (error.value = hasil.pesan)
   router.push(route.query.redirect || '/')
 }
@@ -41,8 +42,6 @@ function kirim() {
       <button type="submit" class="btn btn-primary btn-block">Masuk</button>
     </form>
     <p class="ganti">Belum punya akun? <RouterLink to="/daftar" class="link">Daftar sekarang</RouterLink></p>
-    <p class="hint-text">Mode contoh (belum ada backend): coba gratis@scholampia.id atau premium@scholampia.id, kata sandi bebas minimal 6 karakter.</p>
-
     <ForgotPasswordModal :open="modalLupa" @close="modalLupa = false" />
   </AuthSplitLayout>
 </template>

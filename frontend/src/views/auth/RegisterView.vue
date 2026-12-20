@@ -26,11 +26,11 @@ function validasi() {
   return e
 }
 
-function kirim() {
+async function kirim() {
   galat.value = validasi()
   galatUmum.value = ''
   if (Object.keys(galat.value).length) return
-  const hasil = daftar(form) // form.sandi ikut dikirim (sementara disimpan di browser, lihat useAuth)
+  const hasil = await daftar(form)
   if (!hasil.ok) return (galatUmum.value = hasil.pesan)
   router.push('/')
 }

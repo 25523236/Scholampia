@@ -69,7 +69,7 @@ const PILL_LEVEL = { rendah: 'pill-aman', sedang: 'pill-waspada', tinggi: 'pill-
 </script>
 
 <template>
-  <section class="container page">
+  <section v-if="user" class="container page">
     <button type="button" class="link link-back balik" @click="router.back()">← Kembali</button>
     <h1 class="page-title">Profil</h1>
     <p class="page-sub">Kelola data diri</p>
