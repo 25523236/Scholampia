@@ -18,7 +18,7 @@ CREATE TABLE penyelenggara (
   deskripsi TEXT NULL,
   website VARCHAR(255) NULL,
   email_resmi VARCHAR(150) NULL,            -- boleh kosong: banyak lembaga tidak mempublikasikan email
-  telepon VARCHAR(60) NULL,
+  telepon VARCHAR(255) NULL,
   instagram VARCHAR(80) NULL,
   alamat VARCHAR(255) NULL,
   logo VARCHAR(200) NULL,
@@ -54,9 +54,9 @@ CREATE TABLE program (
   kontak_website VARCHAR(255) NULL,
   kontak_email VARCHAR(150) NULL,
   kontak_instagram VARCHAR(80) NULL,
-  kontak_telepon VARCHAR(80) NULL,
+  kontak_telepon VARCHAR(255) NULL,
   kontak_alamat VARCHAR(255) NULL,
-  sumber VARCHAR(255) NULL,
+  sumber TEXT NULL,
   tanggal_cek DATE NULL,
   status_verifikasi ENUM('menunggu','terverifikasi','ditolak') NOT NULL DEFAULT 'menunggu',
   FOREIGN KEY (id_penyelenggara) REFERENCES penyelenggara(id_penyelenggara)
