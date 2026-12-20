@@ -45,7 +45,7 @@ const pill = computed(() => ({ rendah: 'pill-aman', sedang: 'pill-waspada', ting
       </g>
       <circle cx="100" cy="100" r="9" fill="#111" />
     </svg>
-    <p class="gauge__skor">{{ skor }}</p>
+    <p class="gauge__skor">{{ skor }}%</p>
     <span class="pill gauge__level" :class="pill">{{ labelLevel }}</span>
   </div>
 </template>

@@ -4,6 +4,7 @@
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '../../composables/useAuth'
+import PasswordInput from '../../components/ui/PasswordInput.vue'
 import AuthSplitLayout from '../../components/auth/AuthSplitLayout.vue'
 import ForgotPasswordModal from '../../components/auth/ForgotPasswordModal.vue'
 
@@ -33,7 +34,7 @@ function kirim() {
       </div>
       <div class="field">
         <label class="label" for="l-sandi">Kata sandi</label>
-        <input id="l-sandi" v-model="form.sandi" class="input" type="password" autocomplete="current-password" />
+        <PasswordInput id="l-sandi" v-model="form.sandi" autocomplete="current-password" />
       </div>
       <button type="button" class="link lupa" @click="modalLupa = true">Lupa kata sandi?</button>
       <p v-if="error" class="error-text" role="alert">{{ error }}</p>

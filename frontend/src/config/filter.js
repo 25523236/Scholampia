@@ -9,6 +9,18 @@ import { statusProgram } from '../utils/program'
 const punyaJenjang = (daftar) => (p) => p.jenjang.some((j) => daftar.includes(j))
 const status = (...yangBoleh) => (p) => yangBoleh.includes(statusProgram(p))
 
+// opsi status dipakai bareng beasiswa dan lomba (permintaan revisi: ada "Sudah ditutup" di keduanya)
+const GRUP_STATUS = {
+  key: 'status',
+  label: 'Status',
+  opsi: [
+    { value: 'akan', label: 'Akan dibuka', cocok: status('akan-dibuka') },
+    { value: 'dibuka', label: 'Pendaftaran dibuka', cocok: status('dibuka', 'segera-tutup') },
+    { value: 'segera', label: 'Segera ditutup', cocok: status('segera-tutup') },
+    { value: 'tutup', label: 'Sudah ditutup', cocok: status('selesai') },
+  ],
+}
+
 const GRUP_JENJANG_BEASISWA = {
   key: 'jenjang',
   label: 'Jenjang',
@@ -30,16 +42,7 @@ export const FILTER_BEASISWA = [
     ],
   },
   GRUP_JENJANG_BEASISWA,
-  {
-    key: 'status',
-    label: 'Status',
-    opsi: [
-      // "akan dibuka" tidak ada di prototipe, ditambah supaya program yang belum mulai tetap bisa dicari
-      { value: 'akan', label: 'Akan dibuka', cocok: status('akan-dibuka') },
-      { value: 'dibuka', label: 'Pendaftaran dibuka', cocok: status('dibuka', 'segera-tutup') },
-      { value: 'segera', label: 'Segera ditutup', cocok: status('segera-tutup') },
-    ],
-  },
+  GRUP_STATUS,
 ]
 
 export const FILTER_LOMBA = [
@@ -58,9 +61,9 @@ export const FILTER_LOMBA = [
     key: 'jenjang',
     label: 'Jenjang',
     opsi: [
-      { value: 'sma', label: 'SMA/SMK', cocok: punyaJenjang(['SMA/SMK']) },
-      { value: 'mahasiswa', label: 'Mahasiswa', cocok: punyaJenjang(['D3', 'D4/S1', 'S2', 'S3']) },
-      { value: 'umum', label: 'Umum', cocok: punyaJenjang(['Fresh Graduate']) },
+      { value: 'sekolah', label: 'SD / SMP / SMA', cocok: punyaJenjang(['SD', 'SMP', 'SMA/SMK']) },
+      { value: 'mahasiswa', label: 'Mahasiswa', cocok: punyaJenjang(['D2/D3', 'S1', 'S2', 'S3']) },
+      { value: 'umum', label: 'Umum / Fresh Graduate', cocok: punyaJenjang(['Fresh Graduate']) },
     ],
   },
   {
@@ -69,8 +72,10 @@ export const FILTER_LOMBA = [
     opsi: [
       { value: 'gratis', label: 'Gratis', cocok: (p) => p.biaya === 0 },
       { value: 'berbayar', label: 'Berbayar', cocok: (p) => p.biaya > 0 },
+      { value: 'belum', label: 'Belum dicantumkan', cocok: (p) => p.biaya === null },
     ],
   },
+  GRUP_STATUS,
 ]
 
 export const FILTER_PER_KATEGORI = { beasiswa: FILTER_BEASISWA, lomba: FILTER_LOMBA }

@@ -64,14 +64,19 @@ const ringkasan = computed(() => {
           <ul class="profil__peran">
             <li v-for="r in mentor.peran" :key="r">{{ PERAN[r].profil }}</li>
           </ul>
+          <p v-if="mentor.kampus" class="profil__kampus">{{ mentor.kampus }}</p>
           <h2 class="profil__sub">Riwayat singkat pencapaian</h2>
-          <p class="profil__riwayat">{{ mentor.riwayat }}</p>
+          <p class="profil__riwayat">{{ mentor.bio || mentor.riwayat }}</p>
+          <ul v-if="mentor.riwayatList?.length" class="capaian">
+            <li v-for="(r, i) in mentor.riwayatList" :key="i"><strong>{{ r.tahun }}</strong> {{ r.nama }} <span class="capaian__hasil">{{ r.hasil }}</span></li>
+          </ul>
+          <p v-if="mentor.keahlian" class="profil__keahlian"><strong>Keahlian:</strong> {{ mentor.keahlian }}</p>
           <p class="profil__ringkasan">{{ ringkasan }}</p>
         </section>
 
         <div class="stack">
           <ProgramBimbingList :bimbingan="mentor.bimbingan" :aktif-id="kelasId" @pilih="kelasId = $event" />
-          <MateriKelas :program-judul="kelas?.judul ?? ''" />
+          <MateriKelas :program-judul="kelas?.judul ?? ''" :materi="kelas?.materiKelas" />
 
           <!-- id="jadwal" dipakai buat scroll otomatis dari tombol "Lihat jadwal" -->
           <section id="jadwal" class="card">
@@ -93,6 +98,10 @@ const ringkasan = computed(() => {
 .profil__peran { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: 0.8rem; font-weight: 700; }
 .profil__sub { margin: var(--space-3) 0 0; font-size: 1.05rem; }
 .profil__riwayat { margin: 0; color: var(--c-muted); }
+.profil__kampus { margin: 0; font-size: 0.85rem; color: var(--c-muted); }
+.profil__keahlian { margin: 0; font-size: 0.85rem; }
+.capaian { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.capaian__hasil { margin-left: var(--space-1); padding: 0 0.5rem; font-size: 0.7rem; font-weight: 700; background: var(--c-soft-blue); border-radius: var(--radius-pill); }
 .profil__ringkasan { margin: var(--space-2) 0 0; font-weight: 600; }
 /* kartu jadwal ketutup navbar yang nempel kalau di-scroll, jadi dikasih jarak atas */
 #jadwal { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }

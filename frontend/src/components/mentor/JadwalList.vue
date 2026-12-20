@@ -1,7 +1,8 @@
 <script setup>
 // daftar jadwal bimbingan satu mentor (bisa dari beberapa program, tiap baris ada chip programnya).
-// link sesi (Zoom/Meet) cuma bisa dibuka user premium; user biasa dapat ajakan berlangganan di bawah daftar.
-import { formatTanggalJam } from '../../utils/format'
+// semua jam di sini WIB. link sesi (Zoom/Meet) cuma bisa dibuka user premium;
+// user biasa dapat ajakan berlangganan di bawah daftar.
+import { formatRentangJam } from '../../utils/format'
 import { LABEL_STATUS_SESI } from '../../config/label'
 
 defineProps({
@@ -10,7 +11,9 @@ defineProps({
 })
 
 // status sesi -> warna pill (kelas pill ada di komponen.css)
-const WARNA = { terjadwal: 'pill-aman', menunggu: 'pill-waspada', selesai: 'pill-netral', dibatalkan: 'pill-bahaya' }
+const WARNA = { tersedia: 'pill-aman', terjadwal: 'pill-aman', menunggu: 'pill-waspada', penuh: 'pill-waspada', selesai: 'pill-netral', dibatalkan: 'pill-bahaya' }
+// tombol gabung cuma buat sesi yang masih bisa diikuti
+const bisaGabung = (s) => ['tersedia', 'terjadwal'].includes(s.status) && s.tautan
 </script>
 
 <template>
@@ -20,16 +23,16 @@ const WARNA = { terjadwal: 'pill-aman', menunggu: 'pill-waspada', selesai: 'pill
       <li v-for="s in jadwal" :key="s.id" class="jadwal__baris">
         <div>
           <p class="jadwal__atas">
-            <span class="jadwal__waktu">{{ formatTanggalJam(s.waktu) }}</span>
+            <span class="jadwal__waktu">{{ formatRentangJam(s.waktu, s.selesai) }}</span>
             <span v-if="s.program" class="jadwal__program">{{ s.program.judul }}</span>
           </p>
           <p class="jadwal__topik">{{ s.topik }}</p>
+          <p v-if="s.kuota" class="jadwal__kuota">Terisi {{ s.terisi }} dari {{ s.kuota }} kursi</p>
         </div>
         <div class="jadwal__aksi">
           <span class="pill" :class="WARNA[s.status]">{{ LABEL_STATUS_SESI[s.status] }}</span>
-          <!-- tombol gabung cuma buat premium dan cuma kalau sesinya terjadwal + linknya sudah ada -->
           <a
-            v-if="premium && s.status === 'terjadwal' && s.tautan"
+            v-if="premium && bisaGabung(s)"
             class="btn btn-primary"
             :href="s.tautan"
             target="_blank"
@@ -53,6 +56,7 @@ const WARNA = { terjadwal: 'pill-aman', menunggu: 'pill-waspada', selesai: 'pill
 .jadwal__waktu { font-weight: 600; }
 .jadwal__program { padding: 0.1rem 0.7rem; font-size: 0.75rem; font-weight: 700; background: var(--c-soft-blue); border-radius: var(--radius-pill); }
 .jadwal__topik { margin: var(--space-1) 0 0; color: var(--c-muted); font-size: 0.9rem; }
+.jadwal__kuota { margin: 2px 0 0; color: var(--c-muted); font-size: 0.8rem; }
 .jadwal__aksi { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .kunci { display: grid; gap: var(--space-2); justify-items: start; margin-top: var(--space-3); }
 .kunci p { margin: 0; }

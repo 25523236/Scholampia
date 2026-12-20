@@ -7,7 +7,6 @@ import { useRouter } from 'vue-router'
 import { useAsync } from '../../composables/useAsync'
 import { useAuth } from '../../composables/useAuth'
 import { ambilProgramBerMentor } from '../../services/mentorService'
-import BackLink from '../../components/ui/BackLink.vue'
 import ChipFilter from '../../components/ui/ChipFilter.vue'
 import DataState from '../../components/ui/DataState.vue'
 import MentorPremiumBanner from '../../components/mentor/MentorPremiumBanner.vue'
@@ -36,7 +35,7 @@ function lihat(programId) {
 
 <template>
   <section class="container page">
-    <BackLink />
+    <!-- ini halaman utama menu Mentorship, jadi nggak ada tombol kembali -->
     <h1 class="page-title judul">Cari mentor sesuai tujuanmu</h1>
     <p class="page-sub">Pilih lomba atau beasiswa yang ingin kamu raih. Kami langsung tunjukkan mentor yang membimbingnya.</p>
 

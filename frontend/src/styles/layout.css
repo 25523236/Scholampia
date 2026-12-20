@@ -2,7 +2,9 @@
    ditulis mobile-first: default-nya layar kecil, layar besar diatur di responsif.css */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-body); color: var(--c-text); background: var(--c-bg); line-height: 1.5; }
-img { max-width: 100%; display: block; }
+img, svg, video { max-width: 100%; display: block; }
+/* cegah halaman bisa digeser ke samping gara-gara ada elemen yang kelebaran */
+html, body { overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3 { line-height: 1.25; }
 
@@ -12,6 +14,7 @@ h1, h2, h3 { line-height: 1.25; }
 
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--space-4); }
 .page { padding-block: var(--space-6); }
+@media (max-width: 480px) { .page { padding-block: var(--space-5); } .card { padding: var(--space-4); } }
 .page-title { font-size: 1.75rem; font-weight: 800; margin: 0 0 var(--space-2); }
 .page-sub { margin: 0 0 var(--space-5); color: var(--c-muted); }
 .section-title { font-size: 1.25rem; font-weight: 600; margin: 0; }
@@ -19,7 +22,7 @@ h1, h2, h3 { line-height: 1.25; }
 .section-head a { color: var(--c-blue); font-weight: 600; font-size: 0.9rem; }
 
 /* daftar kartu: jumlah kolom nyesuain lebar layar sendiri (1 / 2 / 3 kolom) */
-.grid-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.grid-cards { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
 
 /* sidebar filter + konten: 1 kolom di hp, 2 kolom di desktop (diatur di responsif.css) */
 .layout-filter { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
@@ -27,5 +30,8 @@ h1, h2, h3 { line-height: 1.25; }
 /* dua kartu sejajar (detail program, mentor, pembayaran, cek keaslian) */
 .two-col { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
 .stack { display: grid; gap: var(--space-5); align-content: start; }
+/* anak grid boleh mengecil, kalau nggak teks panjang/URL bikin kolom melebar melewati layar */
+.two-col > *, .layout-filter > *, .grid-cards > *, .stack > * { min-width: 0; }
+.card { overflow-wrap: anywhere; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

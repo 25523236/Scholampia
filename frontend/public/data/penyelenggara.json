@@ -1,223 +1,1497 @@
 [
-  {
+ {
+  "id": 1,
+  "nama": "LPDP",
+  "jenis": "lembaga_resmi",
+  "email": "bantuan.lpdp@kemenkeu.go.id",
+  "kontak": null,
+  "website": "lpdp.kemenkeu.go.id",
+  "sosmed": "@lpdp_ri",
+  "foto": "assets/img/logo/logo-lpdp.png",
+  "riwayat": "Lembaga Pengelola Dana Pendidikan di bawah Kementerian Keuangan RI yang mengelola beasiswa pendidikan tinggi.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 2,
+  "nama": "Puslapdik Kemendikdasmen",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "beasiswaunggulan.kemendikdasmen.go.id",
+  "sosmed": "@puslapdik_dikbud",
+  "foto": "assets/img/logo/logo-puslapdik-kemendikdasmen.png",
+  "riwayat": "Pusat Layanan Pembiayaan Pendidikan Kemendikdasmen RI, penyelenggara Beasiswa Unggulan.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 3,
+  "nama": "Kemdiktisaintek (Belmawa)",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "simbelmawa.kemdiktisaintek.go.id",
+  "sosmed": "@kemdiktisaintek",
+  "foto": "assets/img/logo/logo-kemdiktisaintek.png",
+  "riwayat": "Direktorat Pembelajaran dan Kemahasiswaan (Belmawa) Kemdiktisaintek, penyelenggara Gemastik dan PKM.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 4,
+  "nama": "Universitas Islam Indonesia (UII)",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://pmb.uii.ac.id/",
+  "sosmed": "@uiiyogyakarta",
+  "foto": "assets/img/logo/logo-universitas-islam-indonesia.png",
+  "riwayat": "Perguruan tinggi di Yogyakarta yang menyelenggarakan Beasiswa Hafizah dan Hafiz, Beasiswa Santri, PILMAPRES, dan EPIC.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 5,
+  "nama": "Telkom University",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": "WhatsApp: 0811 2233 9123; Customer Service: 0811 2025 200 / 0811 2025 300",
+  "website": "https://smb.telkomuniversity.ac.id/",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-telkom-university.png",
+  "riwayat": "Perguruan tinggi penyelenggara jalur Ujian Tulis Gelombang 1 (UTG 1) dengan peluang beasiswa.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 6,
+  "nama": "Universitas Andalas",
+  "jenis": "lembaga_resmi",
+  "email": "kemahasiswaan@unand.ac.id",
+  "kontak": null,
+  "website": "https://www.unand.ac.id/",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-universitas-andalas.png",
+  "riwayat": "Perguruan tinggi di Padang, Sumatera Barat, penyelenggara Beasiswa Dana Abadi UNAND.",
+  "alamat": "Kampus Limau Manis, Padang, Sumatera Barat, Indonesia.",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 7,
+  "nama": "HMIF ITB",
+  "jenis": "lembaga_resmi",
+  "email": "info@arkavidia.id",
+  "kontak": null,
+  "website": "arkavidia.id",
+  "sosmed": "@arkavidia",
+  "foto": "assets/img/logo/logo-hmif-itb.png",
+  "riwayat": "Himpunan Mahasiswa Informatika Institut Teknologi Bandung, penyelenggara Arkavidia.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 8,
+  "nama": "Kemdiktisaintek (PPAPT)",
+  "jenis": "lembaga_resmi",
+  "email": "pengaduan@kemdiktisaintek.go.id",
+  "kontak": "WhatsApp +62 851-8606-9126; Pusat Panggilan 126",
+  "website": "https://kip-kuliah.kemdiktisaintek.go.id/",
+  "sosmed": "@ppapt_kemdiktisaintek",
+  "foto": "assets/img/logo/logo-kemdiktisaintek.png",
+  "riwayat": "Pusat Pembiayaan dan Asesmen Pendidikan Tinggi (PPAPT) di bawah Kementerian Pendidikan Tinggi, Sains, dan Teknologi yang mengelola pembiayaan pendidikan tinggi seperti KIP Kuliah. Nama ini dipakai karena KIP Kuliah dikelola PPAPT, bukan Belmawa.",
+  "alamat": "Gedung D, Jl. Jenderal Sudirman, Senayan, Jakarta Pusat 10270",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 9,
+  "nama": "Djarum Foundation",
+  "jenis": "lembaga_resmi",
+  "email": "info@djarumbeasiswaplus.org",
+  "kontak": null,
+  "website": "https://www.djarumfoundation.org/",
+  "sosmed": "@djarumbeasiswaplus",
+  "foto": "assets/img/logo/logo-djarum-foundation.png",
+  "riwayat": "Yayasan yang menjalankan program Djarum Beasiswa Plus sejak 1984, memadukan bantuan pendidikan dengan pembinaan kepemimpinan bagi mahasiswa berprestasi.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 10,
+  "nama": "Bank Indonesia",
+  "jenis": "lembaga_resmi",
+  "email": "bicara@bi.go.id",
+  "kontak": "131 (1500131 dari luar negeri); WhatsApp 081 131 131 131",
+  "website": "https://www.bi.go.id/",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-bank-indonesia.png",
+  "riwayat": "Bank sentral Republik Indonesia. Lewat program beasiswanya, Bank Indonesia mendukung mahasiswa berprestasi yang tergabung dalam komunitas Generasi Baru Indonesia (GenBI).",
+  "alamat": "Jl. M.H. Thamrin No. 2, Jakarta Pusat 10350",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 11,
+  "nama": "Yayasan Karya Salemba Empat",
+  "jenis": "lembaga_resmi",
+  "email": "contact@kse.or.id",
+  "kontak": "021 7182191 / 021 7182192; WhatsApp Business 0815-9-951003",
+  "website": "https://kse.or.id/",
+  "sosmed": "@beasiswa_kse",
+  "foto": "assets/img/logo/logo-yayasan-karya-salemba-empat.png",
+  "riwayat": "Yayasan nirlaba yang menjalankan program beasiswa reguler dan beasiswa berprestasi untuk mahasiswa, disertai pembinaan kepemimpinan dan jaringan alumni.",
+  "alamat": "Jl. Bank Raya II No. 14B, Pela Mampang, Mampang Prapatan, Jakarta Selatan 12720",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 12,
+  "nama": "BAZNAS",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": "+62813-8099-0456",
+  "website": "https://www.baznas.go.id",
+  "sosmed": "@beasiswabaznasri",
+  "foto": "assets/img/logo/logo-baznas.png",
+  "riwayat": "Badan Amil Zakat Nasional (BAZNAS RI) adalah lembaga pengelola zakat nasional. Lewat Beasiswa Cendekia BAZNAS, lembaga ini membantu biaya kuliah mahasiswa di kampus mitra.",
+  "alamat": "Jl. Matraman Raya No.134, Kebon Manggis, Matraman, Jakarta Timur 13150",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 13,
+  "nama": "Kemenag RI",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-kemenag-ri.png",
+  "riwayat": "Kementerian Agama RI menjalankan Beasiswa Indonesia Bangkit bersama LPDP untuk memperkuat kualitas SDM pendidikan keagamaan lewat studi lanjut S1 sampai S3.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 14,
+  "nama": "Chevening (FCDO Inggris)",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://www.chevening.org",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-chevening.png",
+  "riwayat": "Chevening adalah program beasiswa global pemerintah Inggris yang didanai FCDO dan mitra. Di Indonesia, informasinya dikelola lewat halaman Chevening Indonesia dan British Embassy Jakarta.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 15,
+  "nama": "Australia Awards (DFAT)",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": "+62 21 2550 5555 (Kedutaan Besar Australia, Jakarta)",
+  "website": "https://www.australiaawardsindonesia.org",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-australia-awards.png",
+  "riwayat": "Australia Awards adalah beasiswa pemerintah Australia lewat DFAT. Di Indonesia, program dijalankan bersama Kedutaan Besar Australia dan situs Australia Awards Indonesia.",
+  "alamat": "Jalan Patra Kuningan Raya Kav. 1-4, Jakarta Selatan 12950",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 16,
+  "nama": "Kedutaan Besar Jepang (MEXT)",
+  "jenis": "lembaga_resmi",
+  "email": "beasiswa@dj.mofa.go.jp",
+  "kontak": "(021) 3192-4308",
+  "website": "https://www.id.emb-japan.go.jp",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-kedutaan-besar-jepang.png",
+  "riwayat": "Kedutaan Besar Jepang di Indonesia menjalankan seleksi tahap awal beasiswa pemerintah Jepang (MEXT) untuk pelamar Indonesia, dan merekomendasikan kandidat ke MEXT.",
+  "alamat": "Jl. M.H. Thamrin No. 24, Jakarta 10350",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 17,
+  "nama": "NIIED (Global Korea Scholarship)",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://www.studyinkorea.go.kr",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-niied.png",
+  "riwayat": "National Institute for International Education (NIIED) di bawah Kementerian Pendidikan Korea Selatan mengelola Global Korea Scholarship. Pelamar Indonesia mendaftar lewat Kedutaan Besar Korea di Jakarta.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 18,
+  "nama": "Puspresnas Kemendikdasmen",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://pusatprestasinasional.kemdikbud.go.id",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-puspresnas-kemendikdasmen.png",
+  "riwayat": "Unit Kemendikdasmen yang membina prestasi peserta didik tingkat nasional melalui ajang talenta seperti OSN, FLS3N, O2SN, OPSI, dan LKS. Pendaftaran ajang 2026 dilayani lewat portal Balai Pengembangan Talenta Indonesia (BPTI).",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 19,
+  "nama": "Politeknik Negeri Ujung Pandang",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://poliupg.ac.id/",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-politeknik-negeri-ujung-pandang.png",
+  "riwayat": "Perguruan tinggi vokasi negeri di Makassar yang menjadi tuan rumah KMIPN VIII 2026.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 20,
+  "nama": "Fasilkom UI",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://compfest.id",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-fasilkom-ui.png",
+  "riwayat": "Fakultas Ilmu Komputer Universitas Indonesia. Mahasiswanya menyelenggarakan COMPFEST, salah satu rangkaian acara teknologi informasi terbesar di Indonesia.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 21,
+  "nama": "Fakultas Ilmu Komputer Universitas Brawijaya (FILKOM UB)",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://filkom.ub.ac.id",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-fakultas-ilmu-komputer-universitas-brawijaya.png",
+  "riwayat": "Fakultas Ilmu Komputer di Universitas Brawijaya, Malang. Disebut dalam pemberitaan kampus lain sebagai penyelenggara kompetisi Hology.",
+  "alamat": "Universitas Brawijaya, Malang",
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 22,
+  "nama": "NASA",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://www.spaceappschallenge.org",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-nasa.png",
+  "riwayat": "Badan antariksa Amerika Serikat. Menjalankan Space Apps Challenge, hackathon global tahunan yang terbuka untuk semua orang.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 23,
+  "nama": "Tanoto Foundation",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": "https://www.tanotofoundation.org",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-tanoto-foundation.png",
+  "riwayat": "Yayasan filantropi yang bergerak di bidang pendidikan dan pengembangan kepemimpinan. Menjalankan program beasiswa TELADAN bersama 10 universitas mitra.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 24,
+  "nama": "Pertamina Foundation",
+  "jenis": "lembaga_resmi",
+  "email": "beasiswa@pertaminafoundation.org",
+  "kontak": "0811-1441-211 (hanya WhatsApp)",
+  "website": "https://pertaminafoundation.org",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-pertamina-foundation.png",
+  "riwayat": "Yayasan sosial di bawah Pertamina yang mengelola beasiswa dan program pemberdayaan, termasuk Beasiswa Pertamina Sobat Bumi.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": false,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 25,
+  "nama": "Yayasan Cahaya Nusantara",
+  "jenis": "lembaga_resmi",
+  "email": "info@cahayanusantara.example.com",
+  "kontak": null,
+  "website": "https://cahayanusantara.example.com",
+  "sosmed": null,
+  "foto": "assets/img/logo/logo-yayasan-cahaya-nusantara.png",
+  "riwayat": "Yayasan fiktif untuk simulasi Scholampia. Tidak ada kaitannya dengan lembaga nyata mana pun.",
+  "alamat": null,
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 26,
+  "nama": "Komunitas Pelajar Emas Nusantara",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": "0812-0000-0000 (WA pribadi, contoh)",
+  "website": "https://pelajaremas-nusantara.blogspot.example",
+  "sosmed": "@pelajar.emas.nusantara.official",
+  "foto": "assets/img/logo/logo-komunitas-pelajar-emas-nusantara.png",
+  "riwayat": "Penyelenggara fiktif bergaya penipuan untuk demo halaman admin (ditolak).",
+  "alamat": null,
+  "statusVerifikasi": "ditolak",
+  "fiktif": true,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 27,
+  "nama": "Sinar Harapan Global Foundation",
+  "jenis": "lembaga_resmi",
+  "email": "admin@sinarharapan-global.example.com",
+  "kontak": null,
+  "website": "https://sinarharapan-global.example.com",
+  "sosmed": "@sinarharapan.global",
+  "foto": "assets/img/logo/logo-sinar-harapan-global-foundation.png",
+  "riwayat": "Penyelenggara fiktif yang masih menunggu verifikasi admin (demo).",
+  "alamat": null,
+  "statusVerifikasi": "menunggu",
+  "fiktif": true,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 28,
+  "nama": "Garuda Muda Creative Club",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": "0813-0000-0000 (WA pribadi, contoh)",
+  "website": "https://bit.ly.example/garudamuda",
+  "sosmed": "@garudamuda.creative",
+  "foto": "assets/img/logo/logo-garuda-muda-creative-club.png",
+  "riwayat": "Penyelenggara lomba fiktif bergaya penipuan untuk demo halaman admin (ditolak).",
+  "alamat": null,
+  "statusVerifikasi": "ditolak",
+  "fiktif": true,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 29,
+  "nama": "Nusantara Inovasi Pelajar",
+  "jenis": "lembaga_resmi",
+  "email": "panitia@nusantarainovasi.example.com",
+  "kontak": null,
+  "website": "https://nusantarainovasi.example.com",
+  "sosmed": "@nusantara.inovasi",
+  "foto": "assets/img/logo/logo-nusantara-inovasi-pelajar.png",
+  "riwayat": "Penyelenggara lomba fiktif yang menunggu verifikasi admin (demo).",
+  "alamat": null,
+  "statusVerifikasi": "menunggu",
+  "fiktif": true,
+  "keahlian": null,
+  "bimbingan": [],
+  "jadwal": []
+ },
+ {
+  "id": 101,
+  "nama": "Nadia Rahmawati",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-nadia.png",
+  "kampus": "Universitas Indonesia (UI) — Kebijakan Publik (S2)",
+  "bio": "Alumni penerima Beasiswa LPDP Dalam Negeri jenjang Magister di Universitas Indonesia yang aktif membimbing pelamar beasiswa S2/S3 tanah air.",
+  "riwayat": "Alumni penerima Beasiswa LPDP Dalam Negeri jenjang Magister di Universitas Indonesia yang aktif membimbing pelamar beasiswa S2/S3 tanah air.",
+  "riwayatList": [
+   {
+    "tahun": 2023,
+    "nama": "Beasiswa LPDP Dalam Negeri S2",
+    "hasil": "Penerima",
+    "tingkat": "Nasional"
+   },
+   {
+    "tahun": 2024,
+    "nama": "Chevening Scholarship (S2 di Inggris)",
+    "hasil": "Penerima",
+    "tingkat": "Internasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Esai kontribusi LPDP Dalam Negeri, rencana studi, & persiapan wawancara substansi",
+  "bimbingan": [
+   {
+    "programId": 1,
+    "peran": "penerima"
+   },
+   {
+    "programId": 17,
+    "peran": "penerima"
+   }
+  ],
+  "jadwal": [
+   {
     "id": 1,
-    "nama": "Lembaga Pengelola Dana Pendidikan (LPDP)",
-    "jenis": "lembaga_resmi",
-    "email": "bantuan.lpdp@kemenkeu.go.id",
-    "kontak": "1500652",
-    "website": "https://lpdp.kemenkeu.go.id",
-    "sosmed": null,
-    "foto": "assets/img/mentor/lpdp.png",
-    "riwayat": "Penyelenggara resmi beasiswa magister dan doktoral Kementerian Keuangan RI.",
-    "statusVerifikasi": "terverifikasi",
-    "keahlian": "Persyaratan dan tahapan seleksi beasiswa LPDP",
-    "bimbingan": [
-      {
-        "programId": 1,
-        "peran": "lembaga"
-      }
-    ],
-    "jadwal": [
-      {
-        "id": 4,
-        "programId": 1,
-        "topik": "Konsultasi Pemilihan Universitas Tujuan dan LoA Unconditional LPDP",
-        "waktu": "2026-12-22 14:00:00",
-        "tautan": null,
-        "status": "menunggu"
-      }
-    ]
-  },
-  {
+    "programId": 1,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2026-12-14 19:00:00",
+    "selesai": "20:30",
+    "kuota": 15,
+    "terisi": 9,
+    "tautan": "https://meet.example.com/scholampia/nadia-lpdp-sesi1",
+    "status": "selesai"
+   },
+   {
     "id": 2,
-    "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi (Kemdiktisaintek)",
-    "jenis": "lembaga_resmi",
-    "email": "puspresnas@kemdikbud.go.id",
-    "kontak": "021-5703303",
-    "website": "https://pusatprestasinasional.kemdikbud.go.id",
-    "sosmed": null,
-    "foto": "assets/img/mentor/kemdikti.png",
-    "riwayat": "Penyelenggara resmi kompetisi nasional mahasiswa seperti GEMASTIK, PKM, dan PILMAPRES.",
-    "statusVerifikasi": "terverifikasi",
-    "keahlian": "Mekanisme dan penilaian kompetisi nasional mahasiswa",
-    "bimbingan": [
-      {
-        "programId": 4,
-        "peran": "lembaga"
-      },
-      {
-        "programId": 5,
-        "peran": "lembaga"
-      },
-      {
-        "programId": 6,
-        "peran": "lembaga"
-      }
-    ],
-    "jadwal": [
-      {
-        "id": 5,
-        "programId": 5,
-        "topik": "Klinik Persiapan Karya Unggulan dan Bahasa Inggris PILMAPRES 2027",
-        "waktu": "2026-12-20 13:00:00",
-        "tautan": null,
-        "status": "dibatalkan"
-      }
-    ]
-  },
-  {
+    "programId": 1,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-13 19:30:00",
+    "selesai": "21:00",
+    "kuota": 20,
+    "terisi": 7,
+    "tautan": "https://meet.example.com/scholampia/nadia-lpdp-sesi2",
+    "status": "tersedia"
+   },
+   {
     "id": 3,
-    "nama": "Djarum Foundation",
-    "jenis": "lembaga_resmi",
-    "email": "info@djarumbeasiswaplus.org",
-    "kontak": "021-53653555",
-    "website": "https://djarumbeasiswaplus.org",
-    "sosmed": null,
-    "foto": "assets/img/mentor/djarum.png",
-    "riwayat": "Penyelenggara program Djarum Beasiswa Plus beserta pelatihan soft skills bagi mahasiswa S1/D4.",
-    "statusVerifikasi": "terverifikasi",
-    "keahlian": "Tahapan seleksi tes tulis dan wawancara Djarum Beasiswa Plus",
-    "bimbingan": [
-      {
-        "programId": 2,
-        "peran": "lembaga"
-      }
-    ],
-    "jadwal": [
-      {
-        "id": 3,
-        "programId": 2,
-        "topik": "Sosialisasi Tahapan Seleksi Tes Tulis dan Wawancara Djarum Beasiswa Plus",
-        "waktu": "2026-12-12 10:00:00",
-        "tautan": "https://meet.google.com/sch-djarum-02",
-        "status": "selesai"
-      }
-    ]
-  },
-  {
+    "programId": 17,
+    "topik": "Overview program",
+    "waktu": "2027-01-20 19:00:00",
+    "selesai": "20:00",
+    "kuota": 15,
+    "terisi": 7,
+    "tautan": "https://meet.example.com/scholampia/nadia-chevening-sesi1",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 102,
+  "nama": "Fajar Pratama",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-fajar.png",
+  "kampus": "Institut Teknologi Sepuluh Nopember (ITS) — Teknik Informatika (S1)",
+  "bio": "Lulusan Teknik Informatika ITS yang meraih predikat Beswan Djarum sekaligus menjuarai kompetisi teknologi nasional Gemastik Kemdiktisaintek.",
+  "riwayat": "Lulusan Teknik Informatika ITS yang meraih predikat Beswan Djarum sekaligus menjuarai kompetisi teknologi nasional Gemastik Kemdiktisaintek.",
+  "riwayatList": [
+   {
+    "tahun": 2022,
+    "nama": "Djarum Beasiswa Plus",
+    "hasil": "Penerima",
+    "tingkat": "Nasional"
+   },
+   {
+    "tahun": 2023,
+    "nama": "Gemastik Divisi UX",
+    "hasil": "Juara 2",
+    "tingkat": "Nasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Pengembangan perangkat lunak, desain UX, kepemimpinan organisasi Beswan Djarum",
+  "bimbingan": [
+   {
+    "programId": 9,
+    "peran": "penerima"
+   },
+   {
+    "programId": 24,
+    "peran": "pemenang"
+   }
+  ],
+  "jadwal": [
+   {
     "id": 4,
-    "nama": "Bank Indonesia Institute",
-    "jenis": "lembaga_resmi",
-    "email": "bicara@bi.go.id",
-    "kontak": "131",
-    "website": "https://www.bi.go.id",
-    "sosmed": null,
-    "foto": "assets/img/mentor/bi.png",
-    "riwayat": "Penyelenggara Beasiswa Bank Indonesia dan komunitas Generasi Baru Indonesia (GenBI).",
-    "statusVerifikasi": "terverifikasi",
-    "keahlian": "Persyaratan Beasiswa Bank Indonesia dan komunitas GenBI",
-    "bimbingan": [
-      {
-        "programId": 3,
-        "peran": "lembaga"
-      }
-    ],
-    "jadwal": []
-  },
-  {
+    "programId": 9,
+    "topik": "Tahapan dan timeline seleksi",
+    "waktu": "2026-12-21 20:00:00",
+    "selesai": "21:00",
+    "kuota": 15,
+    "terisi": 11,
+    "tautan": "https://meet.example.com/scholampia/fajar-djarum-sesi1",
+    "status": "selesai"
+   },
+   {
     "id": 5,
-    "nama": "Kompas Gramedia",
-    "jenis": "lembaga_resmi",
-    "email": "corporate@kompasgramedia.com",
-    "kontak": "021-53677834",
-    "website": "https://www.kompasgramedia.com",
-    "sosmed": null,
-    "foto": null,
-    "riwayat": "Penyelenggara berbagai kompetisi jurnalistik, esai nasional, dan inovasi digital mahasiswa.",
-    "statusVerifikasi": "menunggu",
-    "keahlian": "",
-    "bimbingan": [
-      {
-        "programId": 7,
-        "peran": "lembaga"
-      }
-    ],
-    "jadwal": []
-  },
-  {
+    "programId": 24,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-12 19:00:00",
+    "selesai": "20:30",
+    "kuota": 12,
+    "terisi": 12,
+    "tautan": "https://meet.example.com/scholampia/fajar-gemastik-sesi1",
+    "status": "penuh"
+   },
+   {
     "id": 6,
-    "nama": "Aulia Rahma Sari, S.Kom., M.Sc.",
-    "jenis": "alumni_pemenang",
-    "email": null,
-    "kontak": null,
-    "website": null,
-    "sosmed": null,
-    "foto": "assets/img/mentor/aulia.jpg",
-    "riwayat": "Awardee Beasiswa LPDP Reguler Luar Negeri (University of Manchester) & Juara 2 GEMASTIK UX Design.",
-    "statusVerifikasi": "terverifikasi",
-    "keahlian": "Esai kontribusi, persiapan wawancara LPDP",
-    "bimbingan": [
-      {
-        "programId": 1,
-        "peran": "penerima"
-      },
-      {
-        "programId": 4,
-        "peran": "pemenang"
-      }
-    ],
-    "jadwal": [
-      {
-        "id": 1,
-        "programId": 1,
-        "topik": "Bedah Esai Kontribusi dan Persiapan Wawancara Beasiswa LPDP",
-        "waktu": "2026-12-15 19:30:00",
-        "tautan": "https://meet.google.com/sch-lpdp-001",
-        "status": "terjadwal"
-      }
-    ]
-  },
-  {
+    "programId": 9,
+    "topik": "Q&A",
+    "waktu": "2027-01-25 20:00:00",
+    "selesai": "21:00",
+    "kuota": 15,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/fajar-djarum-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 103,
+  "nama": "Salsabila Putri",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-salsabila.png",
+  "kampus": "Universitas Gadjah Mada (UGM) — Ilmu Hubungan Internasional (S1)",
+  "bio": "Alumni UGM yang aktif di dunia debat mahasiswa dan kini melatih tim debat kampus. Membantu peserta NUDC dan KDMI menyusun strategi dari penyisihan sampai grand final.",
+  "riwayat": "Alumni UGM yang aktif di dunia debat mahasiswa dan kini melatih tim debat kampus. Membantu peserta NUDC dan KDMI menyusun strategi dari penyisihan sampai grand final.",
+  "riwayatList": [
+   {
+    "tahun": 2023,
+    "nama": "NUDC (National University Debating Championship)",
+    "hasil": "Finalis",
+    "tingkat": "Nasional"
+   },
+   {
+    "tahun": 2024,
+    "nama": "KDMI (Kompetisi Debat Mahasiswa Indonesia)",
+    "hasil": "Juara 1",
+    "tingkat": "Nasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Debat bahasa Inggris dan Indonesia, penyusunan argumen (case building), dan manajemen tim debat",
+  "bimbingan": [
+   {
+    "programId": 37,
+    "peran": "pemenang"
+   },
+   {
+    "programId": 38,
+    "peran": "pemenang"
+   }
+  ],
+  "jadwal": [
+   {
     "id": 7,
-    "nama": "Muhammad Farhan Hakim, S.T.",
-    "jenis": "alumni_pemenang",
-    "email": null,
-    "kontak": null,
-    "website": null,
-    "sosmed": null,
-    "foto": "assets/img/mentor/farhan.jpg",
-    "riwayat": "Beswan Djarum Angkatan 39 & Peraih Medali Emas PIMNAS Bidang Karsa Cipta.",
-    "statusVerifikasi": "terverifikasi",
-    "keahlian": "Proposal kompetisi, manajemen tim lomba",
-    "bimbingan": [
-      {
-        "programId": 2,
-        "peran": "penerima"
-      },
-      {
-        "programId": 4,
-        "peran": "pemenang"
-      }
-    ],
-    "jadwal": [
-      {
-        "id": 2,
-        "programId": 4,
-        "topik": "Strategi Penyusunan Proposal GEMASTIK dan Manajemen Tim Lomba",
-        "waktu": "2026-12-18 16:00:00",
-        "tautan": "https://zoom.us/j/98123456701",
-        "status": "terjadwal"
-      }
-    ]
-  },
-  {
+    "programId": 37,
+    "topik": "Overview program",
+    "waktu": "2026-12-28 16:00:00",
+    "selesai": "17:30",
+    "kuota": 20,
+    "terisi": 12,
+    "tautan": "https://meet.example.com/scholampia/salsabila-nudc-sesi1",
+    "status": "selesai"
+   },
+   {
     "id": 8,
-    "nama": "Clarissa Putri Wijaya, S.E.",
-    "jenis": "alumni_pemenang",
-    "email": null,
-    "kontak": null,
-    "website": null,
-    "sosmed": null,
-    "foto": null,
-    "riwayat": "Penerima Beasiswa Bank Indonesia & Finalis Mahasiswa Berprestasi Nasional.",
-    "statusVerifikasi": "menunggu",
-    "keahlian": "",
-    "bimbingan": [
-      {
-        "programId": 3,
-        "peran": "penerima"
-      }
-    ],
-    "jadwal": []
-  }
+    "programId": 38,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-14 16:30:00",
+    "selesai": "18:00",
+    "kuota": 10,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/salsabila-kdmi-sesi1",
+    "status": "tersedia"
+   },
+   {
+    "id": 9,
+    "programId": 37,
+    "topik": "Q&A",
+    "waktu": "2027-01-27 16:00:00",
+    "selesai": "17:00",
+    "kuota": 20,
+    "terisi": 3,
+    "tautan": "https://meet.example.com/scholampia/salsabila-nudc-sesi2",
+    "status": "dibatalkan"
+   }
+  ]
+ },
+ {
+  "id": 104,
+  "nama": "Rizky Hidayat",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-rizky.png",
+  "kampus": "Universitas Airlangga (UNAIR) — Manajemen (S1)",
+  "bio": "Alumni UNAIR yang pernah menjalani satu semester pertukaran lewat IISMA dan aktif di komunitas GenBI kampus. Fokus membantu mahasiswa S1 menyusun esai dan berkas.",
+  "riwayat": "Alumni UNAIR yang pernah menjalani satu semester pertukaran lewat IISMA dan aktif di komunitas GenBI kampus. Fokus membantu mahasiswa S1 menyusun esai dan berkas.",
+  "riwayatList": [
+   {
+    "tahun": 2022,
+    "nama": "Beasiswa Bank Indonesia (komunitas GenBI)",
+    "hasil": "Penerima",
+    "tingkat": "Nasional"
+   },
+   {
+    "tahun": 2023,
+    "nama": "IISMA (Indonesian International Student Mobility Awards)",
+    "hasil": "Awardee",
+    "tingkat": "Internasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Esai motivasi IISMA, pemilihan kampus tujuan, dan persiapan wawancara beasiswa Bank Indonesia",
+  "bimbingan": [
+   {
+    "programId": 16,
+    "peran": "penerima"
+   },
+   {
+    "programId": 11,
+    "peran": "penerima"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 10,
+    "programId": 16,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2026-12-24 19:30:00",
+    "selesai": "21:00",
+    "kuota": 15,
+    "terisi": 11,
+    "tautan": "https://meet.example.com/scholampia/rizky-iisma-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 11,
+    "programId": 11,
+    "topik": "Overview program",
+    "waktu": "2027-01-16 19:30:00",
+    "selesai": "20:30",
+    "kuota": 15,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/rizky-bi-sesi1",
+    "status": "tersedia"
+   },
+   {
+    "id": 12,
+    "programId": 16,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-30 19:30:00",
+    "selesai": "21:00",
+    "kuota": 12,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/rizky-iisma-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 105,
+  "nama": "Dewi Anggraini",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-dewi.png",
+  "kampus": "Institut Teknologi Bandung (ITB) — Matematika (S1)",
+  "bio": "Mantan peserta OSN jenjang SMA yang sekarang kuliah di ITB. Membimbing pelajar SMA dari seleksi sekolah sampai tingkat nasional.",
+  "riwayat": "Mantan peserta OSN jenjang SMA yang sekarang kuliah di ITB. Membimbing pelajar SMA dari seleksi sekolah sampai tingkat nasional.",
+  "riwayatList": [
+   {
+    "tahun": 2019,
+    "nama": "OSN SMA (Matematika)",
+    "hasil": "Medali Perak",
+    "tingkat": "Nasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Persiapan Olimpiade Sains Nasional jenjang SMA (Matematika), strategi belajar bertahap, dan manajemen waktu pelajar",
+  "bimbingan": [
+   {
+    "programId": 29,
+    "peran": "pemenang"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 16,
+    "programId": 29,
+    "topik": "Overview program",
+    "waktu": "2026-12-12 15:30:00",
+    "selesai": "16:30",
+    "kuota": 20,
+    "terisi": 15,
+    "tautan": "https://meet.example.com/scholampia/dewi-osn-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 17,
+    "programId": 29,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-15 15:30:00",
+    "selesai": "17:00",
+    "kuota": 20,
+    "terisi": 20,
+    "tautan": "https://meet.example.com/scholampia/dewi-osn-sesi2",
+    "status": "penuh"
+   },
+   {
+    "id": 18,
+    "programId": 29,
+    "topik": "Penutup",
+    "waktu": "2027-02-02 15:30:00",
+    "selesai": "16:30",
+    "kuota": 20,
+    "terisi": 9,
+    "tautan": "https://meet.example.com/scholampia/dewi-osn-sesi3",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 106,
+  "nama": "Bima Saputra",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-bima.png",
+  "kampus": "Universitas Brawijaya (UB) — Teknologi Pangan (S1)",
+  "bio": "Peraih medali emas PIMNAS yang mendampingi tim mahasiswa merancang gagasan PKM dari tahap penyusunan proposal hingga presentasi final.",
+  "riwayat": "Peraih medali emas PIMNAS yang mendampingi tim mahasiswa merancang gagasan PKM dari tahap penyusunan proposal hingga presentasi final.",
+  "riwayatList": [
+   {
+    "tahun": 2024,
+    "nama": "PKM-PIMNAS",
+    "hasil": "Medali Emas Presentasi",
+    "tingkat": "Nasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Penyusunan proposal PKM Simbelmawa, riset terapan, dan presentasi pitch PIMNAS",
+  "bimbingan": [
+   {
+    "programId": 25,
+    "peran": "pemenang"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 19,
+    "programId": 25,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2026-12-17 18:30:00",
+    "selesai": "20:00",
+    "kuota": 15,
+    "terisi": 9,
+    "tautan": "https://meet.example.com/scholampia/bima-pkm-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 20,
+    "programId": 25,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-17 18:30:00",
+    "selesai": "20:00",
+    "kuota": 15,
+    "terisi": 3,
+    "tautan": "https://meet.example.com/scholampia/bima-pkm-sesi2",
+    "status": "tersedia"
+   },
+   {
+    "id": 21,
+    "programId": 25,
+    "topik": "Q&A",
+    "waktu": "2027-02-01 18:30:00",
+    "selesai": "19:30",
+    "kuota": 15,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/bima-pkm-sesi3",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "nama": "Kevin Wijaya",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-kevin.png",
+  "kampus": "Universitas Gadjah Mada (UGM) — Teknik Elektro (S1)",
+  "bio": "Alumni penerima Beasiswa Unggulan Masyarakat Berprestasi Kemendikdasmen yang memandu persiapan berkas UKBI dan wawancara.",
+  "riwayat": "Alumni penerima Beasiswa Unggulan Masyarakat Berprestasi Kemendikdasmen yang memandu persiapan berkas UKBI dan wawancara.",
+  "riwayatList": [
+   {
+    "tahun": 2022,
+    "nama": "Beasiswa Unggulan Kemendikdasmen",
+    "hasil": "Penerima",
+    "tingkat": "Nasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Seleksi Beasiswa Unggulan Kemendikdasmen, penyusunan esai karya tulis & portofolio prestasi",
+  "bimbingan": [
+   {
+    "programId": 2,
+    "peran": "penerima"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 22,
+    "programId": 2,
+    "topik": "Overview program",
+    "waktu": "2026-12-09 19:00:00",
+    "selesai": "20:00",
+    "kuota": 15,
+    "terisi": 11,
+    "tautan": "https://meet.example.com/scholampia/kevin-unggulan-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 23,
+    "programId": 2,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2027-01-18 19:00:00",
+    "selesai": "20:30",
+    "kuota": 15,
+    "terisi": 7,
+    "tautan": "https://meet.example.com/scholampia/kevin-unggulan-sesi2",
+    "status": "tersedia"
+   },
+   {
+    "id": 24,
+    "programId": 2,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-02-04 19:00:00",
+    "selesai": "20:30",
+    "kuota": 15,
+    "terisi": 8,
+    "tautan": "https://meet.example.com/scholampia/kevin-unggulan-sesi3",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 108,
+  "nama": "Laras Kusuma",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-laras.png",
+  "kampus": "Yayasan Cahaya Nusantara (lembaga FIKTIF) — Koordinator Program",
+  "bio": "Koordinator program di Yayasan Cahaya Nusantara, lembaga fiktif yang dibuat khusus untuk simulasi Scholampia. Menjelaskan alur seleksi dari sisi penyelenggara.",
+  "riwayat": "Koordinator program di Yayasan Cahaya Nusantara, lembaga fiktif yang dibuat khusus untuk simulasi Scholampia. Menjelaskan alur seleksi dari sisi penyelenggara.",
+  "riwayatList": [
+   {
+    "tahun": null,
+    "nama": "DATA DUMMY — simulasi koordinator program beasiswa yayasan fiktif",
+    "hasil": null,
+    "tingkat": null
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Pengelolaan program beasiswa yayasan, seleksi berkas, dan pendampingan penerima",
+  "bimbingan": [
+   {
+    "programId": 21,
+    "peran": "lembaga"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 25,
+    "programId": 21,
+    "topik": "Overview program",
+    "waktu": "2027-01-19 10:00:00",
+    "selesai": "11:00",
+    "kuota": 10,
+    "terisi": 2,
+    "tautan": "https://meet.example.com/scholampia/laras-cahaya-sesi1",
+    "status": "tersedia"
+   },
+   {
+    "id": 26,
+    "programId": 21,
+    "topik": "Q&A",
+    "waktu": "2027-02-06 10:00:00",
+    "selesai": "11:00",
+    "kuota": 10,
+    "terisi": 3,
+    "tautan": "https://meet.example.com/scholampia/laras-cahaya-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 109,
+  "nama": "Ayu Lestari",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-ayu.png",
+  "kampus": "Universitas Diponegoro (UNDIP) — Sastra Jepang (S1)",
+  "bio": "Alumni penerima MEXT jalur S1 yang berbagi cara menyiapkan nilai, bahasa Jepang, dan berkas ke Kedutaan. Fokus pada pelajar SMA dan lulusan baru.",
+  "riwayat": "Alumni penerima MEXT jalur S1 yang berbagi cara menyiapkan nilai, bahasa Jepang, dan berkas ke Kedutaan. Fokus pada pelajar SMA dan lulusan baru.",
+  "riwayatList": [
+   {
+    "tahun": 2021,
+    "nama": "MEXT (Beasiswa Pemerintah Jepang) jalur S1",
+    "hasil": "Penerima",
+    "tingkat": "Internasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Persiapan beasiswa MEXT jalur S1, belajar bahasa Jepang dari nol, dan tes akademik",
+  "bimbingan": [
+   {
+    "programId": 19,
+    "peran": "penerima"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 27,
+    "programId": 19,
+    "topik": "Tahapan dan timeline seleksi",
+    "waktu": "2027-01-05 17:00:00",
+    "selesai": "18:00",
+    "kuota": 15,
+    "terisi": 11,
+    "tautan": "https://meet.example.com/scholampia/ayu-mext-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 28,
+    "programId": 19,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-21 17:00:00",
+    "selesai": "18:30",
+    "kuota": 15,
+    "terisi": 7,
+    "tautan": "https://meet.example.com/scholampia/ayu-mext-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 110,
+  "nama": "Tari Maharani",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-tari.png",
+  "kampus": "Universitas Diponegoro (UNDIP) — Teknik Komputer (S1)",
+  "bio": "Finalis dan pemenang kompetisi teknologi informasi tingkat nasional seperti COMPFEST UI dan Arkavidia ITB.",
+  "riwayat": "Finalis dan pemenang kompetisi teknologi informasi tingkat nasional seperti COMPFEST UI dan Arkavidia ITB.",
+  "riwayatList": [
+   {
+    "tahun": 2024,
+    "nama": "COMPFEST Software Engineering Academy",
+    "hasil": "Best Team",
+    "tingkat": "Nasional"
+   },
+   {
+    "tahun": 2025,
+    "nama": "Arkavidia Hackathon",
+    "hasil": "Juara 2",
+    "tingkat": "Nasional"
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Hackathon, pembuatan prototipe aplikasi, dan kompetisi IT kampus COMPFEST & Arkavidia",
+  "bimbingan": [
+   {
+    "programId": 26,
+    "peran": "pemenang"
+   },
+   {
+    "programId": 41,
+    "peran": "pemenang"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 13,
+    "programId": 26,
+    "topik": "Tahapan dan timeline seleksi",
+    "waktu": "2027-01-01 13:00:00",
+    "selesai": "14:00",
+    "kuota": 20,
+    "terisi": 12,
+    "tautan": "https://meet.example.com/scholampia/tari-arkavidia-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 14,
+    "programId": 41,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-11 15:00:00",
+    "selesai": "16:30",
+    "kuota": 15,
+    "terisi": 8,
+    "tautan": "https://meet.example.com/scholampia/tari-compfest-sesi1",
+    "status": "tersedia"
+   },
+   {
+    "id": 15,
+    "programId": 26,
+    "topik": "Q&A",
+    "waktu": "2027-01-23 13:00:00",
+    "selesai": "14:00",
+    "kuota": 20,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/tari-arkavidia-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 111,
+  "nama": "Daffa Arya Pratama",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-daffa.png",
+  "kampus": "Telkom University — Informatika (data dummy)",
+  "bio": "Daffa merupakan mentor fiktif yang membantu peserta memahami pola ujian masuk perguruan tinggi, mempersiapkan kemampuan akademik, serta memaksimalkan peluang memperoleh beasiswa.",
+  "riwayat": "Daffa merupakan mentor fiktif yang membantu peserta memahami pola ujian masuk perguruan tinggi, mempersiapkan kemampuan akademik, serta memaksimalkan peluang memperoleh beasiswa.",
+  "riwayatList": [
+   {
+    "tahun": null,
+    "nama": "DATA DUMMY — simulasi penerima Beasiswa UTG Telkom University 2025.",
+    "hasil": null,
+    "tingkat": null
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Persiapan tes skolastik, pemilihan program studi, dan administrasi pendaftaran.",
+  "bimbingan": [
+   {
+    "programId": 5,
+    "peran": "penerima"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 29,
+    "programId": 5,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2027-01-07 19:00:00",
+    "selesai": "20:00",
+    "kuota": 20,
+    "terisi": 16,
+    "tautan": "https://meet.example.com/scholampia/daffa-utg1tel-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 30,
+    "programId": 5,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-22 19:00:00",
+    "selesai": "20:30",
+    "kuota": 20,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/daffa-utg1tel-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 112,
+  "nama": "Salma Nur Aulia",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-salma.png",
+  "kampus": "Universitas Andalas — Administrasi Publik (data dummy)",
+  "bio": "Salma merupakan mentor fiktif yang mendampingi mahasiswa dalam menyiapkan berkas beasiswa internal kampus dan membantu memahami kriteria penerimaan dari setiap jalur.",
+  "riwayat": "Salma merupakan mentor fiktif yang mendampingi mahasiswa dalam menyiapkan berkas beasiswa internal kampus dan membantu memahami kriteria penerimaan dari setiap jalur.",
+  "riwayatList": [
+   {
+    "tahun": null,
+    "nama": "DATA DUMMY — simulasi penerima Beasiswa Dana Abadi UNAND 2025.",
+    "hasil": null,
+    "tingkat": null
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Penyusunan berkas beasiswa, persiapan dokumen akademik, dan administrasi kemahasiswaan.",
+  "bimbingan": [
+   {
+    "programId": 6,
+    "peran": "penerima"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 31,
+    "programId": 6,
+    "topik": "Overview program",
+    "waktu": "2026-12-16 14:00:00",
+    "selesai": "15:00",
+    "kuota": 15,
+    "terisi": 9,
+    "tautan": "https://meet.example.com/scholampia/salma-danaabadi-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 32,
+    "programId": 6,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2026-12-20 14:00:00",
+    "selesai": "15:00",
+    "kuota": 15,
+    "terisi": 10,
+    "tautan": "https://meet.example.com/scholampia/salma-danaabadi-sesi2",
+    "status": "selesai"
+   }
+  ]
+ },
+ {
+  "id": 201,
+  "nama": "Ahmad Fikri Ramadhan",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-ahmad.png",
+  "kampus": "Universitas Islam Indonesia — Program Studi Pendidikan Agama Islam (data dummy)",
+  "bio": "Mentor fiktif untuk kebutuhan simulasi Scholampia yang membantu peserta memahami persiapan administrasi dan tahapan seleksi beasiswa tahfiz.",
+  "riwayat": "Mentor fiktif untuk kebutuhan simulasi Scholampia yang membantu peserta memahami persiapan administrasi dan tahapan seleksi beasiswa tahfiz.",
+  "riwayatList": [
+   {
+    "tahun": null,
+    "nama": "DATA DUMMY — pengalaman pendampingan calon penerima beasiswa berbasis tahfiz.",
+    "hasil": null,
+    "tingkat": null
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Persiapan verifikasi hafalan, pengelolaan waktu belajar, dan persiapan administrasi beasiswa tahfiz.",
+  "bimbingan": [
+   {
+    "programId": 3,
+    "peran": "lembaga"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 33,
+    "programId": 3,
+    "topik": "Overview program",
+    "waktu": "2026-12-30 15:00:00",
+    "selesai": "16:00",
+    "kuota": 15,
+    "terisi": 11,
+    "tautan": "https://meet.example.com/scholampia/fikri-hafizah-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 34,
+    "programId": 3,
+    "topik": "Q&A",
+    "waktu": "2027-01-24 15:00:00",
+    "selesai": "16:00",
+    "kuota": 15,
+    "terisi": 8,
+    "tautan": "https://meet.example.com/scholampia/fikri-hafizah-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 202,
+  "nama": "Naufal Hidayat",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-naufal.png",
+  "kampus": "Universitas Islam Indonesia — Program Studi Ekonomi Islam (data dummy)",
+  "bio": "Mentor fiktif untuk simulasi Scholampia yang membantu calon peserta menyiapkan berkas dan memahami proses pendaftaran beasiswa.",
+  "riwayat": "Mentor fiktif untuk simulasi Scholampia yang membantu calon peserta menyiapkan berkas dan memahami proses pendaftaran beasiswa.",
+  "riwayatList": [
+   {
+    "tahun": null,
+    "nama": "DATA DUMMY — simulasi pengalaman sebagai penerima Beasiswa Santri UII.",
+    "hasil": null,
+    "tingkat": null
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Persiapan dokumen pendaftaran, penyusunan esai motivasi, dan adaptasi kehidupan akademik bagi lulusan pesantren.",
+  "bimbingan": [
+   {
+    "programId": 4,
+    "peran": "penerima"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 35,
+    "programId": 4,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2026-12-26 15:30:00",
+    "selesai": "16:30",
+    "kuota": 15,
+    "terisi": 12,
+    "tautan": "https://meet.example.com/scholampia/naufal-santriuii-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 36,
+    "programId": 4,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-26 15:30:00",
+    "selesai": "17:00",
+    "kuota": 15,
+    "terisi": 4,
+    "tautan": "https://meet.example.com/scholampia/naufal-santriuii-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 203,
+  "nama": "Alya Safitri",
+  "jenis": "alumni_pemenang",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-alya.png",
+  "kampus": "Universitas Islam Indonesia — Informatika (data dummy)",
+  "bio": "Mentor fiktif untuk kebutuhan simulasi Scholampia yang membantu mahasiswa menyusun portofolio dan mempersiapkan tahapan seleksi PILMAPRES.",
+  "riwayat": "Mentor fiktif untuk kebutuhan simulasi Scholampia yang membantu mahasiswa menyusun portofolio dan mempersiapkan tahapan seleksi PILMAPRES.",
+  "riwayatList": [
+   {
+    "tahun": null,
+    "nama": "DATA DUMMY — simulasi finalis PILMAPRES tingkat universitas.",
+    "hasil": null,
+    "tingkat": null
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Penyusunan gagasan kreatif, portofolio prestasi, presentasi, dan persiapan wawancara.",
+  "bimbingan": [
+   {
+    "programId": 27,
+    "peran": "pemenang"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 37,
+    "programId": 27,
+    "topik": "Sesi bimbingan",
+    "waktu": "2027-01-08 19:30:00",
+    "selesai": "21:00",
+    "kuota": 15,
+    "terisi": 9,
+    "tautan": "https://meet.example.com/scholampia/alya-pilmapres-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 38,
+    "programId": 27,
+    "topik": "Penutup",
+    "waktu": "2027-01-28 19:30:00",
+    "selesai": "20:30",
+    "kuota": 15,
+    "terisi": 7,
+    "tautan": "https://meet.example.com/scholampia/alya-pilmapres-sesi2",
+    "status": "tersedia"
+   }
+  ]
+ },
+ {
+  "id": 204,
+  "nama": "Raka Adinata",
+  "jenis": "lembaga_resmi",
+  "email": null,
+  "kontak": null,
+  "website": null,
+  "sosmed": null,
+  "foto": "assets/img/mentor/mentor-raka.png",
+  "kampus": "Universitas Islam Indonesia — Teknik Lingkungan (data dummy)",
+  "bio": "Mentor fiktif untuk simulasi Scholampia yang membantu Ormawa merancang gagasan program berbasis kebutuhan masyarakat dan menyusun proposal kegiatan.",
+  "riwayat": "Mentor fiktif untuk simulasi Scholampia yang membantu Ormawa merancang gagasan program berbasis kebutuhan masyarakat dan menyusun proposal kegiatan.",
+  "riwayatList": [
+   {
+    "tahun": null,
+    "nama": "DATA DUMMY — simulasi pengalaman mendampingi proposal program pemberdayaan masyarakat tingkat universitas.",
+    "hasil": null,
+    "tingkat": null
+   }
+  ],
+  "statusVerifikasi": "terverifikasi",
+  "fiktif": true,
+  "keahlian": "Perancangan program pemberdayaan masyarakat, penyusunan proposal, pemetaan masalah, dan indikator keberhasilan program.",
+  "bimbingan": [
+   {
+    "programId": 28,
+    "peran": "lembaga"
+   }
+  ],
+  "jadwal": [
+   {
+    "id": 39,
+    "programId": 28,
+    "topik": "Overview program",
+    "waktu": "2026-12-16 10:00:00",
+    "selesai": "11:00",
+    "kuota": 15,
+    "terisi": 11,
+    "tautan": "https://meet.example.com/scholampia/raka-epicuii-sesi1",
+    "status": "selesai"
+   },
+   {
+    "id": 40,
+    "programId": 28,
+    "topik": "Panduan pendaftaran",
+    "waktu": "2026-12-23 10:00:00",
+    "selesai": "11:30",
+    "kuota": 15,
+    "terisi": 11,
+    "tautan": "https://meet.example.com/scholampia/raka-epicuii-sesi2",
+    "status": "selesai"
+   }
+  ]
+ }
 ]

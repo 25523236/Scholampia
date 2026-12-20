@@ -1,5 +1,8 @@
 /* penyesuaian layout global buat layar yang lebih lebar.
    (gaya per komponen yang butuh breakpoint ditaruh di komponennya sendiri) */
+/* tombol-tombol yang sejajar boleh turun baris di layar kecil */
+.btn { max-width: 100%; }
+
 @media (min-width: 560px) {
   .page-title { font-size: 2rem; }
 }

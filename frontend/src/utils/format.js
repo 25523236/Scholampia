@@ -14,7 +14,7 @@ export function formatTanggalJam(waktu) {
   const d = new Date(waktu.replace(' ', 'T'))
   const tgl = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(d)
   const jam = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' }).format(d)
-  return `${tgl}, ${jam}`
+  return `${tgl}, ${jam} WIB`
 }
 
 // 20000 -> 'Rp20.000'
@@ -33,4 +33,18 @@ export function tanggalSetelahHari(n, dari = new Date()) {
 // termasuk kalau nanti situs di-deploy di subfolder (GitHub Pages)
 export function assetUrl(path) {
   return import.meta.env.BASE_URL + String(path).replace(/^\//, '')
+}
+
+// 'HH:MM' -> '19.30 WIB' (semua jam di aplikasi ini WIB, jadi selalu ditulis)
+export function jamWib(hhmm) {
+  return hhmm ? hhmm.replace(':', '.') + ' WIB' : '-'
+}
+
+// jadwal sesi: '2026-12-15 19:00:00' + '20:30' -> '15 Des 2026, 19.00 – 20.30 WIB'
+export function formatRentangJam(waktu, selesai) {
+  if (!waktu) return '-'
+  const d = new Date(waktu.replace(' ', 'T'))
+  const tgl = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(d)
+  const mulai = waktu.slice(11, 16).replace(':', '.')
+  return selesai ? `${tgl}, ${mulai} – ${selesai.replace(':', '.')} WIB` : `${tgl}, ${mulai} WIB`
 }

@@ -47,7 +47,25 @@ export const MATERI_KELAS = [
 // pilihan jenjang di form daftar dan profil (nilainya sama dengan tabel jenjang di database)
 export const JENJANG_PENGGUNA = ['SMA/SMK', 'D3', 'D4/S1', 'S2', 'S3', 'Fresh Graduate']
 
+// status pendaftaran program (dihitung di utils/program.js) -> tulisan dan warna badge
+export const LABEL_STATUS_PROGRAM = {
+  'akan-dibuka': 'Akan dibuka',
+  dibuka: 'Pendaftaran dibuka',
+  'segera-tutup': 'Segera ditutup',
+  selesai: 'Sudah ditutup',
+  'perlu-dicek': 'Tanggal perlu dicek',
+}
+export const WARNA_STATUS_PROGRAM = {
+  'akan-dibuka': 'badge-blue',
+  dibuka: 'badge-green',
+  'segera-tutup': 'badge-orange',
+  selesai: 'badge-red',
+  'perlu-dicek': 'badge-navy',
+}
+
 export const LABEL_STATUS_SESI = {
+  tersedia: 'Tersedia',
+  penuh: 'Kuota penuh',
   terjadwal: 'Terjadwal',
   menunggu: 'Menunggu konfirmasi',
   selesai: 'Selesai',
@@ -55,4 +73,6 @@ export const LABEL_STATUS_SESI = {
 }
 
 // warna badge kategori artikel edukasi
+export const FORMAT_PROGRAM = { dalam_negeri: 'Dalam negeri', luar_negeri: 'Luar negeri', online: 'Online', campuran: 'Campuran' }
+
 export const WARNA_ARTIKEL = { Keamanan: 'badge-red', Beasiswa: 'badge-gold', Lomba: 'badge-orange', 'Tips Daftar': 'badge-blue' }

@@ -67,14 +67,17 @@ export function useAuth() {
     const akun = semuaAkun().find((a) => a.email === email.trim().toLowerCase())
     if (!akun) return { ok: false, pesan: 'Email belum terdaftar.' }
     if (sandi.length < 6) return { ok: false, pesan: 'Kata sandi minimal 6 karakter.' }
+    // akun buatan sendiri: sandinya dicek beneran. akun demo: bebas (minimal 6 karakter)
+    if (akun.sandi && akun.sandi !== sandi) return { ok: false, pesan: 'Kata sandi salah.' }
     simpanUser(akun)
     return { ok: true }
   }
 
-  function daftar({ nama, email, jenjang }) {
+  function daftar({ nama, email, jenjang, sandi }) {
     const emailRapi = email.trim().toLowerCase()
     if (semuaAkun().some((a) => a.email === emailRapi)) return { ok: false, pesan: 'Email sudah terdaftar.' }
-    const akunBaru = { email: emailRapi, nama: nama.trim(), jenjang, paketId: 1, paketBerakhir: null }
+    // !! sandi disimpan polos di localStorage cuma buat simulasi. di backend nanti pakai password_hash()
+    const akunBaru = { email: emailRapi, nama: nama.trim(), jenjang, sandi, paketId: 1, paketBerakhir: null }
     tulis(KUNCI_AKUN, [...baca(KUNCI_AKUN, []), akunBaru])
     simpanUser(akunBaru)
     return { ok: true }
@@ -93,6 +96,16 @@ export function useAuth() {
     simpanUser({ ...state.user, nama: nama.trim(), email: email.trim().toLowerCase(), jenjang })
   }
 
+  // ganti kata sandi: wajib isi sandi lama dulu. akun demo nggak punya sandi tersimpan, jadi sandi lamanya bebas (min. 6)
+  function gantiSandi(lama, baru) {
+    const akun = state.user
+    if (lama.length < 6 || (akun.sandi && akun.sandi !== lama)) return { ok: false, pesan: 'Kata sandi lama salah.' }
+    if (baru.length < 8) return { ok: false, pesan: 'Kata sandi baru minimal 8 karakter.' }
+    if (baru === lama) return { ok: false, pesan: 'Kata sandi baru harus berbeda dari yang lama.' }
+    simpanUser({ ...akun, sandi: baru })
+    return { ok: true }
+  }
+
   // dipanggil setelah pembayaran berhasil (sementara: simulasi)
   function aktifkanPremium(paket) {
     simpanUser({ ...state.user, paketId: paket.id, paketBerakhir: tanggalSetelahHari(paket.durasiHari) })
@@ -107,6 +120,7 @@ export function useAuth() {
     daftar,
     keluar,
     simpanProfil,
+    gantiSandi,
     aktifkanPremium,
   }
 }

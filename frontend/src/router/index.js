@@ -29,12 +29,8 @@ const routes = [
   },
 
   { path: '/edukasi', name: 'edukasi', component: () => import('../views/EdukasiView.vue'), meta: { title: 'Edukasi Anti-Scam' } },
-  {
-    path: '/edukasi/:id', name: 'artikel',
-    component: () => import('../views/edukasi/ArtikelDetailView.vue'),
-    props: (r) => ({ id: Number(r.params.id) }),
-    meta: { title: 'Artikel Edukasi' },
-  },
+  // artikel edukasi sekarang link ke situs luar, jadi halaman /edukasi/:id lama dialihkan ke daftar artikel
+  { path: '/edukasi/:id', redirect: '/edukasi' },
   { path: '/cek-keaslian', name: 'cek-keaslian', component: () => import('../views/CekKeaslianView.vue'), meta: { title: 'Cek Keaslian' } },
 
   // mentorship ada 3 tahap: pilih tujuan -> mentor di satu program -> profil + kelas + jadwal satu mentor

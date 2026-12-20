@@ -5,6 +5,7 @@ import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '../../composables/useAuth'
 import { JENJANG_PENGGUNA } from '../../config/label'
+import PasswordInput from '../../components/ui/PasswordInput.vue'
 import AuthSplitLayout from '../../components/auth/AuthSplitLayout.vue'
 
 const router = useRouter()
@@ -29,7 +30,7 @@ function kirim() {
   galat.value = validasi()
   galatUmum.value = ''
   if (Object.keys(galat.value).length) return
-  const hasil = daftar(form)
+  const hasil = daftar(form) // form.sandi ikut dikirim (sementara disimpan di browser, lihat useAuth)
   if (!hasil.ok) return (galatUmum.value = hasil.pesan)
   router.push('/')
 }
@@ -61,18 +62,18 @@ function kirim() {
       </div>
       <div class="field">
         <label class="label" for="r-sandi">Kata sandi</label>
-        <input id="r-sandi" v-model="form.sandi" class="input" :class="{ 'is-error': galat.sandi }" type="password" autocomplete="new-password" />
+        <PasswordInput id="r-sandi" v-model="form.sandi" :error="!!galat.sandi" autocomplete="new-password" />
         <p v-if="galat.sandi" class="error-text" role="alert">{{ galat.sandi }}</p>
       </div>
       <div class="field">
         <label class="label" for="r-ulang">Ulangi kata sandi</label>
-        <input id="r-ulang" v-model="form.ulang" class="input" :class="{ 'is-error': galat.ulang }" type="password" autocomplete="new-password" />
+        <PasswordInput id="r-ulang" v-model="form.ulang" :error="!!galat.ulang" autocomplete="new-password" />
         <p v-if="galat.ulang" class="error-text" role="alert">{{ galat.ulang }}</p>
       </div>
 
       <label class="setuju">
         <input v-model="form.setuju" type="checkbox" />
-        <span>Saya setuju dengan <RouterLink :to="{ name: 'syarat' }" target="_blank">syarat dan ketentuan</RouterLink>.</span>
+        <span>Saya setuju dengan <RouterLink :to="{ name: 'syarat' }" target="_blank" class="link">syarat dan ketentuan</RouterLink> Scholampia.</span>
       </label>
       <p v-if="galat.setuju" class="error-text" role="alert">{{ galat.setuju }}</p>
       <p v-if="galatUmum" class="error-text" role="alert">{{ galatUmum }}</p>
