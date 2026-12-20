@@ -7,7 +7,7 @@ CREATE DATABASE IF NOT EXISTS scholampia CHARACTER SET utf8mb4 COLLATE utf8mb4_u
 USE scholampia;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS jadwal_sesi, materi_kelas, mentor_program, mentor_riwayat, mentor,
+DROP TABLE IF EXISTS users, jadwal_sesi, materi_kelas, mentor_program, mentor_riwayat, mentor,
   program_timeline, program_langkah, program_dokumen, program_deskripsi, program_jenjang, program, penyelenggara;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -1355,3 +1355,52 @@ INSERT INTO jadwal_sesi (id_jadwal, id_mentor, id_program, topik, mulai, selesai
 (39, 16, 28, 'Overview program', '2026-12-16 10:00:00', '11:00:00', 15, 11, 'https://meet.example.com/scholampia/raka-epicuii-sesi1', 'selesai'),
 (40, 16, 28, 'Panduan pendaftaran', '2026-12-23 10:00:00', '11:30:00', 15, 11, 'https://meet.example.com/scholampia/raka-epicuii-sesi2', 'selesai');
 
+CREATE TABLE `users` (
+  `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama` varchar(100) NOT NULL,
+  `email` varchar(120) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `role` enum('user','admin') NOT NULL DEFAULT 'user',
+  `peran_aplikasi` varchar(50) DEFAULT 'Pengguna Gratis',
+  `jenjang` varchar(30) DEFAULT NULL,
+  `asal_instansi` varchar(150) DEFAULT NULL,
+  `tanggal_daftar` date DEFAULT NULL,
+  `status_langganan` varchar(30) DEFAULT 'Gratis',
+  `berakhir_langganan` date DEFAULT NULL,
+  `foto` varchar(100) DEFAULT NULL,
+  `catatan` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_users_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `users` (`id`, `nama`, `email`, `password`, `role`, `peran_aplikasi`, `jenjang`, `asal_instansi`, `tanggal_daftar`, `status_langganan`, `berakhir_langganan`, `foto`, `catatan`, `created_at`) VALUES
+(1, 'Admin Utama Scholampia', 'admin.utama@example.com', '$2y$10$NqvjnFD.AjenEj3UTQ1tN.ajn5vqz/VjWHrbanjYnLxoolOard8Ta', 'admin', 'Admin', NULL, NULL, '2026-11-20', NULL, NULL, 'avatar-admin-01.png', NULL, '2026-12-20 17:36:41'),
+(2, 'Admin Verifikator Satu', 'admin.verif1@example.com', '$2y$10$bIlWeDDUwyNL1emowbezEuq8rgJnlbj4vNyx2Mip0beLTg8IvSGfW', 'admin', 'Admin', NULL, NULL, '2026-11-22', NULL, NULL, 'avatar-admin-02.png', NULL, '2026-12-20 17:36:41'),
+(3, 'Admin Verifikator Dua', 'admin.verif2@example.com', '$2y$10$UzX1r770JCEAeOBim91Jg.Q5tg89xNSyo.ST8z.o2ORASeM.iHGe6', 'admin', 'Admin', NULL, NULL, '2026-12-01', NULL, NULL, NULL, NULL, '2026-12-20 17:36:41'),
+(4, 'Putri Maharani', 'putri.maharani@example.com', '$2y$10$tDIlbdVlSyuDrDVw0YdXYeg/bgL9Jpbmbm.CwAkj2zSerkfWYQahe', 'user', 'Pengguna Gratis', 'SMA/SMK', 'SMA Negeri 1 Contoh', '2026-12-12', 'Gratis', NULL, 'avatar-user-01.png', NULL, '2026-12-20 17:36:41'),
+(5, 'Rangga Prasetyo', 'rangga.prasetyo@example.com', '$2y$10$fSXB8FRITXrA0J9d/XNh7urkPJIPgkvoBuHuDTk2DftYB8XwnxonW', 'user', 'Pengguna Gratis', 'S1', 'Universitas Islam Indonesia', '2026-12-09', 'Gratis', NULL, NULL, NULL, '2026-12-20 17:36:41'),
+(6, 'Citra Dewanti', 'citra.dewanti@example.com', '$2y$10$Ys1cDyVoiw.Y7ZBROAWQ3e6t6OQ5FvIIDKXlSBwMn2u21dcUgJaOK', 'user', 'Pengguna Gratis', 'D2/D3', 'Politeknik Negeri Contoh', '2026-12-13', 'Gratis', NULL, 'avatar-user-03.png', NULL, '2026-12-20 17:36:41'),
+(7, 'Bagas Setiawan', 'bagas.setiawan@example.com', '$2y$10$xfYgQe2bDjIkfBIxSZY1beOsofMvURes1CQLdq9V0mVG.pK.DpICq', 'user', 'Pengguna Gratis', 'S1', 'Universitas Gadjah Mada', '2026-12-16', 'Gratis', NULL, NULL, NULL, '2026-12-20 17:36:41'),
+(8, 'Nabila Azzahra', 'nabila.azzahra@example.com', '$2y$10$aHORgjnD3ZjbbXq4pc0itOpf.By7TMgLtU0Bh6ffFrdWsjm8g9jHG', 'user', 'Pengguna Gratis', 'SMA/SMK', 'SMK Negeri 2 Contoh', '2026-12-18', 'Gratis', NULL, 'avatar-user-05.png', NULL, '2026-12-20 17:36:41'),
+(9, 'Yoga Firmansyah', 'yoga.firmansyah@example.com', '$2y$10$wVgdO16Q4W2bf/qIZTsl8uZ780W8J/I0ns/fpEZdaHdQc1FuV2C4a', 'user', 'Pengguna Gratis', 'S2', 'Universitas Indonesia', '2026-10-23', 'Premium berakhir', '2026-12-02', NULL, 'pernah premium (langganan sudah berakhir)', '2026-12-20 17:36:41'),
+(10, 'Intan Permatasari', 'intan.permatasari@example.com', '$2y$10$V0COF.bhN.hBjnIbRSfGAeUnh4Y5i8VMo3H.sSrf/SQVUSiJgbXbi', 'user', 'Pengguna Gratis', 'Fresh Graduate', 'Universitas Negeri Yogyakarta', '2026-12-21', 'Gratis', NULL, 'avatar-user-07.png', NULL, '2026-12-20 17:36:41'),
+(11, 'Fadhil Ramadhan', 'fadhil.ramadhan@example.com', '$2y$10$8cMr38t5rmq2qh62zgEU9el5Au0KQyGR19nbWP1l9gLRZ2cCba2A2', 'user', 'Pengguna Gratis', 'S1', 'Telkom University', '2026-12-23', 'Gratis', NULL, NULL, NULL, '2026-12-20 17:36:41'),
+(12, 'Melati Kusumawati', 'melati.kusumawati@example.com', '$2y$10$sDBu4KxUghPVvmS1pjr8buBf94c52xlbJWmtxMGJdjqNnJ/XkeDWi', 'user', 'Pengguna Gratis', 'SMP', 'SMP Negeri 3 Contoh', '2026-12-25', 'Gratis', NULL, 'avatar-user-09.png', NULL, '2026-12-20 17:36:41'),
+(13, 'Dimas Anggoro', 'dimas.anggoro@example.com', '$2y$10$ZtFZ9shvv7JdgRCDDZiESeZ1dpaO397IyloGsTyHQAqU1TdXwj0Ja', 'user', 'Pengguna Gratis', 'S1', 'Universitas Andalas', '2026-10-13', 'Premium berakhir', '2026-11-22', NULL, 'pernah premium (langganan sudah berakhir)', '2026-12-20 17:36:41'),
+(14, 'Aisyah Zahra', 'aisyah.zahra@example.com', '$2y$10$VaUS7S7IHCtjQ9nQVmbHwuvtRpC8ZwLTGgZ.ICuRJkeaeShli0tV.', 'user', 'Pengguna Premium', 'S1', 'Universitas Islam Indonesia', '2026-11-27', 'Premium aktif', '2027-05-26', 'avatar-user-10.png', NULL, '2026-12-20 17:36:41'),
+(15, 'Rafi Maulana', 'rafi.maulana@example.com', '$2y$10$opuZiJeupLyuPpZwLAqlbu4m9VrqPA/gqI.wJeT.71f3ZUECwzXjy', 'user', 'Pengguna Premium', 'S1', 'Universitas Gadjah Mada', '2026-11-26', 'Premium aktif', '2027-01-29', 'avatar-user-11.png', NULL, '2026-12-20 17:36:41'),
+(16, 'Tiara Anindya', 'tiara.anindya@example.com', '$2y$10$RnfmMM.BCoMlUOD5aOmaAeaFBGhtN/QZUh5/A0RA/BJ5fxnp7AoJS', 'user', 'Pengguna Premium', 'SMA/SMK', 'SMA Negeri 5 Contoh', '2026-11-16', 'Premium aktif', '2027-01-21', NULL, NULL, '2026-12-20 17:36:41'),
+(17, 'Kenzo Alfarizi', 'kenzo.alfarizi@example.com', '$2y$10$Zpv5gzchq9Jkn/.U9MnJf.M4rMdvQoJsz1rqdCPyaASa8gvWxHT3K', 'user', 'Pengguna Premium', 'S1', 'Telkom University', '2026-11-12', 'Premium aktif', '2027-11-12', 'avatar-user-13.png', NULL, '2026-12-20 17:36:41'),
+(18, 'Maharani Sekar', 'maharani.sekar@example.com', '$2y$10$37dh7Um7MehBYFRgvviNJu3H04kMUqdj8GkpyF77ZvT1xgbvRG0pm', 'user', 'Pengguna Premium', 'D2/D3', 'Politeknik Negeri Contoh', '2026-12-11', 'Premium aktif', '2027-06-10', 'avatar-user-14.png', NULL, '2026-12-20 17:36:41'),
+(19, 'Galih Pangestu', 'galih.pangestu@example.com', '$2y$10$8p.QfbW85wnjJg/QJ9oPm.x9Iogiqr00QQFTd5U1XQURvFK0dyPG.', 'user', 'Pengguna Premium', 'S2', 'Institut Teknologi Bandung', '2026-12-26', 'Premium aktif', '2027-12-27', NULL, NULL, '2026-12-20 17:36:41'),
+(20, 'Zahwa Khairunnisa', 'zahwa.khairunnisa@example.com', '$2y$10$2dEbqYYQr.aSQe.5E9ABPejOaaX/6FYIWtjMBxVPYbxfmxnaCXMOK', 'user', 'Pengguna Premium', 'Fresh Graduate', 'Universitas Brawijaya', '2027-01-04', 'Premium aktif', '2027-02-04', 'avatar-user-16.png', NULL, '2026-12-20 17:36:41'),
+(21, 'Bayu Nugroho', 'bayu.nugroho@example.com', '$2y$10$dV0O6mbiJvnRELyjc15CbeOodhCaZolCPQyDmVR3sMSOQFF9pQ4Am', 'user', 'Pengguna Premium', 'S1', 'Universitas Diponegoro', '2026-10-12', 'Premium aktif', '2027-04-11', 'avatar-user-17.png', NULL, '2026-12-20 17:36:41'),
+(22, 'Cantika Ayuningtyas', 'cantika.ayuningtyas@example.com', '$2y$10$w1nAyn.OvRAfMJZbsdMxhukduMzx300.jE/vwwl1MsH4mhh0PyQee', 'user', 'Pengguna Premium', 'S1', 'Universitas Airlangga', '2026-12-01', 'Premium aktif', '2027-02-01', NULL, NULL, '2026-12-20 17:36:41'),
+(23, 'Raditya Pradana', 'raditya.pradana@example.com', '$2y$10$70eZ97mDnTg1nFf2WpPeA.WZ6TcONMyxuVitsXsqY/6yPJDGqGbla', 'user', 'Pengguna Premium', 'S1', 'Universitas Andalas', '2026-10-02', 'Premium aktif', '2027-10-03', 'avatar-user-19.png', NULL, '2026-12-20 17:36:41'),
+(24, 'Nadia Rahmawati', 'nadia.mentor@example.com', '$2y$10$gISJuFFuEq8W70XJo6cSce6ACfVuQA5dH3l1Gpbafno8H8qxRMDNi', 'user', 'Mentor (MNT-01)', 'S2', 'Universitas Indonesia', '2026-11-14', NULL, NULL, 'mentor-nadia.png', 'akun login mentor; di DB role tetap user', '2026-12-20 17:36:41'),
+(25, 'Fajar Pratama', 'fajar.mentor@example.com', '$2y$10$K101mZ8Nq.P5mGCmJuKkC.AW3BTVLnxI/O2O0J9E4iUyrCISWmyCK', 'user', 'Mentor (MNT-02)', 'S1', 'Institut Teknologi Sepuluh Nopember', '2026-11-14', NULL, NULL, 'mentor-fajar.png', 'akun login mentor; di DB role tetap user', '2026-12-20 17:36:41'),
+(26, 'Bima Saputra', 'bima.mentor@example.com', '$2y$10$GOV8mnr.1H8I4ShcJ7z.neuVdeO6FavFdONud6wnrQC/fQ/waQXte', 'user', 'Mentor (MNT-06)', 'S1', 'Universitas Brawijaya', '2026-11-15', NULL, NULL, 'mentor-bima.png', 'akun login mentor; di DB role tetap user', '2026-12-20 17:36:41'),
+(27, 'Perwakilan Yayasan Cahaya Nusantara', 'panitia.cahaya@example.com', '$2y$10$AveA3zLQIti1fn0G2J60jeLFuAlRP2ocbbrbVnDM4BdTGwY29CB6e', 'user', 'Penyelenggara (fiktif)', NULL, 'Yayasan Cahaya Nusantara (FIKTIF)', '2026-11-24', NULL, NULL, NULL, 'akun penyelenggara fiktif; di DB role tetap user', '2026-12-20 17:36:41'),
+(28, 'Panitia Nusantara Inovasi', 'panitia.nusantara@example.com', '$2y$10$wqrgAPiINYZ0eRaI4gt.0OyRaX91wsOtxQ5NnOk7DHJ79kD1z1Fe2', 'user', 'Penyelenggara (fiktif)', NULL, 'Nusantara Inovasi Pelajar (FIKTIF)', '2026-12-27', NULL, NULL, NULL, 'akun penyelenggara fiktif (status menunggu verifikasi)', '2026-12-20 17:36:41'),
+(29, 'Budi Santoso', 'budi.test@example.com', '$2y$10$QAZHCLqhYC8oQUbIVVyjP.qfQtLyEA7xa0w8fKq/d8peWPLaL4pJy', 'user', 'Pengguna Gratis', 'S2', NULL, NULL, 'Gratis', NULL, NULL, NULL, '2026-12-20 18:36:26');
