@@ -1,0 +1,45 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    container_name: scholampia-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - php
+
+  php:
+    build: ./docker/php
+    container_name: scholampia-php
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASS: rahasia
+    volumes:
+      - ./backend:/var/www/html/backend
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: scholampia-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rahasia
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/db:/docker-entrypoint-initdb.d:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: scholampia-pma
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:

@@ -160,3 +160,47 @@ export async function kirimBookingMentoring({
 
   return buatSesiMentoring(payload)
 }
+
+// ---------------------------------------------------------------------------
+// DITAMBAHKAN KEMBALI: tiga halaman Vue masih meng-import dua fungsi ini
+// (ProgramDetailView, MentorProgramView, MentorDetailView). Tanpa ini
+// `npm run build` gagal dengan error MISSING_EXPORT.
+// ---------------------------------------------------------------------------
+
+// id program dari satu baris bimbingan (mendukung bentuk { programId } maupun { program: { id } })
+function idProgramBimbingan(b) {
+  return b?.programId ?? b?.program?.id
+}
+
+function bimbinganUntukProgram(mentor, programId) {
+  return mentor.bimbingan.find((b) => String(idProgramBimbingan(b)) === String(programId))
+}
+
+// dipakai MentorDetailView.vue
+export async function ambilMentorById(id) {
+  const semua = await ambilDaftarMentor()
+  const m = semua.find((x) => String(x.id) === String(id))
+  if (!m) return null
+
+  const peran = [...new Set(m.bimbingan.map((b) => b.peran).filter(Boolean))]
+  return {
+    ...m,
+    peran: m.peran ?? peran,
+    jumlahBeasiswa: m.jumlahBeasiswa ?? m.bimbingan.filter((b) => b.program?.kategori === 'beasiswa').length,
+    jumlahLomba: m.jumlahLomba ?? m.bimbingan.filter((b) => b.program?.kategori === 'lomba').length,
+  }
+}
+
+// dipakai ProgramDetailView.vue dan MentorProgramView.vue (hasilnya berupa array mentor)
+export async function ambilMentorByProgram(programId) {
+  const semua = await ambilDaftarMentor()
+  return semua
+    .filter((m) => bimbinganUntukProgram(m, programId))
+    .map((m) => ({
+      ...m,
+      peranDiProgram: bimbinganUntukProgram(m, programId).peran ?? m.peranDiProgram,
+      lainnya: m.bimbingan
+        .filter((b) => String(idProgramBimbingan(b)) !== String(programId))
+        .map((b) => b.program),
+    }))
+}
