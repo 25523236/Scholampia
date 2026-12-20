@@ -17,6 +17,8 @@
 .badge-blue { background: var(--c-blue); }
 .badge-green { background: var(--c-green); }
 .badge-gold { background: var(--c-gold); }
+.badge-orange { background: var(--c-orange); }
+.badge-red { background: var(--c-red); }
 .chip { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 6px; background: var(--c-chip); font-size: 0.75rem; font-weight: 600; }
 
 /* pill status buat laporan risiko dan status pembayaran */
@@ -50,3 +52,6 @@
 
 /* kotak info (kosong / gagal muat) */
 .state-box { padding: var(--space-6) var(--space-4); text-align: center; color: var(--c-muted); background: var(--c-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+
+/* tulisan kecil huruf kapital di atas judul halaman (PUSAT EDUKASI, TENTANG KAMI, dst) */
+.eyebrow { margin: 0 0 var(--space-2); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }

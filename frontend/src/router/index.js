@@ -29,14 +29,28 @@ const routes = [
   },
 
   { path: '/edukasi', name: 'edukasi', component: () => import('../views/EdukasiView.vue'), meta: { title: 'Edukasi Anti-Scam' } },
+  {
+    path: '/edukasi/:id', name: 'artikel',
+    component: () => import('../views/edukasi/ArtikelDetailView.vue'),
+    props: (r) => ({ id: Number(r.params.id) }),
+    meta: { title: 'Artikel Edukasi' },
+  },
   { path: '/cek-keaslian', name: 'cek-keaslian', component: () => import('../views/CekKeaslianView.vue'), meta: { title: 'Cek Keaslian' } },
 
-  { path: '/mentorship', name: 'mentorship', component: () => import('../views/mentor/MentorListView.vue'), meta: { title: 'Mentorship' } },
+  // mentorship ada 3 tahap: pilih tujuan -> mentor di satu program -> profil + kelas + jadwal satu mentor
+  { path: '/mentorship', name: 'mentorship', component: () => import('../views/mentor/MentorshipView.vue'), meta: { title: 'Mentorship' } },
   {
-    path: '/mentorship/:id', name: 'mentor-detail',
+    path: '/mentorship/program/:programId', name: 'mentor-program',
+    component: () => import('../views/mentor/MentorProgramView.vue'),
+    props: (r) => ({ programId: Number(r.params.programId) }),
+    meta: { title: 'Mentor per Program' },
+  },
+  {
+    path: '/mentorship/mentor/:id', name: 'mentor-detail',
     component: () => import('../views/mentor/MentorDetailView.vue'),
-    props: (r) => ({ id: Number(r.params.id) }),
-    meta: { title: 'Jadwalkan Sesi' },
+    // ?program=ID = kelas yang langsung kebuka, ?lihat=jadwal = langsung scroll ke jadwal
+    props: (r) => ({ id: Number(r.params.id), programId: Number(r.query.program) || null, lihat: r.query.lihat || '' }),
+    meta: { title: 'Profil Mentor' },
   },
 
   { path: '/paket', name: 'paket', component: () => import('../views/PaketView.vue'), meta: { title: 'Pilih Paket' } },
@@ -47,6 +61,12 @@ const routes = [
     meta: { title: 'Pembayaran', auth: true },
   },
   { path: '/profil', name: 'profil', component: () => import('../views/ProfilView.vue'), meta: { title: 'Profil', auth: true } },
+
+  // halaman info yang ditaut dari footer
+  { path: '/tentang-kami', name: 'tentang', component: () => import('../views/info/TentangKamiView.vue'), meta: { title: 'Tentang Kami' } },
+  { path: '/kontak-kami', name: 'kontak', component: () => import('../views/info/KontakView.vue'), meta: { title: 'Kontak Kami' } },
+  { path: '/privacy-policy', name: 'privacy', component: () => import('../views/info/PrivacyView.vue'), meta: { title: 'Privacy Policy' } },
+  { path: '/syarat-dan-ketentuan', name: 'syarat', component: () => import('../views/info/SyaratView.vue'), meta: { title: 'Syarat dan Ketentuan' } },
 
   { path: '/login', name: 'login', component: () => import('../views/auth/LoginView.vue'), meta: { title: 'Masuk', blank: true } },
   { path: '/daftar', name: 'daftar', component: () => import('../views/auth/RegisterView.vue'), meta: { title: 'Daftar', blank: true } },

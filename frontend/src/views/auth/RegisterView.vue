@@ -72,7 +72,7 @@ function kirim() {
 
       <label class="setuju">
         <input v-model="form.setuju" type="checkbox" />
-        <span>Saya setuju dengan syarat dan ketentuan.</span>
+        <span>Saya setuju dengan <RouterLink :to="{ name: 'syarat' }" target="_blank">syarat dan ketentuan</RouterLink>.</span>
       </label>
       <p v-if="galat.setuju" class="error-text" role="alert">{{ galat.setuju }}</p>
       <p v-if="galatUmum" class="error-text" role="alert">{{ galatUmum }}</p>

@@ -5,7 +5,7 @@ import { computed } from 'vue'
 import SafeImage from '../ui/SafeImage.vue'
 import { formatTanggal } from '../../utils/format'
 import { labelBiaya } from '../../utils/program'
-import { LABEL_KATEGORI } from '../../config/label'
+import { LABEL_KATEGORI, WARNA_KATEGORI } from '../../config/label'
 
 const props = defineProps({
   program: { type: Object, required: true },
@@ -26,7 +26,7 @@ const gratis = computed(() => props.program.biaya === 0)
     </RouterLink>
 
     <div class="program__tag">
-      <span class="badge badge-blue">{{ LABEL_KATEGORI[program.kategori] }}</span>
+      <span class="badge" :class="WARNA_KATEGORI[program.kategori]">{{ LABEL_KATEGORI[program.kategori] }}</span>
       <span class="badge" :class="gratis ? 'badge-green' : 'badge-gold'">{{ labelBiaya(program) }}</span>
     </div>
 

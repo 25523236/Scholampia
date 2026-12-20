@@ -5,7 +5,7 @@ import { computed } from 'vue'
 import { useAsync } from '../../composables/useAsync'
 import { ambilProgramById } from '../../services/programService'
 import { ambilMentorByProgram } from '../../services/mentorService'
-import { LABEL_KATEGORI } from '../../config/label'
+import { LABEL_KATEGORI, WARNA_KATEGORI } from '../../config/label'
 import { labelBiaya } from '../../utils/program'
 import DataState from '../../components/ui/DataState.vue'
 import SafeImage from '../../components/ui/SafeImage.vue'
@@ -35,7 +35,7 @@ const punyaMentor = computed(() => (mentor.value ?? []).length > 0)
           <SafeImage class="kepala__gambar" :src="program.poster" :alt="'Poster ' + program.judul" />
           <div>
             <div class="kepala__tag">
-              <span class="badge badge-navy">{{ LABEL_KATEGORI[program.kategori] }}</span>
+              <span class="badge" :class="WARNA_KATEGORI[program.kategori]">{{ LABEL_KATEGORI[program.kategori] }}</span>
               <span class="badge" :class="program.biaya === 0 ? 'badge-green' : 'badge-gold'">{{ labelBiaya(program) }}</span>
             </div>
             <h1 class="kepala__judul">{{ program.judul }}</h1>
@@ -69,7 +69,7 @@ const punyaMentor = computed(() => (mentor.value ?? []).length > 0)
               <span class="badge badge-gold">Premium</span>
               <h2 class="card-title premium__judul">Tingkatkan peluang lolosmu!</h2>
               <p>Dapatkan bimbingan, <em>insight</em> penilaian, bedah berkas, dan tips lolos langsung dari ahlinya.</p>
-              <RouterLink :to="{ name: 'mentorship', query: { program: program.id } }" class="btn btn-outline btn-block">Lihat Mentor</RouterLink>
+              <RouterLink :to="{ name: 'mentor-program', params: { programId: program.id } }" class="btn btn-outline btn-block">Lihat Mentor</RouterLink>
             </section>
           </div>
         </div>

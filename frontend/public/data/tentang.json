@@ -1,0 +1,50 @@
+{
+  "label": "Tentang kami",
+  "judul": "Mengenal Scholampia Lebih Dekat",
+  "pengantar": "Peluang beasiswa dan kompetisi seharusnya membuka jalan masa depan, bukan justru merugikan. Kami membangun Scholampia agar kamu punya ruang tepercaya untuk mencari informasi resmi sekaligus belajar melindungi diri dari penipuan.",
+  "fitur": [
+    {
+      "judul": "Katalog Terverifikasi",
+      "isi": "Temukan informasi beasiswa dan lomba yang sudah dipastikan kejelasan penyelenggara, persyaratan, dan tenggat waktunya."
+    },
+    {
+      "judul": "Edukasi Anti-Scam",
+      "isi": "Kenali ciri penipuan lewat panduan singkat dan contoh perbandingan pengumuman asli vs palsu."
+    },
+    {
+      "judul": "Cek AI & Mentoring",
+      "isi": "Gunakan fitur Premium untuk menilai potensi risiko program mencurigakan dan matangkan persiapanmu bersama mentor berpengalaman."
+    }
+  ],
+  "misi": {
+    "judul": "Misi kami",
+    "isi": "Menyediakan pusat informasi beasiswa dan perlombaan terverifikasi agar pelajar, mahasiswa, dan fresh graduate dapat terhindar dari penipuan berkedok engagement farming, pungutan biaya fiktif, maupun penyalahgunaan data pribadi, sekaligus membekali mereka lewat panduan literasi anti-scam, pemeriksaan skor risiko, dan bimbingan persiapan langsung bersama penyelenggara resmi maupun alumni pemenang."
+  },
+  "timJudul": "Tim Kami",
+  "tim": [
+    {
+      "nama": "Assyifa Nur Fauziyah Jaelani",
+      "nim": "25523200",
+      "peran": "Project Manager & Full Stack Developer",
+      "foto": null
+    },
+    {
+      "nama": "Diah Putri Pertiwi",
+      "nim": "25523236",
+      "peran": "Back End Developer",
+      "foto": null
+    },
+    {
+      "nama": "Firstly Javierrazel Hermawan",
+      "nim": "25523158",
+      "peran": "UI/UX Designer & Back End Developer",
+      "foto": null
+    },
+    {
+      "nama": "Hafidz Afrian",
+      "nim": "25523142",
+      "peran": "Back End Developer",
+      "foto": null
+    }
+  ]
+}

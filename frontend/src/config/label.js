@@ -17,17 +17,26 @@ export const LABEL_BIDANG = {
   umum: 'Umum / multibidang',
 }
 
-// peran mentor (dipakai di chip filter, badge kartu, dan halaman detail)
-export const LABEL_PERAN = {
-  'alumni-beasiswa': 'Alumni Penerima Beasiswa',
-  'pemenang-lomba': 'Pemenang Lomba',
-  'penyelenggara-beasiswa': 'Penyelenggara Beasiswa',
-  'penyelenggara-lomba': 'Penyelenggara Lomba',
+// warna badge kategori: beasiswa emas, lomba oranye (sesuai prototipe).
+// nama kelasnya ada di styles/komponen.css
+export const WARNA_KATEGORI = { beasiswa: 'badge-gold', lomba: 'badge-orange' }
+
+// peran mentor itu nempel ke PROGRAM, bukan ke orangnya. satu mentor bisa jadi "alumni penerima"
+// di program A tapi "pemenang" di program B. makanya kunci perannya: penerima | pemenang | lembaga,
+// dan tulisannya beda-beda tergantung dipakai di mana:
+//  - profil : badge di profil mentor dan kartu dashboard
+//  - baris  : tulisan kecil di daftar "Program yang dibimbing"
+//  - kartu  : keterangan di kartu mentor pada halaman per program
+//  - chip   : tombol filter peran
+export const PERAN = {
+  penerima: { profil: 'Alumni penerima beasiswa', baris: 'Alumni penerima', kartu: 'Alumni penerima program ini', chip: 'Alumni penerima' },
+  pemenang: { profil: 'Pemenang lomba', baris: 'Pemenang', kartu: 'Pemenang program ini', chip: 'Pemenang lomba' },
+  lembaga: { profil: 'Perwakilan lembaga penyelenggara', baris: 'Perwakilan lembaga', kartu: 'Perwakilan lembaga penyelenggara', chip: 'Perwakilan lembaga' },
 }
 
-// 6 materi kelas mentoring (sama buat semua mentor, sesuai prototipe)
+// 6 materi kelas mentoring (sama buat semua mentor dan semua program, sesuai prototipe)
 export const MATERI_KELAS = [
-  'Overview beasiswa',
+  'Overview program',
   'Tahapan dan timeline seleksi',
   'Panduan pendaftaran',
   'Sesi bimbingan',
@@ -44,3 +53,6 @@ export const LABEL_STATUS_SESI = {
   selesai: 'Selesai',
   dibatalkan: 'Dibatalkan',
 }
+
+// warna badge kategori artikel edukasi
+export const WARNA_ARTIKEL = { Keamanan: 'badge-red', Beasiswa: 'badge-gold', Lomba: 'badge-orange', 'Tips Daftar': 'badge-blue' }
