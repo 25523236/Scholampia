@@ -26,10 +26,10 @@ const keJadwal = computed(() => ({ ...keProfil.value, query: { ...keProfil.value
     <!-- tampilan dashboard -->
     <template v-if="variant === 'dashboard'">
       <SafeImage class="mentor__foto" :src="mentor.foto" jenis="avatar" />
-      <span class="badge badge-gold mentor__peran">{{ PERAN[mentor.peranUtama].profil }}</span>
+      <span class="badge badge-gold mentor__peran">{{ PERAN[mentor.peranUtama]?.profil || mentor.peranUtama || 'Mentor' }}</span>
       <h3 class="mentor__nama">{{ mentor.nama }}</h3>
       <p class="mentor__riwayat">{{ mentor.riwayat }}</p>
-      <p class="mentor__program">Program: {{ mentor.bimbingan[0].program.judul }}</p>
+      <p class="mentor__program">Program: {{ mentor.bimbingan?.[0]?.program?.judul || '-' }}</p>
       <RouterLink :to="{ name: 'mentor-detail', params: { id: mentor.id } }" class="btn btn-primary btn-block mentor__tombol">Lihat Profil Mentor</RouterLink>
     </template>
 
@@ -39,7 +39,7 @@ const keJadwal = computed(() => ({ ...keProfil.value, query: { ...keProfil.value
         <SafeImage class="mentor__avatar" :src="mentor.foto" jenis="avatar" />
         <div>
           <h3 class="mentor__nama">{{ mentor.nama }}</h3>
-          <p class="mentor__kartu">{{ PERAN[mentor.peranDiProgram].kartu }}</p>
+          <p class="mentor__kartu">{{ PERAN[mentor.peranDiProgram]?.kartu || mentor.peranDiProgram || 'Mentor' }}</p>
         </div>
       </div>
       <div v-if="mentor.lainnya.length" class="mentor__lain">

@@ -61,3 +61,11 @@ export async function postApi(path, payload) {
   }
   return data
 }
+
+export function ambilSesiMentoring() {
+  return getApi('mentoring_sessions.php')
+}
+
+export function buatSesiMentoring(payload) {
+  return postApi('mentoring_sessions.php', payload)
+}
