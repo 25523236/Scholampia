@@ -1,5 +1,5 @@
 <script setup>
-// halaman pilih paket. empat kartu dari paket.json; kartu yang sedang dipakai user ditandai.
+// halaman pilih paket. empat kartu dari paket.json/fallback Figma; kartu yang sedang dipakai user ditandai.
 import { useAsync } from '../composables/useAsync'
 import { useAuth } from '../composables/useAuth'
 import { ambilPaket } from '../services/paketService'
@@ -17,15 +17,37 @@ const { data, loading, error, muat } = useAsync(ambilPaket)
 
     <DataState :loading="loading" :error="error" @ulang="muat">
       <div class="grid-paket">
-        <PaketCard v-for="p in data" :key="p.id" :paket="p" :aktif="p.id === paketAktifId" />
+        <PaketCard
+          v-for="p in data"
+          :key="p.id"
+          :paket="p"
+          :aktif="p.id === paketAktifId"
+          :class="{ 'paket-card--pro': Number(p.harga) > 0 }"
+        />
       </div>
     </DataState>
   </section>
 </template>
 
 <style scoped>
-/* 1 kolom di hp, 2 di tablet, 4 di desktop */
-.grid-paket { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
-@media (min-width: 600px) { .grid-paket { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .grid-paket { grid-template-columns: repeat(4, 1fr); } }
+.grid-paket {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+@media (min-width: 600px) {
+  .grid-paket {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .grid-paket {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+:deep(.paket-card--pro) {
+  border-color: #d4af37;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.14);
+}
 </style>

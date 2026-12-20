@@ -1,10 +1,11 @@
 <script setup>
 // halaman profil. data diri cuma bisa diubah setelah klik ikon pensil (mode edit), kata sandi nggak pernah
 // ditampilkan: ganti sandi lewat pop-up yang wajib isi sandi lama dulu. halaman ini wajib login (meta.auth di router).
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
 import { useRiwayatCek } from '../composables/useRiwayatCek'
+import { ambilRiwayatCheckout } from '../services/paketService'
 import { JENJANG_PENGGUNA } from '../config/label'
 import { assetUrl, formatTanggal } from '../utils/format'
 import BaseModal from '../components/ui/BaseModal.vue'
@@ -16,7 +17,6 @@ const { riwayat } = useRiwayatCek()
 
 // ---- data diri ----
 const mengedit = ref(false)
-// salinan data user buat form, supaya perubahan baru kesimpen pas tombol Simpan ditekan
 const form = reactive({ nama: user.value.nama, email: user.value.email, jenjang: user.value.jenjang })
 const pesan = ref('')
 const error = ref('')
@@ -28,7 +28,7 @@ function mulaiEdit() {
   mengedit.value = true
 }
 function batal() {
-  Object.assign(form, { nama: user.value.nama, email: user.value.email, jenjang: user.value.jenjang }) // buang ketikan yang belum disimpan
+  Object.assign(form, { nama: user.value.nama, email: user.value.email, jenjang: user.value.jenjang })
   mengedit.value = false
   error.value = ''
 }
@@ -61,6 +61,13 @@ async function kirimSandi() {
   modalSandi.value = false
   sandiOk.value = 'Kata sandi berhasil diganti.'
 }
+
+// ---- riwayat checkout paket ----
+const riwayatCheckout = ref([])
+async function muatCheckout() {
+  riwayatCheckout.value = await ambilRiwayatCheckout(user.value?.email || '')
+}
+onMounted(muatCheckout)
 
 function logout() {
   keluar()
@@ -125,14 +132,22 @@ const PILL_LEVEL = { rendah: 'pill-aman', sedang: 'pill-waspada', tinggi: 'pill-
           <p class="paket">Saat ini: <strong>{{ isPremium ? 'Premium' : 'Gratis' }}</strong></p>
           <p v-if="isPremium && user.paketBerakhir" class="hint-text">Aktif sampai {{ formatTanggal(user.paketBerakhir) }}</p>
           <RouterLink v-if="!isPremium" to="/paket" class="btn btn-primary">Upgrade ke premium</RouterLink>
+
+          <ul v-if="riwayatCheckout.length" class="riwayat checkout-list">
+            <li v-for="(c, idx) in riwayatCheckout" :key="c.id_checkout ?? c.id ?? idx">
+              <span class="riwayat__judul">{{ c.nama_paket || `Paket #${c.id_paket}` }}</span>
+              <span class="pill pill-aman">{{ c.status_pembayaran || c.status || 'lunas' }}</span>
+              <span class="riwayat__tgl">{{ c.metode_pembayaran || '-' }}</span>
+            </li>
+          </ul>
         </section>
+
         <section class="card">
           <h2 class="card-title">Riwayat cek AI</h2>
           <p v-if="riwayat.length === 0" class="hint-text">Belum ada riwayat. Coba fitur Cek Keaslian.</p>
           <ul v-else class="riwayat">
             <li v-for="(r, i) in riwayat" :key="i">
               <span class="riwayat__judul">{{ r.judul }}</span>
-              <!-- skor ditulis dengan % biar jelas ini tingkat risiko, bukan sekadar angka -->
               <span class="pill" :class="PILL_LEVEL[r.level]" :title="'Skor risiko ' + r.skor + ' dari 100'">{{ r.skor }}%</span>
               <span class="riwayat__tgl">{{ formatTanggal(r.tanggal) }}</span>
             </li>
@@ -181,6 +196,7 @@ const PILL_LEVEL = { rendah: 'pill-aman', sedang: 'pill-waspada', tinggi: 'pill-
 .modal-judul { margin: 0 0 var(--space-4); font-size: 1.3rem; }
 .pesan-ok { margin: var(--space-3) 0; color: #0d4a14; font-weight: 500; }
 .paket { margin: 0 0 var(--space-3); }
+.checkout-list { margin-top: var(--space-3); }
 .riwayat { margin: 0; padding: 0; list-style: none; }
 .riwayat li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--c-border); }
 .riwayat__judul { overflow-wrap: anywhere; }
