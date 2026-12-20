@@ -12,10 +12,10 @@ const URUTAN_PERAN = ['penerima', 'pemenang', 'lembaga']
 // "JOIN" manual: tempelin objek program ke tiap baris bimbingan dan jadwal.
 // hasilnya dipakai semua fungsi di bawah, jadi join-nya cukup ditulis di sini.
 async function ambilGabungan() {
-  const [penyelenggara, program] = await Promise.all([ambilJson('penyelenggara'), ambilSemuaProgram()])
+  const [mentor, program] = await Promise.all([ambilJson('mentor'), ambilSemuaProgram()])
   const programById = new Map(program.map((p) => [p.id, p]))
 
-  return penyelenggara
+  return mentor
     // yang tampil cuma yang sudah diverifikasi admin dan memang membimbing sesuatu
     .filter((o) => o.statusVerifikasi === 'terverifikasi' && o.bimbingan?.length)
     .map((o) => {
