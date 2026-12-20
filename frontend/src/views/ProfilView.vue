@@ -32,11 +32,12 @@ function batal() {
   mengedit.value = false
   error.value = ''
 }
-function simpan() {
+async function simpan() {
   if (!form.nama.trim()) return (error.value = 'Nama lengkap wajib diisi.')
   if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) return (error.value = 'Format email belum benar.')
   error.value = ''
-  simpanProfil(form)
+  const hasil = await simpanProfil(form)
+  if (!hasil.ok) return (error.value = hasil.pesan)
   mengedit.value = false
   pesan.value = 'Perubahan tersimpan.'
 }
@@ -52,10 +53,10 @@ function bukaSandi() {
   galatSandi.value = ''
   modalSandi.value = true
 }
-function kirimSandi() {
+async function kirimSandi() {
   if (!sandi.lama || !sandi.baru || !sandi.ulang) return (galatSandi.value = 'Semua kolom wajib diisi.')
   if (sandi.baru !== sandi.ulang) return (galatSandi.value = 'Kata sandi baru dan pengulangannya tidak sama.')
-  const hasil = gantiSandi(sandi.lama, sandi.baru)
+  const hasil = await gantiSandi(sandi.lama, sandi.baru)
   if (!hasil.ok) return (galatSandi.value = hasil.pesan)
   modalSandi.value = false
   sandiOk.value = 'Kata sandi berhasil diganti.'
