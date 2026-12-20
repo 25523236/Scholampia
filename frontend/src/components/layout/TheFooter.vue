@@ -1,9 +1,15 @@
 <script setup>
 // footer sesuai prototipe baru: tagline, "Tentang Scholampia", dan ikon media sosial.
+import { RouterLink } from 'vue-router'
 import { assetUrl } from '../../utils/format'
 
-// halaman-halaman ini belum ada di prototipe, jadi masih teks biasa (bukan link)
-const tentang = ['Tentang Kami', 'Kontak Kami', 'Privacy Policy', 'Syarat dan Ketentuan']
+// 4 halaman info, rutenya ada di router/index.js (name-nya dipakai buat link)
+const tentang = [
+  { teks: 'Tentang Kami', ke: 'tentang' },
+  { teks: 'Kontak Kami', ke: 'kontak' },
+  { teks: 'Privacy Policy', ke: 'privacy' },
+  { teks: 'Syarat dan Ketentuan', ke: 'syarat' },
+]
 
 // href '#' = placeholder. ganti ke akun resmi Scholampia kalau sudah ada
 const sosmed = [
@@ -26,7 +32,7 @@ const sosmed = [
       <div>
         <h2 class="footer__title">Tentang Scholampia</h2>
         <ul class="footer__list">
-          <li v-for="t in tentang" :key="t">{{ t }}</li>
+          <li v-for="t in tentang" :key="t.ke"><RouterLink :to="{ name: t.ke }">{{ t.teks }}</RouterLink></li>
         </ul>
       </div>
 
@@ -50,6 +56,7 @@ const sosmed = [
 .footer__teks { margin: 0 0 var(--space-3); max-width: 38ch; }
 .footer__title { margin: 0 0 var(--space-2); font-size: 1rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
 .footer__list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: 0.9rem; opacity: 0.9; }
+.footer__list a:hover { text-decoration: underline; }
 .footer__kecil { margin: 0 0 var(--space-3); font-size: 0.9rem; opacity: 0.9; }
 .footer__sosmed { display: grid; grid-template-columns: repeat(4, 44px); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 

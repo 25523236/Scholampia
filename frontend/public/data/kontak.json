@@ -1,0 +1,45 @@
+{
+  "label": "Kontak kami",
+  "judul": "Ada Pertanyaan atau Ingin Mengajukan Program?",
+  "pengantar": "Hubungi tim Scholampia untuk pertanyaan layanan, pelaporan indikasi penipuan, pengajuan program resmi, maupun pendaftaran mentor.",
+  "kategori": [
+    "Lapor Indikasi Scam",
+    "Pengajuan Program/Mentor",
+    "Pertanyaan Umum"
+  ],
+  "resmi": [
+    {
+      "label": "Email",
+      "nilai": "scholampia@scholampia.id",
+      "href": "mailto:scholampia@scholampia.id"
+    },
+    {
+      "label": "WhatsApp",
+      "nilai": "+62 123-4567-8910",
+      "href": null
+    },
+    {
+      "label": "Jam Layanan",
+      "nilai": "Senin – Jumat, 08.00 – 17.00 WIB",
+      "href": null
+    },
+    {
+      "label": "Instagram",
+      "nilai": "@scholampia.id",
+      "href": null
+    },
+    {
+      "label": "TikTok",
+      "nilai": "@scholampia.id",
+      "href": null
+    }
+  ],
+  "waspada": {
+    "judul": "Menemukan program mencurigakan?",
+    "isi": "Jangan buru-buru transfer biaya atau kirim data pribadi. Periksa tingkat risikonya lewat fitur AI kami atau laporkan langsung kepada kami.",
+    "tombol": {
+      "label": "Cek Risiko AI Sekarang",
+      "ke": "/cek-keaslian"
+    }
+  }
+}

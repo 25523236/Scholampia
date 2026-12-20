@@ -9,6 +9,8 @@
   --c-blue: #0b73ae;
   --c-green: #25872d;
   --c-gold: #8f6c00;
+  /* oranye badge lomba. di prototipe lebih terang, digelapin dikit biar tulisan putihnya kebaca */
+  --c-orange: #b45309;
 
   /* warna status (hasil cek risiko, status pembayaran, dll) */
   --c-green-soft: #a2d6b3;
@@ -25,6 +27,8 @@
   --c-muted: #5b6670;
   --c-border: #d9dee3;
   --c-chip: #d9d9d9;
+  --c-select: #a8b8c4; /* baris yang lagi dipilih di daftar program (mentorship) */
+  --c-soft-blue: #e6ebf7; /* latar avatar kosong dan chip ringan */
 
   /* font: Inter buat teks biasa, Playfair buat judul besar di dashboard */
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

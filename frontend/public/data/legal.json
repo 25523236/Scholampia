@@ -1,0 +1,154 @@
+{
+  "privacy": {
+    "judul": "Privacy Policy",
+    "sub": "Komitmen Scholampia dalam mengumpulkan, menggunakan, dan melindungi data pribadi Anda.",
+    "bagian": [
+      {
+        "id": "data-dikumpulkan",
+        "judul": "1. Data yang Kami Kumpulkan",
+        "menu": "1. Data yang Kami Kumpulkan",
+        "isi": [
+          "Kami mengumpulkan data yang Anda berikan saat menggunakan platform Scholampia:",
+          {
+            "poin": [
+              {
+                "judul": "Data Akun",
+                "isi": "Nama lengkap, email, dan password terenkripsi saat mendaftar."
+              },
+              {
+                "judul": "Data Langganan & Mentoring",
+                "isi": "Status paket (Gratis/Premium), kode simulasi pembayaran, dan jadwal sesi mentoring yang dipesan."
+              },
+              {
+                "judul": "Data Analisis AI",
+                "isi": "Poster, tautan, atau teks pengumuman program beasiswa dan lomba yang diunggah secara sukarela."
+              },
+              {
+                "judul": "Catatan Penting",
+                "isi": "Scholampia tidak pernah meminta kata sandi email, kode OTP, PIN perbankan, atau foto KTP/KK Anda."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cara-menggunakan",
+        "judul": "2. Cara Kami Menggunakan Data",
+        "menu": "2. Cara Kami Menggunakan Data",
+        "isi": [
+          "Data yang terkumpul digunakan untuk menjalankan fungsionalitas platform secara aman:",
+          {
+            "poin": [
+              "Mengelola registrasi dan status akun (Pengguna Umum & Premium).",
+              "Memproses simulasi aktivasi langganan dan jadwal sesi mentoring.",
+              "Menghasilkan penilaian skor risiko penipuan (AI Risk Score) untuk program yang diunggah.",
+              "Meningkatkan akurasi kurasi katalog dan kualitas layanan edukasi anti-scam."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "penyimpanan",
+        "judul": "3. Penyimpanan dan Keamanan",
+        "menu": "3. Penyimpanan dan Keamanan",
+        "isi": [
+          "Data akun dan riwayat aktivitasmu disimpan di dalam basis data Scholampia selama akunmu terdaftar aktif. Untuk menjaga keamanan informasi, kata sandi pengguna tidak pernah disimpan dalam bentuk teks asli, melainkan diamankan menggunakan algoritma hashing (Bcrypt). Selain itu, hak akses pengelolaan data dibatasi hanya untuk administrator terverifikasi, dan data yang dikirimkan ke modul analisis risiko dibatasi hanya pada konten program yang diperiksa."
+        ]
+      },
+      {
+        "id": "pihak-ketiga",
+        "judul": "4. Pembagian Data kepada Pihak Ketiga",
+        "menu": "4. Pembagian Data",
+        "isi": [
+          "Scholampia tidak menjual, menyewakan, atau menyalahgunakan data pribadi Anda kepada pihak luar. Data diproses terbatas hanya untuk mendukung fitur platform, seperti pengujian analisis risiko (Gemini AI API) dan penyedia tautan bimbingan eksternal (Google Meet/Zoom) untuk sesi mentoring yang dipesan."
+        ]
+      },
+      {
+        "id": "hak-pengguna",
+        "judul": "5. Hak Anda sebagai Pengguna",
+        "menu": "5. Hak Anda sebagai Pengguna",
+        "isi": [
+          "Anda memiliki kendali penuh atas data Anda. Anda dapat memeriksa riwayat langganan dan riwayat analisis di halaman Profil, serta mengajukan permohonan pembaruan data atau penghapusan akun kapan saja dengan menghubungi tim admin melalui halaman Kontak Kami."
+        ]
+      },
+      {
+        "id": "perubahan",
+        "judul": "6. Perubahan Kebijakan",
+        "menu": "6. Perubahan Kebijakan",
+        "isi": [
+          "Kebijakan ini dapat diperbarui berkala sesuai perkembangan layanan. Setiap perubahan penting akan diumumkan di situs. Jika ada pertanyaan mengenai privasi data, silakan hubungi kami di halo@scholampia.id atau melalui formulir Kontak Kami."
+        ]
+      }
+    ]
+  },
+  "syarat": {
+    "judul": "Syarat dan Ketentuan",
+    "sub": "Aturan penggunaan layanan Scholampia. Dengan mengakses platform, mendaftarkan akun, atau menggunakan layanan kami, Anda menyetujui ketentuan berikut.",
+    "bagian": [
+      {
+        "id": "penerimaan",
+        "judul": "1. Penerimaan Syarat",
+        "menu": "1. Penerimaan Syarat",
+        "isi": [
+          "Dengan mengakses situs web, mendaftarkan akun, atau menggunakan seluruh layanan yang tersedia di Scholampia, pengguna menyatakan telah membaca, memahami, dan menyetujui seluruh Syarat dan Ketentuan ini secara sadar."
+        ]
+      },
+      {
+        "id": "akun",
+        "judul": "2. Akun Pengguna",
+        "menu": "2. Akun Pengguna",
+        "isi": [
+          "Pengguna wajib mendaftar menggunakan alamat email yang valid dan bertanggung jawab menjaga kerahasiaan kata sandi masing-masing. Seluruh aktivitas yang terjadi melalui akun Anda sepenuhnya menjadi tanggung jawab pemilik akun."
+        ]
+      },
+      {
+        "id": "informasi",
+        "judul": "3. Informasi Lomba dan Beasiswa",
+        "menu": "3. Informasi Lomba dan Beasiswa",
+        "isi": [
+          "Scholampia menyajikan katalog informasi beasiswa dan perlombaan yang telah melalui verifikasi administratif. Scholampia tidak memungut atau memproses biaya pendaftaran program pihak ketiga; pendaftaran dilakukan langsung melalui situs atau kanal resmi penyelenggara terkait. Pengguna tetap dihimbau memeriksa rincian syarat sebelum mendaftar."
+        ]
+      },
+      {
+        "id": "langganan",
+        "judul": "4. Langganan Premium dan Pembayaran",
+        "menu": "4. Langganan Premium dan Pembayaran",
+        "isi": [
+          "Layanan fitur tambahan tersedia melalui paket langganan berbayar:",
+          {
+            "poin": [
+              "Paket 1 Bulan: Rp20.000",
+              "Paket 6 Bulan: Rp100.000",
+              "Paket 1 Tahun: Rp150.000"
+            ]
+          },
+          "Pembayaran dilakukan via QRIS atau Virtual Account (simulasi transaksi pada versi MVP) dengan batas waktu 30 menit. Akses Premium aktif setelah pembayaran terkonfirmasi. Pembayaran bersifat non-refundable (tidak dapat dikembalikan) kecuali terjadi kegagalan sistem terbukti."
+        ]
+      },
+      {
+        "id": "cek-risiko",
+        "judul": "5. Cek Risiko AI",
+        "menu": "5. Cek Risiko AI",
+        "isi": [
+          "Hasil analisis pada fitur Cek Keaslian (skor risiko 0–100 dan kategori Risiko Rendah, Perlu Diwaspadai, atau Risiko Tinggi) adalah rekomendasi awal berdasarkan parameter kriteria yang ditentukan, bukan keputusan hukum atau jaminan mutlak. Keputusan akhir untuk mendaftar atau bertransaksi sepenuhnya menjadi tanggung jawab pengguna."
+        ]
+      },
+      {
+        "id": "mentoring",
+        "judul": "6. Layanan Mentoring",
+        "menu": "6. Layanan Mentoring",
+        "isi": [
+          "Sesi bimbingan (mentoring) bagi pengguna Premium dilaksanakan melalui platform rapat daring eksternal (Google Meet atau Zoom) sesuai jadwal bimbingan yang disepakati bersama mentor (lembaga resmi atau alumni pemenang). Scholampia tidak menyediakan layanan video call atau chatting bawaan di dalam aplikasi."
+        ]
+      },
+      {
+        "id": "batasan",
+        "judul": "7. Batasan Tanggung Jawab & Perubahan",
+        "menu": "7. Batasan Tanggung Jawab & Perubahan",
+        "isi": [
+          "Scholampia tidak bertanggung jawab atas pembatalan program, perubahan jadwal, maupun kerugian akibat interaksi langsung antara pengguna dan penyelenggara pihak ketiga. Syarat dan ketentuan ini dapat diperbarui sewaktu-waktu dan berlaku efektif sejak dipublikasikan di halaman ini."
+        ]
+      }
+    ]
+  }
+}
