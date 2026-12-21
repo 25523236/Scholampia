@@ -49,7 +49,7 @@ const ditutup = computed(() => status.value === 'selesai')
 
 <style scoped>
 .program { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-.program__gambar img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #e6eaee; }
+.program__gambar img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #e6eaee; }
 .program__tag { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .program__judul { margin: var(--space-1) 0 0; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
 .program__judul a:hover { text-decoration: underline; }

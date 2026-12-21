@@ -92,7 +92,7 @@ const mentorTampil = computed(() => (mentor.data.value ?? []).slice(0, 3))
 .hero__teks p { max-width: 46ch; }
 .hero__cari { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
 .hero__cari .input { flex: 1; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
-.hero__gambar { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; }
+.hero__gambar { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; }
 
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
