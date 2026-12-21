@@ -1,203 +1,203 @@
 {
- "hero": {
-  "label": "Pusat edukasi",
-  "judul": "Kenali penipuan lomba dan beasiswa sebelum kamu mendaftar",
-  "deskripsi": "Pelajari ciri-ciri yang perlu diwaspadai, lihat contoh poster asli dan palsu, lalu cek programmu dengan lebih mudah.",
-  "tombol": {
-   "label": "Cek dengan AI",
-   "ke": "/cek-keaslian"
+  "hero": {
+    "label": "Pusat edukasi",
+    "judul": "Kenali penipuan lomba dan beasiswa sebelum kamu mendaftar",
+    "deskripsi": "Pelajari ciri-ciri yang perlu diwaspadai, lihat contoh poster asli dan palsu, lalu cek programmu dengan lebih mudah.",
+    "tombol": {
+      "label": "Cek dengan AI",
+      "ke": "/cek-keaslian"
+    },
+    "tandaBahaya": {
+      "judul": "5 tanda bahaya utama",
+      "label": "Waspada",
+      "poin": [
+        "Diminta biaya pendaftaran atau biaya admin",
+        "Sertifikat baru keluar setelah membayar",
+        "Jumlah pemenang tidak masuk akal",
+        "Wajib tag, share, dan ajak banyak orang",
+        "Penyelenggara dan kontak tidak jelas"
+      ]
+    }
   },
-  "tandaBahaya": {
-   "judul": "5 tanda bahaya utama",
-   "label": "Waspada",
-   "poin": [
-    "Diminta biaya pendaftaran atau biaya admin",
-    "Sertifikat baru keluar setelah membayar",
-    "Jumlah pemenang tidak masuk akal",
-    "Wajib tag, share, dan ajak banyak orang",
-    "Penyelenggara dan kontak tidak jelas"
-   ]
-  }
- },
- "ciri": {
-  "judul": "Lima ciri penipuan yang paling sering muncul",
-  "sub": "Kalau satu saja ciri ini muncul, berhenti dulu dan periksa sebelum mendaftar.",
-  "daftar": [
-   {
-    "id": 1,
-    "judul": "Pungutan biaya ilegal",
-    "isi": "Pendaftaran gratis tiba-tiba meminta biaya administrasi atau transfer ke rekening pribadi.",
-    "contoh": "Biaya administrasi Rp 50.000, dikembalikan setelah lolos"
-   },
-   {
-    "id": 2,
-    "judul": "Sertifikat berbayar",
-    "isi": "Kewajiban membayar hanya untuk mengklaim sertifikat atau piagam.",
-    "contoh": "Sertifikat hanya Rp 75.000"
-   },
-   {
-    "id": 3,
-    "judul": "Pemenang tidak wajar",
-    "isi": "Jumlah pemenang terlalu banyak, atau pemenangnya orang dalam atau fiktif.",
-    "contoh": "500 pemenang, semua pasti dapat hadiah!"
-   },
-   {
-    "id": 4,
-    "judul": "Mengejar engagement",
-    "isi": "Syarat wajib follow, like, dan share secara berlebihan demi menambah pengikut.",
-    "contoh": "Tag 20 teman dan share ke 10 grup"
-   },
-   {
-    "id": 5,
-    "judul": "Penyelenggara tidak jelas",
-    "isi": "Tidak ada profil, kontak resmi, atau rekam jejak yang bisa dicek.",
-    "contoh": "Hubungi admin lewat WhatsApp pribadi"
-   }
+  "ciri": {
+    "judul": "Lima ciri penipuan yang paling sering muncul",
+    "sub": "Kalau satu saja ciri ini muncul, berhenti dulu dan periksa sebelum mendaftar.",
+    "daftar": [
+      {
+        "id": 1,
+        "judul": "Pungutan biaya ilegal",
+        "isi": "Pendaftaran gratis tiba-tiba meminta biaya administrasi atau transfer ke rekening pribadi.",
+        "contoh": "Biaya administrasi Rp 50.000, dikembalikan setelah lolos"
+      },
+      {
+        "id": 2,
+        "judul": "Sertifikat berbayar",
+        "isi": "Kewajiban membayar hanya untuk mengklaim sertifikat atau piagam.",
+        "contoh": "Sertifikat hanya Rp 75.000"
+      },
+      {
+        "id": 3,
+        "judul": "Pemenang tidak wajar",
+        "isi": "Jumlah pemenang terlalu banyak, atau pemenangnya orang dalam atau fiktif.",
+        "contoh": "500 pemenang, semua pasti dapat hadiah!"
+      },
+      {
+        "id": 4,
+        "judul": "Mengejar engagement",
+        "isi": "Syarat wajib follow, like, dan share secara berlebihan demi menambah pengikut.",
+        "contoh": "Tag 20 teman dan share ke 10 grup"
+      },
+      {
+        "id": 5,
+        "judul": "Penyelenggara tidak jelas",
+        "isi": "Tidak ada profil, kontak resmi, atau rekam jejak yang bisa dicek.",
+        "contoh": "Hubungi admin lewat WhatsApp pribadi"
+      }
+    ],
+    "tips": {
+      "label": "Tips cepat",
+      "judul": "Cek dulu sebelum transfer atau kirim data",
+      "isi": "Periksa domain situs, kontak penyelenggara, dan rekam jejaknya."
+    }
+  },
+  "banding": {
+    "judul": "Belajar dari contoh poster",
+    "sub": "Bandingkan poster asli dan palsu, lalu baca penjelasan ciri-cirinya di bawah.",
+    "keterangan": "Contoh poster · Beasiswa",
+    "catatan": "Poster adalah contoh ilustrasi untuk edukasi, bukan program yang sebenarnya.",
+    "asli": {
+      "gambar": "assets/img/edukasi/poster-asli.jpg",
+      "alt": "Contoh poster beasiswa asli dengan logo lembaga, kriteria jelas, dan kanal resmi",
+      "label": "Beasiswa asli / resmi",
+      "poin": [
+        {
+          "judul": "Penyelenggara jelas",
+          "isi": "Nama dan logo lembaga resmi tercantum dan bisa dicek di situs resminya."
+        },
+        {
+          "judul": "Syarat dan seleksi transparan",
+          "isi": "IPK, berkas, dan tahapan seleksi ditulis jelas, tanpa janji pasti lolos."
+        },
+        {
+          "judul": "Timeline lengkap",
+          "isi": "Tanggal pendaftaran, seleksi, wawancara, dan pengumuman tertulis rinci."
+        },
+        {
+          "judul": "Domain resmi dan gratis",
+          "isi": "Tautan berakhiran .go.id atau .ac.id, tanpa biaya pendaftaran."
+        }
+      ]
+    },
+    "palsu": {
+      "gambar": "assets/img/edukasi/poster-palsu.jpg",
+      "alt": "Contoh poster beasiswa palsu dengan janji pasti lolos dan permintaan biaya administrasi",
+      "label": "Beasiswa bodong / palsu",
+      "poin": [
+        {
+          "judul": "Penyelenggara tidak jelas",
+          "isi": "Logo ditumpuk-tumpuk dan nama yayasan tidak bisa diverifikasi."
+        },
+        {
+          "judul": "Janji tidak masuk akal",
+          "isi": "\"Pasti lolos tanpa seleksi\" dan dana cair besar adalah tanda bahaya utama."
+        },
+        {
+          "judul": "Minta biaya dan data sensitif",
+          "isi": "Biaya admin, foto KTP, dan selfie KTP tidak pernah diminta beasiswa resmi."
+        },
+        {
+          "judul": "Link gratisan dan kontak pribadi",
+          "isi": "Memakai bit.ly, WhatsApp admin, dan email gmail, bukan domain resmi."
+        }
+      ]
+    }
+  },
+  "unggulanId": 1,
+  "artikelJudul": "Artikel edukasi terbaru",
+  "artikel": [
+    {
+      "id": 1,
+      "judul": "Cara mengenali lomba dan beasiswa palsu sebelum mendaftar",
+      "kategori": "Keamanan",
+      "ringkasan": "Pelajari tanda-tanda penyelenggara yang mencurigakan, mulai dari biaya tidak wajar sampai kanal pendaftaran yang tidak resmi.",
+      "url": "https://indbeasiswa.com/hati-hati-penipuan-bermodus-beasiswa/",
+      "sumber": "indbeasiswa.com",
+      "menitBaca": 6,
+      "gambar": "https://osccdn.medcom.id/images/content/2025/07/30/1cc9b5ed3bdfb5ccbe54765194a7f816.jpg",
+      "sumberLain": [
+        {
+          "label": "osc.medcom.id",
+          "url": "https://osc.medcom.id/community/sebelum-daftar-beasiswa-kenali-10-ciri-beasiswa-bodong-ini-sebelum-terlambat-7259"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "judul": "Menyiapkan dokumen beasiswa dari nol",
+      "kategori": "Beasiswa",
+      "ringkasan": "Panduan menyiapkan berkas beasiswa dari awal, mulai dari daftar dokumen sampai cara merapikannya.",
+      "url": "https://lister.co.id/blog/bimbingan-dokumen-beasiswa-p/",
+      "sumber": "lister.co.id",
+      "menitBaca": 5,
+      "gambar": "https://lister.co.id/wp-content/uploads/2020/10/BIMBINGAN-DOKUMEN-BEASISWA.jpg",
+      "sumberLain": [
+        {
+          "label": "kampustimes.com",
+          "url": "https://kampustimes.com/cara-mempersiapkan-dokumen-beasiswa-dengan-benar-strategi-agar-berkas-lebih-profesional-dan-mudah-lolos-seleksi"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "judul": "Memilih lomba yang sesuai minat dan jadwalmu",
+      "kategori": "Lomba",
+      "ringkasan": "Strategi mempersiapkan diri dan memilih lomba mahasiswa supaya siap dan percaya diri.",
+      "url": "https://masoemuniversity.ac.id/artikel/cara-mempersiapkan-diri-untuk-lomba-mahasiswa-strategi-efektif-agar-siap-dan-percaya-diri/",
+      "sumber": "masoemuniversity.ac.id",
+      "menitBaca": 5,
+      "gambar": "https://masoemuniversity.ac.id/wp-content/uploads/2026/03/22_20260220_120301_0021.jpg-4.jpeg",
+      "sumberLain": []
+    },
+    {
+      "id": 4,
+      "judul": "Menulis esai motivasi yang meyakinkan",
+      "kategori": "Tips Daftar",
+      "ringkasan": "Tips dan strategi membuat esai yang menggugah tim seleksi beasiswa.",
+      "url": "https://puslapdik.kemendikdasmen.go.id/tips-dan-strategi-membuat-esai-yang-menggugah-tim-seleksi-beasiswa/",
+      "sumber": "puslapdik.kemendikdasmen.go.id",
+      "menitBaca": 7,
+      "gambar": "https://puslapdik.kemendikdasmen.go.id/wp-content/uploads/2023/01/image_2023-01-09_095752252.png",
+      "sumberLain": []
+    },
+    {
+      "id": 5,
+      "judul": "Memahami hasil Cek Risiko AI",
+      "kategori": "Keamanan",
+      "ringkasan": "Cara kerja AI detector dan bagaimana membaca hasilnya dengan kritis.",
+      "url": "https://blog.rumahweb.com/cek-ai-detector/",
+      "sumber": "blog.rumahweb.com",
+      "menitBaca": 4,
+      "gambar": "https://blog.rumahweb.com/wp-content/uploads/2026/07/banner-blog-Cek-AI-Detector.webp",
+      "sumberLain": []
+    },
+    {
+      "id": 6,
+      "judul": "Persiapan wawancara beasiswa",
+      "kategori": "Beasiswa",
+      "ringkasan": "Cara menjawab pertanyaan yang sering muncul saat wawancara beasiswa.",
+      "url": "https://www.idntimes.com/life/education/cara-menjawab-pertanyaan-saat-wawancara-beasiswa-00-kkpdh-658ql8",
+      "sumber": "idntimes.com",
+      "menitBaca": 6,
+      "gambar": null,
+      "sumberLain": []
+    }
   ],
-  "tips": {
-   "label": "Tips cepat",
-   "judul": "Cek dulu sebelum transfer atau kirim data",
-   "isi": "Periksa domain situs, kontak penyelenggara, dan rekam jejaknya."
-  }
- },
- "banding": {
-  "judul": "Belajar dari contoh poster",
-  "sub": "Bandingkan poster asli dan palsu, lalu baca penjelasan ciri-cirinya di bawah.",
-  "keterangan": "Contoh poster · Beasiswa",
-  "catatan": "Poster adalah contoh ilustrasi untuk edukasi, bukan program yang sebenarnya.",
-  "asli": {
-   "gambar": "assets/img/edukasi/poster-asli.jpg",
-   "alt": "Contoh poster beasiswa asli dengan logo lembaga, kriteria jelas, dan kanal resmi",
-   "label": "Beasiswa asli / resmi",
-   "poin": [
-    {
-     "judul": "Penyelenggara jelas",
-     "isi": "Nama dan logo lembaga resmi tercantum dan bisa dicek di situs resminya."
-    },
-    {
-     "judul": "Syarat dan seleksi transparan",
-     "isi": "IPK, berkas, dan tahapan seleksi ditulis jelas, tanpa janji pasti lolos."
-    },
-    {
-     "judul": "Timeline lengkap",
-     "isi": "Tanggal pendaftaran, seleksi, wawancara, dan pengumuman tertulis rinci."
-    },
-    {
-     "judul": "Domain resmi dan gratis",
-     "isi": "Tautan berakhiran .go.id atau .ac.id, tanpa biaya pendaftaran."
+  "ajakan": {
+    "judul": "Masih ragu? Biar kami yang cek!",
+    "isi": "Belajar mengenali ciri penipuan itu bagus, tapi kamu juga bisa cek dengan jauh lebih mudah. Unggah poster, tautan, atau deskripsi programmu, lalu AI kami yang menilai risikonya untukmu.",
+    "tombol": {
+      "label": "Cek Keaslian",
+      "ke": "/cek-keaslian"
     }
-   ]
-  },
-  "palsu": {
-   "gambar": "assets/img/edukasi/poster-palsu.jpg",
-   "alt": "Contoh poster beasiswa palsu dengan janji pasti lolos dan permintaan biaya administrasi",
-   "label": "Beasiswa bodong / palsu",
-   "poin": [
-    {
-     "judul": "Penyelenggara tidak jelas",
-     "isi": "Logo ditumpuk-tumpuk dan nama yayasan tidak bisa diverifikasi."
-    },
-    {
-     "judul": "Janji tidak masuk akal",
-     "isi": "\"Pasti lolos tanpa seleksi\" dan dana cair besar adalah tanda bahaya utama."
-    },
-    {
-     "judul": "Minta biaya dan data sensitif",
-     "isi": "Biaya admin, foto KTP, dan selfie KTP tidak pernah diminta beasiswa resmi."
-    },
-    {
-     "judul": "Link gratisan dan kontak pribadi",
-     "isi": "Memakai bit.ly, WhatsApp admin, dan email gmail, bukan domain resmi."
-    }
-   ]
   }
- },
- "unggulanId": 1,
- "artikelJudul": "Artikel edukasi terbaru",
- "artikel": [
-  {
-   "id": 1,
-   "judul": "Cara mengenali lomba dan beasiswa palsu sebelum mendaftar",
-   "kategori": "Keamanan",
-   "ringkasan": "Pelajari tanda-tanda penyelenggara yang mencurigakan, mulai dari biaya tidak wajar sampai kanal pendaftaran yang tidak resmi.",
-   "url": "https://indbeasiswa.com/hati-hati-penipuan-bermodus-beasiswa/",
-   "sumber": "indbeasiswa.com",
-   "menitBaca": 6,
-   "gambar": null,
-   "sumberLain": [
-    {
-     "label": "osc.medcom.id",
-     "url": "https://osc.medcom.id/community/sebelum-daftar-beasiswa-kenali-10-ciri-beasiswa-bodong-ini-sebelum-terlambat-7259"
-    }
-   ]
-  },
-  {
-   "id": 2,
-   "judul": "Menyiapkan dokumen beasiswa dari nol",
-   "kategori": "Beasiswa",
-   "ringkasan": "Panduan menyiapkan berkas beasiswa dari awal, mulai dari daftar dokumen sampai cara merapikannya.",
-   "url": "https://lister.co.id/blog/bimbingan-dokumen-beasiswa-p/",
-   "sumber": "lister.co.id",
-   "menitBaca": 5,
-   "gambar": null,
-   "sumberLain": [
-    {
-     "label": "kampustimes.com",
-     "url": "https://kampustimes.com/cara-mempersiapkan-dokumen-beasiswa-dengan-benar-strategi-agar-berkas-lebih-profesional-dan-mudah-lolos-seleksi"
-    }
-   ]
-  },
-  {
-   "id": 3,
-   "judul": "Memilih lomba yang sesuai minat dan jadwalmu",
-   "kategori": "Lomba",
-   "ringkasan": "Strategi mempersiapkan diri dan memilih lomba mahasiswa supaya siap dan percaya diri.",
-   "url": "https://masoemuniversity.ac.id/artikel/cara-mempersiapkan-diri-untuk-lomba-mahasiswa-strategi-efektif-agar-siap-dan-percaya-diri/",
-   "sumber": "masoemuniversity.ac.id",
-   "menitBaca": 5,
-   "gambar": null,
-   "sumberLain": []
-  },
-  {
-   "id": 4,
-   "judul": "Menulis esai motivasi yang meyakinkan",
-   "kategori": "Tips Daftar",
-   "ringkasan": "Tips dan strategi membuat esai yang menggugah tim seleksi beasiswa.",
-   "url": "https://puslapdik.kemendikdasmen.go.id/tips-dan-strategi-membuat-esai-yang-menggugah-tim-seleksi-beasiswa/",
-   "sumber": "puslapdik.kemendikdasmen.go.id",
-   "menitBaca": 7,
-   "gambar": null,
-   "sumberLain": []
-  },
-  {
-   "id": 5,
-   "judul": "Memahami hasil Cek Risiko AI",
-   "kategori": "Keamanan",
-   "ringkasan": "Cara kerja AI detector dan bagaimana membaca hasilnya dengan kritis.",
-   "url": "https://blog.rumahweb.com/cek-ai-detector/",
-   "sumber": "blog.rumahweb.com",
-   "menitBaca": 4,
-   "gambar": null,
-   "sumberLain": []
-  },
-  {
-   "id": 6,
-   "judul": "Persiapan wawancara beasiswa",
-   "kategori": "Beasiswa",
-   "ringkasan": "Cara menjawab pertanyaan yang sering muncul saat wawancara beasiswa.",
-   "url": "https://www.idntimes.com/life/education/cara-menjawab-pertanyaan-saat-wawancara-beasiswa-00-kkpdh-658ql8",
-   "sumber": "idntimes.com",
-   "menitBaca": 6,
-   "gambar": null,
-   "sumberLain": []
-  }
- ],
- "ajakan": {
-  "judul": "Masih ragu? Biar kami yang cek!",
-  "isi": "Belajar mengenali ciri penipuan itu bagus, tapi kamu juga bisa cek dengan jauh lebih mudah. Unggah poster, tautan, atau deskripsi programmu, lalu AI kami yang menilai risikonya untukmu.",
-  "tombol": {
-   "label": "Cek Keaslian",
-   "ke": "/cek-keaslian"
-  }
- }
 }
