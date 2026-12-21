@@ -1,5 +1,5 @@
 const API_BASE = (
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost/Scholampia/backend/api'
+  import.meta.env.VITE_API_URL || 'http://localhost/Scholampia/backend/api'
 ).replace(/\/+$/, '')
 
 const PAKET_DEFAULT = [

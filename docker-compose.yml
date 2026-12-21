@@ -1,24 +1,17 @@
 services:
-  web:
+  # frontend + backend jadi satu di sini
+  app:
     build:
       context: .
-      dockerfile: docker/web/Dockerfile
-    container_name: scholampia-web
-    ports:
-      - "8080:80"
-    depends_on:
-      - php
-
-  php:
-    build: ./docker/php
-    container_name: scholampia-php
+      dockerfile: docker/app/Dockerfile
+    container_name: scholampia-app
     environment:
       DB_HOST: db
       DB_PORT: "3306"
       DB_USER: root
       DB_PASS: rahasia
-    volumes:
-      - ./backend:/var/www/html/backend
+    ports:
+      - "8080:80"
     depends_on:
       - db
 
