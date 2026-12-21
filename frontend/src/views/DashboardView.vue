@@ -42,19 +42,20 @@ const mentorTampil = computed(() => (mentor.data.value ?? []).slice(0, 3))
           <button type="submit" class="btn btn-primary">Cari</button>
         </form>
       </div>
-      <!-- width/height + fetchpriority: browser tau ukurannya dari awal (layout nggak loncat) dan langsung
-           ngunduh gambar ini duluan karena ini elemen terbesar di layar (LCP). dua ukuran file, hp dapat yang kecil. -->
+      <!-- fetchpriority="high": browser ngunduh gambar ini duluan karena ini elemen terbesar di layar (LCP).
+           dua ukuran file, hp dapat yang kecil. dibungkus div berasio 3:2 (lihat CSS) supaya tinggi foto pasti
+           stabil dan layout nggak loncat. -->
+      <div class="hero__gambar">
       <img
-        class="hero__gambar"
+        class="hero__foto"
         :src="assetUrl('assets/img/hero-dashboard.webp')"
         :srcset="`${assetUrl('assets/img/hero-dashboard-kecil.webp')} 560w, ${assetUrl('assets/img/hero-dashboard.webp')} 1100w`"
         sizes="(min-width: 900px) 50vw, 100vw"
-        width="1100"
-        height="733"
         fetchpriority="high"
         decoding="async"
         alt="Siswa menerima piala dalam acara penghargaan"
       />
+      </div>
     </section>
 
     <div class="section-head">
@@ -92,7 +93,9 @@ const mentorTampil = computed(() => (mentor.data.value ?? []).slice(0, 3))
 .hero__teks p { max-width: 46ch; }
 .hero__cari { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
 .hero__cari .input { flex: 1; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
-.hero__gambar { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; }
+/* bingkai rasio 3:2, foto ngisi penuh bingkai. tinggi ditentuin bingkai, bukan file fotonya */
+.hero__gambar { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 20px; }
+.hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
