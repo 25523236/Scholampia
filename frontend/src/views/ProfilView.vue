@@ -1,7 +1,7 @@
 <script setup>
 // halaman profil. data diri cuma bisa diubah setelah klik ikon pensil (mode edit), kata sandi nggak pernah
 // ditampilkan: ganti sandi lewat pop-up yang wajib isi sandi lama dulu. halaman ini wajib login (meta.auth di router).
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
 import { useRiwayatCek } from '../composables/useRiwayatCek'
@@ -12,7 +12,7 @@ import BaseModal from '../components/ui/BaseModal.vue'
 import PasswordInput from '../components/ui/PasswordInput.vue'
 
 const router = useRouter()
-const { user, isPremium, simpanProfil, gantiSandi, keluar } = useAuth()
+const { user, foto, simpanFoto, isPremium, simpanProfil, gantiSandi, keluar } = useAuth()
 const { riwayat } = useRiwayatCek()
 
 // ---- data diri ----
@@ -40,6 +40,60 @@ async function simpan() {
   if (!hasil.ok) return (error.value = hasil.pesan)
   mengedit.value = false
   pesan.value = 'Perubahan tersimpan.'
+}
+
+// ---- foto profil ----
+// pilihan: avatar bawaan (daftar di bawah) atau upload foto sendiri dari perangkat.
+const AVATAR_BAWAAN = [
+  'avatar-default', 'avatar-user-01', 'avatar-user-03', 'avatar-user-05', 'avatar-user-07', 'avatar-user-09',
+  'avatar-user-10', 'avatar-user-11', 'avatar-user-13', 'avatar-user-14', 'avatar-user-16', 'avatar-user-17', 'avatar-user-19',
+].map((n) => `assets/img/avatar/${n}.png`)
+
+const modalFoto = ref(false)
+const galatFoto = ref('')
+
+// yang ditampilin: foto pilihan user, kalau belum ada pakai avatar default.
+// data URL (hasil upload) dipakai apa adanya, path biasa harus lewat assetUrl biar ikut base path GitHub Pages
+const srcFoto = computed(() => {
+  const f = foto.value || AVATAR_BAWAAN[0]
+  return f.startsWith('data:') ? f : assetUrl(f)
+})
+
+function pilihAvatar(path) {
+  simpanFoto(path)
+  modalFoto.value = false
+}
+function hapusFoto() {
+  simpanFoto(null)
+  modalFoto.value = false
+}
+
+// foto upload dikecilin dulu ke 256x256 (dipotong kotak di tengah) lewat canvas,
+// biar muat di localStorage yang batasnya cuma sekitar 5 MB.
+function pilihFile(e) {
+  const file = e.target.files?.[0]
+  e.target.value = '' // reset, biar file yang sama bisa dipilih lagi
+  if (!file) return
+  if (!file.type.startsWith('image/')) return (galatFoto.value = 'File harus berupa gambar (JPG/PNG).')
+  if (file.size > 5 * 1024 * 1024) return (galatFoto.value = 'Ukuran foto maksimal 5 MB.')
+  galatFoto.value = ''
+
+  const url = URL.createObjectURL(file)
+  const img = new Image()
+  img.onload = () => {
+    const sisi = Math.min(img.width, img.height) // ambil kotak terbesar dari tengah gambar
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 256
+    canvas.getContext('2d').drawImage(img, (img.width - sisi) / 2, (img.height - sisi) / 2, sisi, sisi, 0, 0, 256, 256)
+    simpanFoto(canvas.toDataURL('image/jpeg', 0.85))
+    URL.revokeObjectURL(url)
+    modalFoto.value = false
+  }
+  img.onerror = () => {
+    URL.revokeObjectURL(url)
+    galatFoto.value = 'Foto nggak bisa dibaca, coba file lain.'
+  }
+  img.src = url
 }
 
 // ---- ganti kata sandi ----
@@ -85,7 +139,11 @@ const PILL_LEVEL = { rendah: 'pill-aman', sedang: 'pill-waspada', tinggi: 'pill-
     <div class="two-col">
       <form class="card" novalidate @submit.prevent="simpan">
         <div class="kepala">
-          <img :src="assetUrl('assets/img/brand/logo-profil.png')" alt="" width="56" height="56" />
+          <!-- foto bisa diklik buat ganti (selalu bisa, nggak perlu masuk mode edit data diri dulu) -->
+          <button type="button" class="foto" aria-label="Ganti foto profil" title="Ganti foto profil" @click="modalFoto = true">
+            <img :src="srcFoto" alt="" />
+            <span class="foto__ubah">Ganti</span>
+          </button>
           <h2 class="kepala__nama">{{ user.nama }}</h2>
           <button v-if="!mengedit" type="button" class="edit" aria-label="Ubah data diri" title="Ubah data diri" @click="mulaiEdit">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -157,6 +215,34 @@ const PILL_LEVEL = { rendah: 'pill-aman', sedang: 'pill-waspada', tinggi: 'pill-
       </div>
     </div>
 
+    <BaseModal :open="modalFoto" label="Ganti foto profil" @close="modalFoto = false">
+      <h2 class="modal-judul">Ganti foto profil</h2>
+      <p class="hint-text">Pilih salah satu avatar, atau upload fotomu sendiri.</p>
+      <div class="avatar-grid">
+        <button
+          v-for="a in AVATAR_BAWAAN"
+          :key="a"
+          type="button"
+          class="avatar-pilih"
+          :class="{ 'is-dipilih': foto === a }"
+          :aria-label="'Pilih ' + a.split('/').pop()"
+          @click="pilihAvatar(a)"
+        >
+          <img :src="assetUrl(a)" alt="" loading="lazy" />
+        </button>
+      </div>
+      <p v-if="galatFoto" class="error-text" role="alert">{{ galatFoto }}</p>
+      <div class="aksi">
+        <!-- label dibikin kelihatan kayak tombol; input file aslinya disembunyiin -->
+        <label class="btn btn-primary upload">
+          Upload foto
+          <input type="file" accept="image/*" class="upload__input" @change="pilihFile" />
+        </label>
+        <button v-if="foto" type="button" class="btn btn-outline" @click="hapusFoto">Pakai foto default</button>
+        <button type="button" class="btn btn-outline" @click="modalFoto = false">Tutup</button>
+      </div>
+    </BaseModal>
+
     <BaseModal :open="modalSandi" label="Ubah kata sandi" @close="modalSandi = false">
       <h2 class="modal-judul">Ubah kata sandi</h2>
       <form novalidate @submit.prevent="kirimSandi">
@@ -187,6 +273,18 @@ const PILL_LEVEL = { rendah: 'pill-aman', sedang: 'pill-waspada', tinggi: 'pill-
 .balik { padding: 0; background: none; border: 0; font: inherit; cursor: pointer; }
 .kepala { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
 .kepala__nama { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
+.foto { position: relative; flex: none; width: 64px; height: 64px; padding: 0; overflow: hidden; background: var(--c-soft-blue); border: 2px solid var(--c-border); border-radius: 50%; cursor: pointer; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+/* tulisan "Ganti" muncul di bawah foto pas di-hover / difokus */
+.foto__ubah { position: absolute; inset: auto 0 0; padding: 2px 0; font-size: 0.65rem; color: #fff; background: rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 0.15s; }
+.foto:hover .foto__ubah, .foto:focus-visible .foto__ubah { opacity: 1; }
+.avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
+.avatar-pilih { padding: 0; overflow: hidden; aspect-ratio: 1; background: var(--c-soft-blue); border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.avatar-pilih img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-pilih:hover { border-color: var(--c-blue); }
+.avatar-pilih.is-dipilih { border-color: var(--c-navy); }
+.upload { position: relative; cursor: pointer; }
+.upload__input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .edit { display: grid; place-items: center; flex: none; width: 38px; height: 38px; margin-left: auto; padding: 0; color: var(--c-navy); background: none; border: 1px solid var(--c-border); border-radius: 50%; cursor: pointer; }
 .edit:hover { background: var(--c-soft-blue); }
 .aksi { display: flex; flex-wrap: wrap; gap: var(--space-3); }
