@@ -6,8 +6,7 @@ require_once __DIR__ . '/../config/koneksi.php';
 
 header('Content-Type: application/json; charset=utf-8');
 // vite dev jalan di port 5173 sedangkan PHP di XAMPP/MAMP, jadi beda origin: CORS perlu dibuka.
-// nanti pas deploy, ganti '*' jadi alamat web kalian.
-header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Origin: *'); //ganti jadi alamat web nya nanti pas dideploy
 header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
 header('Access-Control-Max-Age: 86400');
