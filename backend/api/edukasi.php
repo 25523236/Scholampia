@@ -38,7 +38,7 @@ if ($method === 'GET') {
 
         if ($id > 0) {
             $stmt = $pdo->prepare(
-                'SELECT id_edukasi, judul, kategori, ringkasan, konten, sumber, durasi_baca, tanggal_terbit
+                'SELECT id_edukasi, judul, kategori, ringkasan, konten, sumber, durasi_baca, url, url_lain, tanggal_terbit
                  FROM edukasi_anti_scam
                  WHERE id_edukasi = :id
                  LIMIT 1'
@@ -66,7 +66,7 @@ if ($method === 'GET') {
             $params[':q'] = '%' . $q . '%';
         }
 
-        $sql = 'SELECT id_edukasi, judul, kategori, ringkasan, konten, sumber, durasi_baca, tanggal_terbit
+        $sql = 'SELECT id_edukasi, judul, kategori, ringkasan, konten, sumber, durasi_baca, url, url_lain, tanggal_terbit
                 FROM edukasi_anti_scam';
         if ($where) {
             $sql .= ' WHERE ' . implode(' AND ', $where);

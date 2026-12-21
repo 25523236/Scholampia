@@ -42,7 +42,19 @@ const mentorTampil = computed(() => (mentor.data.value ?? []).slice(0, 3))
           <button type="submit" class="btn btn-primary">Cari</button>
         </form>
       </div>
-      <img class="hero__gambar" :src="assetUrl('assets/img/hero-dashboard.jpg')" alt="Siswa menerima piala dalam acara penghargaan" />
+      <!-- width/height + fetchpriority: browser tau ukurannya dari awal (layout nggak loncat) dan langsung
+           ngunduh gambar ini duluan karena ini elemen terbesar di layar (LCP). dua ukuran file, hp dapat yang kecil. -->
+      <img
+        class="hero__gambar"
+        :src="assetUrl('assets/img/hero-dashboard.webp')"
+        :srcset="`${assetUrl('assets/img/hero-dashboard-kecil.webp')} 560w, ${assetUrl('assets/img/hero-dashboard.webp')} 1100w`"
+        sizes="(min-width: 900px) 50vw, 100vw"
+        width="1100"
+        height="733"
+        fetchpriority="high"
+        decoding="async"
+        alt="Siswa menerima piala dalam acara penghargaan"
+      />
     </section>
 
     <div class="section-head">

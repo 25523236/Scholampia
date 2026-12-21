@@ -66,7 +66,7 @@
   "keterangan": "Contoh poster · Beasiswa",
   "catatan": "Poster adalah contoh ilustrasi untuk edukasi, bukan program yang sebenarnya.",
   "asli": {
-   "gambar": "assets/img/edukasi/poster-asli.png",
+   "gambar": "assets/img/edukasi/poster-asli.jpg",
    "alt": "Contoh poster beasiswa asli dengan logo lembaga, kriteria jelas, dan kanal resmi",
    "label": "Beasiswa asli / resmi",
    "poin": [
@@ -89,7 +89,7 @@
    ]
   },
   "palsu": {
-   "gambar": "assets/img/edukasi/poster-palsu.png",
+   "gambar": "assets/img/edukasi/poster-palsu.jpg",
    "alt": "Contoh poster beasiswa palsu dengan janji pasti lolos dan permintaan biaya administrasi",
    "label": "Beasiswa bodong / palsu",
    "poin": [
@@ -117,23 +117,35 @@
  "artikel": [
   {
    "id": 1,
-   "judul": "Hati-hati penipuan bermodus beasiswa",
+   "judul": "Cara mengenali lomba dan beasiswa palsu sebelum mendaftar",
    "kategori": "Keamanan",
-   "ringkasan": "Kenali modus penipuan yang memakai nama beasiswa dan cara menghindarinya sebelum kamu transfer atau kirim data.",
+   "ringkasan": "Pelajari tanda-tanda penyelenggara yang mencurigakan, mulai dari biaya tidak wajar sampai kanal pendaftaran yang tidak resmi.",
    "url": "https://indbeasiswa.com/hati-hati-penipuan-bermodus-beasiswa/",
-   "menitBaca": 4,
+   "sumber": "indbeasiswa.com",
+   "menitBaca": 6,
    "gambar": null,
-   "sumber": "indbeasiswa.com"
+   "sumberLain": [
+    {
+     "label": "osc.medcom.id",
+     "url": "https://osc.medcom.id/community/sebelum-daftar-beasiswa-kenali-10-ciri-beasiswa-bodong-ini-sebelum-terlambat-7259"
+    }
+   ]
   },
   {
    "id": 2,
    "judul": "Menyiapkan dokumen beasiswa dari nol",
    "kategori": "Beasiswa",
-   "ringkasan": "Panduan menyiapkan berkas beasiswa mulai dari daftar dokumen sampai cara merapikannya.",
+   "ringkasan": "Panduan menyiapkan berkas beasiswa dari awal, mulai dari daftar dokumen sampai cara merapikannya.",
    "url": "https://lister.co.id/blog/bimbingan-dokumen-beasiswa-p/",
+   "sumber": "lister.co.id",
    "menitBaca": 5,
    "gambar": null,
-   "sumber": "lister.co.id"
+   "sumberLain": [
+    {
+     "label": "kampustimes.com",
+     "url": "https://kampustimes.com/cara-mempersiapkan-dokumen-beasiswa-dengan-benar-strategi-agar-berkas-lebih-profesional-dan-mudah-lolos-seleksi"
+    }
+   ]
   },
   {
    "id": 3,
@@ -141,9 +153,10 @@
    "kategori": "Lomba",
    "ringkasan": "Strategi mempersiapkan diri dan memilih lomba mahasiswa supaya siap dan percaya diri.",
    "url": "https://masoemuniversity.ac.id/artikel/cara-mempersiapkan-diri-untuk-lomba-mahasiswa-strategi-efektif-agar-siap-dan-percaya-diri/",
+   "sumber": "masoemuniversity.ac.id",
    "menitBaca": 5,
    "gambar": null,
-   "sumber": "masoemuniversity.ac.id"
+   "sumberLain": []
   },
   {
    "id": 4,
@@ -151,9 +164,10 @@
    "kategori": "Tips Daftar",
    "ringkasan": "Tips dan strategi membuat esai yang menggugah tim seleksi beasiswa.",
    "url": "https://puslapdik.kemendikdasmen.go.id/tips-dan-strategi-membuat-esai-yang-menggugah-tim-seleksi-beasiswa/",
-   "menitBaca": 5,
+   "sumber": "puslapdik.kemendikdasmen.go.id",
+   "menitBaca": 7,
    "gambar": null,
-   "sumber": "puslapdik.kemendikdasmen.go.id"
+   "sumberLain": []
   },
   {
    "id": 5,
@@ -161,9 +175,10 @@
    "kategori": "Keamanan",
    "ringkasan": "Cara kerja AI detector dan bagaimana membaca hasilnya dengan kritis.",
    "url": "https://blog.rumahweb.com/cek-ai-detector/",
+   "sumber": "blog.rumahweb.com",
    "menitBaca": 4,
    "gambar": null,
-   "sumber": "blog.rumahweb.com"
+   "sumberLain": []
   },
   {
    "id": 6,
@@ -171,29 +186,10 @@
    "kategori": "Beasiswa",
    "ringkasan": "Cara menjawab pertanyaan yang sering muncul saat wawancara beasiswa.",
    "url": "https://www.idntimes.com/life/education/cara-menjawab-pertanyaan-saat-wawancara-beasiswa-00-kkpdh-658ql8",
-   "menitBaca": 4,
+   "sumber": "idntimes.com",
+   "menitBaca": 6,
    "gambar": null,
-   "sumber": "idntimes.com"
-  },
-  {
-   "id": 7,
-   "judul": "Menyiapkan berkas beasiswa dengan benar",
-   "kategori": "Beasiswa",
-   "ringkasan": "Strategi agar berkasmu lebih profesional dan mudah lolos seleksi.",
-   "url": "https://kampustimes.com/cara-mempersiapkan-dokumen-beasiswa-dengan-benar-strategi-agar-berkas-lebih-profesional-dan-mudah-lolos-seleksi",
-   "menitBaca": 4,
-   "gambar": null,
-   "sumber": "kampustimes.com"
-  },
-  {
-   "id": 8,
-   "judul": "10 ciri beasiswa bodong yang wajib kamu kenali",
-   "kategori": "Keamanan",
-   "ringkasan": "Sepuluh ciri beasiswa bodong yang perlu dikenali sebelum terlambat.",
-   "url": "https://osc.medcom.id/community/sebelum-daftar-beasiswa-kenali-10-ciri-beasiswa-bodong-ini-sebelum-terlambat-7259",
-   "menitBaca": 4,
-   "gambar": null,
-   "sumber": "osc.medcom.id"
+   "sumberLain": []
   }
  ],
  "ajakan": {

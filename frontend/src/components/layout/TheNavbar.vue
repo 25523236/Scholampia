@@ -1,6 +1,7 @@
 <script setup>
 // navbar atas: logo di kiri, menu utama di tengah, tombol profil di kanan.
-// di layar sempit (di bawah 1024px) menu jadi dropdown yang dibuka tombol hamburger.
+// di layar sempit (di bawah 900px) menu jadi dropdown yang dibuka tombol hamburger.
+// di tablet (900-1100px) menu masih sejajar tapi dirapatkan, dan tombol Profil cuma ikon.
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { assetUrl } from '../../utils/format'
@@ -87,13 +88,20 @@ watch(() => route.path, () => (terbuka.value = false))
 .navbar__toggle { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: #fff; background: none; border: 0; border-radius: 8px; cursor: pointer; }
 .navbar__toggle:hover { background: rgba(255, 255, 255, 0.12); }
 
-/* layar lebar: menu sejajar di tengah, hamburger hilang */
-@media (min-width: 1024px) {
-  .navbar__menu { display: flex; position: static; flex: 1; flex-direction: row; justify-content: center; gap: var(--space-5); max-height: none; padding: 0; background: none; box-shadow: none; overflow: visible; }
-  .navbar__link { padding: var(--space-1) 0; border-bottom: 0; font-size: 0.95rem; }
+/* tablet ke atas (900px): menu sejajar di tengah, hamburger hilang.
+   jarak antar menu dirapatkan dulu biar enam menu + profil muat di 900-1100px */
+@media (min-width: 900px) {
+  .navbar__menu { display: flex; position: static; flex: 1; flex-direction: row; justify-content: center; gap: var(--space-4); max-height: none; padding: 0; background: none; box-shadow: none; overflow: visible; }
+  .navbar__link { padding: var(--space-1) 0; border-bottom: 0; font-size: 0.88rem; }
   .navbar__link.is-active { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .navbar__toggle { display: none; }
+}
+
+/* layar lebar (1100px+): jarak menu dilonggarkan lagi dan tombol Profil ada tulisannya */
+@media (min-width: 1100px) {
+  .navbar__menu { gap: var(--space-5); }
+  .navbar__link { font-size: 0.95rem; }
   .navbar__profile { padding: 0.35rem 0.9rem; }
   .navbar__profile span { display: inline; }
-  .navbar__toggle { display: none; }
 }
 </style>
