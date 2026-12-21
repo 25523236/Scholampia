@@ -12,6 +12,13 @@ services:
       DB_PASS: rahasia
     ports:
       - "8080:80"
+    volumes:
+      # kode backend (PHP) dipasang dari folder proyek
+      - ./backend/api:/var/www/html/backend/api:ro
+      - ./backend/config:/var/www/html/backend/config:ro
+      # asset web: gambar dan file data json
+      - ./frontend/public/assets/img:/var/www/html/assets/img:ro
+      - ./frontend/public/data:/var/www/html/data:ro
     depends_on:
       - db
 
