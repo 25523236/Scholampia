@@ -3,13 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <!-- ikon tab pakai logo scholampia (sebelumnya /favicon.ico, file-nya nggak ada jadi error 404) -->
-    <link rel="icon" type="image/png" href="/assets/img/brand/logo.png" />
+    <link rel="icon" type="image/png" href="%BASE_URL%assets/img/brand/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scholampia</title>
     <meta name="description" content="Lomba dan beasiswa terverifikasi, tanpa takut tertipu." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <!-- font dimuat tanpa nge-blok tampilan: rel=preload dulu, begitu selesai diubah jadi stylesheet.
+         <noscript> buat jaga-jaga kalau JavaScript dimatikan. -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" /></noscript>
+    <!-- gambar utama dashboard: browser disuruh ngunduh dari awal, nggak nunggu JavaScript selesai jalan.
+         cuma dipasang kalau yang dibuka halaman dashboard (alamat "/"), %BASE_URL% otomatis ke-isi Vite. -->
+    <script>
+      if (location.pathname === '%BASE_URL%') {
+        var l = document.createElement('link')
+        l.rel = 'preload'
+        l.as = 'image'
+        l.href = '%BASE_URL%assets/img/hero-dashboard.webp'
+        l.setAttribute('imagesrcset', '%BASE_URL%assets/img/hero-dashboard-kecil.webp 560w, %BASE_URL%assets/img/hero-dashboard.webp 1100w')
+        l.setAttribute('imagesizes', '(min-width: 900px) 50vw, 100vw')
+        l.setAttribute('fetchpriority', 'high')
+        document.head.appendChild(l)
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

@@ -24,5 +24,5 @@ const url = computed(() => assetUrl(dipakaiPengganti.value ? pengganti.value : p
 
 <template>
   <!-- class is-pengganti dipakai CSS induk kalau mau ngatur tampilan gambar pengganti secara khusus -->
-  <img :src="url" :alt="alt" loading="lazy" :class="{ 'is-pengganti': dipakaiPengganti }" @error="gagal = true" />
+  <img :src="url" :alt="alt" loading="lazy" decoding="async" :class="{ 'is-pengganti': dipakaiPengganti }" @error="gagal = true" />
 </template>

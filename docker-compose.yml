@@ -1,45 +1,95 @@
+# docker-compose.yml: "resep" yang bilang ke Docker container apa aja yang harus dijalankan.
+# satu perintah `docker compose up -d --build` -> web (frontend + backend), database, dan phpMyAdmin jalan sekaligus.
+# tiap container ngobrol lewat jaringan internal compose, jadi alamat database dari PHP cukup "db" (nama service-nya).
+
 services:
-  # frontend + backend jadi satu di sini
+  # ---------------------------------------------------------------------------
+  # app = website Scholampia. satu container isinya: hasil build Vue (frontend) + file PHP (backend).
+  # ---------------------------------------------------------------------------
   app:
     build:
-      context: .
-      dockerfile: docker/app/Dockerfile
-    container_name: scholampia-app
+      context: .                          # semua file proyek ini dikirim ke Docker buat dibuild...
+      dockerfile: docker/app/Dockerfile   # ...pakai resep build yang ada di file ini
+    container_name: scholampia-app        # nama container, biar gampang dicari di Docker Desktop
+    restart: unless-stopped               # kalau container mati sendiri, nyala lagi otomatis (kecuali kita yang stop)
     environment:
-      DB_HOST: db
+      TZ: Asia/Jakarta                    # zona waktu WIB, biar jam di PHP sama dengan di aplikasi
+      DB_HOST: db                         # PHP (config/koneksi.php) nyambung ke database yang namanya "db"
       DB_PORT: "3306"
       DB_USER: root
-      DB_PASS: rahasia
+      DB_PASS: ${DB_PASS:-rahasia}        # password database. kalau nggak diatur di file .env, dipakai "rahasia"
     ports:
-      - "8080:80"
+      - "8080:80"                         # buka di browser: http://localhost:8080  (port 8080 laptop -> port 80 container)
     volumes:
-      # kode backend (PHP) dipasang dari folder proyek
-      - ./backend/api:/var/www/html/backend/api:ro
-      - ./backend/config:/var/www/html/backend/config:ro
-      # asset web: gambar dan file data json
-      - ./frontend/public/assets/img:/var/www/html/assets/img:ro
-      - ./frontend/public/data:/var/www/html/data:ro
+      # VOLUME MOUNTING: folder di laptop "dipinjamkan" ke dalam container (:ro = container cuma boleh baca).
+      # artinya kalau file-file di bawah ini kamu ubah di VS Code, container langsung ikut berubah
+      # tanpa perlu build ulang. cukup refresh browser (Cmd + Shift + R).
+      - ./backend/api:/var/www/html/backend/api:ro            # kode PHP endpoint (login, program, mentor, dll)
+      - ./backend/config:/var/www/html/backend/config:ro      # koneksi database
+      - ./frontend/public/assets/img:/var/www/html/assets/img:ro  # semua gambar (poster, foto tim, logo)
+      - ./frontend/public/data:/var/www/html/data:ro          # file JSON data dummy
+      # CATATAN: kode Vue (folder frontend/src) TIDAK di-mount karena harus di-build dulu jadi file statis.
+      # kalau kamu ubah isi frontend/src, jalankan lagi: docker compose up -d --build
     depends_on:
-      - db
+      db:
+        condition: service_healthy        # app baru dinyalakan setelah database benar-benar siap menerima koneksi
 
+  # ---------------------------------------------------------------------------
+  # db = database MySQL. isinya dibuat otomatis dari backend/database/scholampia.sql.
+  # ---------------------------------------------------------------------------
   db:
-    image: mysql:8.0
+    image: mysql:8.0                      # pakai image MySQL 8.0 resmi dari Docker Hub (nggak perlu install MySQL di laptop)
     container_name: scholampia-db
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-time-zone=+07:00
     environment:
-      MYSQL_ROOT_PASSWORD: rahasia
+      TZ: Asia/Jakarta
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-rahasia}   # password user root (harus sama dengan DB_PASS di service app)
     volumes:
-      - db_data:/var/lib/mysql
-      - ./docker/db:/docker-entrypoint-initdb.d:ro
+      - db_data:/var/lib/mysql            # "lemari" permanen buat data MySQL, jadi data nggak hilang walau container dimatikan
+      # semua file .sql di folder ini dijalankan OTOMATIS, tapi CUMA sekali: waktu db_data masih kosong.
+      # kalau isi scholampia.sql diubah, data lama nggak ikut berubah. kosongkan dulu: docker compose down -v
+      - ./backend/database:/docker-entrypoint-initdb.d:ro
+    healthcheck:                          # cara Docker ngecek "database sudah siap belum?"
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s                        # dicek tiap 5 detik
+      timeout: 5s
+      retries: 30                         # sabar sampai 30 kali (import SQL pertama kali butuh waktu)
+      start_period: 20s
 
+  # ---------------------------------------------------------------------------
+  # phpmyadmin = tampilan web buat ngelihat/ngedit isi database (sama seperti phpMyAdmin di MAMP).
+  # ---------------------------------------------------------------------------
   phpmyadmin:
     image: phpmyadmin:5
     container_name: scholampia-pma
+    restart: unless-stopped
     environment:
-      PMA_HOST: db
+      PMA_HOST: db                        # phpMyAdmin nyambung ke container "db"
+      UPLOAD_LIMIT: 64M                   # batas ukuran file buat import .sql lewat phpMyAdmin
     ports:
-      - "8081:80"
+      - "127.0.0.1:8081:80"               # buka di http://localhost:8081 (login: root / rahasia). 127.0.0.1 = cuma bisa dibuka dari laptopmu sendiri
     depends_on:
       - db
 
+  # ---------------------------------------------------------------------------
+  # cloudflared = Cloudflare Tunnel. bikin alamat https://xxxx.trycloudflare.com yang bisa dibuka siapa aja
+  # dari internet (dosen, teman) dan diteruskan ke website di laptopmu. nggak perlu daftar akun, nggak perlu buka port router.
+  # sengaja pakai "profiles": service ini TIDAK ikut nyala kalau cuma `docker compose up`, supaya website kamu
+  # nggak terbuka ke internet tanpa sengaja. nyalakan dengan:  docker compose --profile tunnel up -d
+  # ---------------------------------------------------------------------------
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: scholampia-tunnel
+    profiles: ["tunnel"]                  # hanya nyala kalau dipanggil pakai --profile tunnel
+    restart: unless-stopped
+    # --url        : website mana yang diteruskan. "app:80" = container app (nama service + port di dalam jaringan compose)
+    # --protocol http2 dan --edge-ip-version 4 : dua opsi ini bikin tunnel tetap bisa nyambung di wifi/jaringan
+    #                kampus yang memblokir QUIC atau IPv6 (sama dengan perintah yang dipakai teman kelompok di terminal)
+    # --no-autoupdate : jangan update dirinya sendiri di dalam container
+    command: tunnel --no-autoupdate --protocol http2 --edge-ip-version 4 --url http://app:80
+    depends_on:
+      - app
+
 volumes:
-  db_data:
+  db_data:                                # daftar "lemari" permanen yang dipakai di atas

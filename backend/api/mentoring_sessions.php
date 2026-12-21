@@ -50,7 +50,7 @@ jalankan(function () use ($method) {
         ], 400);
     }
 
-    $stmtMentor = $pdo->prepare('SELECT id_mentor FROM mentors WHERE id_mentor = :id LIMIT 1');
+    $stmtMentor = $pdo->prepare('SELECT id_mentor FROM mentor WHERE id_mentor = :id LIMIT 1');
     $stmtMentor->execute([':id' => $idMentor]);
     if (!$stmtMentor->fetch()) {
         kirim(['ok' => false, 'message' => 'Mentor tidak ditemukan.'], 404);

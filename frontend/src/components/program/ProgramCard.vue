@@ -24,7 +24,8 @@ const ditutup = computed(() => status.value === 'selesai')
 <template>
   <article class="program card">
     <RouterLink :to="tujuan" class="program__gambar" tabindex="-1" aria-hidden="true">
-      <SafeImage :src="program.thumb || program.poster" :alt="''" />
+      <!-- width/height = ukuran asli file (480x270), cuma buat kasih tau browser rasionya dari awal biar nggak loncat -->
+      <SafeImage :src="program.thumb || program.poster" :alt="''" width="480" height="270" />
     </RouterLink>
     <div class="program__tag">
       <span class="badge" :class="WARNA_KATEGORI[program.kategori]">{{ LABEL_KATEGORI[program.kategori] }}</span>

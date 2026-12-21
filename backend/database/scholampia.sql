@@ -1,13 +1,17 @@
--- Scholampia: skema + data dummy untuk MAMP / phpMyAdmin.
--- cara pakai: phpMyAdmin > tab Import > pilih file ini > Go. database `scholampia` dibuat otomatis.
+-- Scholampia: skema + data dummy. SATU file ini dipakai dua-duanya:
+--   * MAMP / XAMPP : phpMyAdmin > tab Import > pilih file ini > Go. database `scholampia` dibuat otomatis.
+--   * Docker       : otomatis dijalankan MySQL waktu container `db` pertama kali dibuat
+--                    (folder backend/database di-mount ke /docker-entrypoint-initdb.d, lihat docker-compose.yml).
 -- file ini aman diimport ulang (tabel lama dihapus dulu).
--- catatan: akun user + langganan belum ada di sini, login masih simulasi di frontend.
+-- isi: tabel program/mentor/penyelenggara (data dummy), users (akun dummy), dan tabel yang dipakai endpoint PHP
+--      teman kelompok: edukasi_anti_scam, paket_langganan, transaksi_langganan, mentoring_sessions, risk_checks.
 
 CREATE DATABASE IF NOT EXISTS scholampia CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE scholampia;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS users, jadwal_sesi, materi_kelas, mentor_program, mentor_riwayat, mentor,
+DROP TABLE IF EXISTS risk_checks, mentoring_sessions, transaksi_langganan, paket_langganan, edukasi_anti_scam,
+  users, jadwal_sesi, materi_kelas, mentor_program, mentor_riwayat, mentor,
   program_timeline, program_langkah, program_dokumen, program_deskripsi, program_jenjang, program, penyelenggara;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -18,7 +22,7 @@ CREATE TABLE penyelenggara (
   deskripsi TEXT NULL,
   website VARCHAR(255) NULL,
   email_resmi VARCHAR(150) NULL,            -- boleh kosong: banyak lembaga tidak mempublikasikan email
-  telepon VARCHAR(60) NULL,
+  telepon VARCHAR(255) NULL,
   instagram VARCHAR(80) NULL,
   alamat VARCHAR(255) NULL,
   logo VARCHAR(200) NULL,
@@ -54,9 +58,9 @@ CREATE TABLE program (
   kontak_website VARCHAR(255) NULL,
   kontak_email VARCHAR(150) NULL,
   kontak_instagram VARCHAR(80) NULL,
-  kontak_telepon VARCHAR(80) NULL,
+  kontak_telepon VARCHAR(255) NULL,
   kontak_alamat VARCHAR(255) NULL,
-  sumber VARCHAR(255) NULL,
+  sumber TEXT NULL,
   tanggal_cek DATE NULL,
   status_verifikasi ENUM('menunggu','terverifikasi','ditolak') NOT NULL DEFAULT 'menunggu',
   FOREIGN KEY (id_penyelenggara) REFERENCES penyelenggara(id_penyelenggara)
@@ -1404,3 +1408,88 @@ INSERT INTO `users` (`id`, `nama`, `email`, `password`, `role`, `peran_aplikasi`
 (27, 'Perwakilan Yayasan Cahaya Nusantara', 'panitia.cahaya@example.com', '$2y$10$AveA3zLQIti1fn0G2J60jeLFuAlRP2ocbbrbVnDM4BdTGwY29CB6e', 'user', 'Penyelenggara (fiktif)', NULL, 'Yayasan Cahaya Nusantara (FIKTIF)', '2026-11-24', NULL, NULL, NULL, 'akun penyelenggara fiktif; di DB role tetap user', '2026-12-20 17:36:41'),
 (28, 'Panitia Nusantara Inovasi', 'panitia.nusantara@example.com', '$2y$10$wqrgAPiINYZ0eRaI4gt.0OyRaX91wsOtxQ5NnOk7DHJ79kD1z1Fe2', 'user', 'Penyelenggara (fiktif)', NULL, 'Nusantara Inovasi Pelajar (FIKTIF)', '2026-12-27', NULL, NULL, NULL, 'akun penyelenggara fiktif (status menunggu verifikasi)', '2026-12-20 17:36:41'),
 (29, 'Budi Santoso', 'budi.test@example.com', '$2y$10$QAZHCLqhYC8oQUbIVVyjP.qfQtLyEA7xa0w8fKq/d8peWPLaL4pJy', 'user', 'Pengguna Gratis', 'S2', NULL, NULL, 'Gratis', NULL, NULL, NULL, '2026-12-20 18:36:26');
+
+
+-- ============================================================================
+-- tabel tambahan: dipakai endpoint PHP buatan teman kelompok (backend/api/*.php).
+-- sebelumnya tabel-tabel ini cuma ada di database lokal masing-masing, jadi di Docker endpoint-nya error
+-- "table doesn't exist". sekarang ikut dibuat otomatis di sini.
+-- ============================================================================
+
+-- artikel edukasi anti-scam (backend/api/edukasi.php). `url` = link artikel di situs luar.
+CREATE TABLE edukasi_anti_scam (
+  id_edukasi INT AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(200) NOT NULL,
+  kategori VARCHAR(50) NOT NULL DEFAULT 'Umum',
+  ringkasan TEXT NOT NULL,
+  konten TEXT NOT NULL,
+  sumber VARCHAR(100) NOT NULL DEFAULT 'Tim Scholampia',
+  durasi_baca VARCHAR(30) NOT NULL DEFAULT '3 menit',
+  url VARCHAR(500) NULL,
+  url_lain VARCHAR(500) NULL,
+  tanggal_terbit DATE NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO edukasi_anti_scam (id_edukasi, judul, kategori, ringkasan, konten, sumber, durasi_baca, url, url_lain, tanggal_terbit) VALUES
+(1, 'Cara mengenali lomba dan beasiswa palsu sebelum mendaftar', 'Keamanan', 'Pelajari tanda-tanda penyelenggara yang mencurigakan, mulai dari biaya tidak wajar sampai kanal pendaftaran yang tidak resmi.', 'Pelajari tanda-tanda penyelenggara yang mencurigakan, mulai dari biaya tidak wajar sampai kanal pendaftaran yang tidak resmi.', 'indbeasiswa.com', '6 menit', 'https://indbeasiswa.com/hati-hati-penipuan-bermodus-beasiswa/', 'https://osc.medcom.id/community/sebelum-daftar-beasiswa-kenali-10-ciri-beasiswa-bodong-ini-sebelum-terlambat-7259', '2026-12-01'),
+(2, 'Menyiapkan dokumen beasiswa dari nol', 'Beasiswa', 'Panduan menyiapkan berkas beasiswa dari awal, mulai dari daftar dokumen sampai cara merapikannya.', 'Panduan menyiapkan berkas beasiswa dari awal, mulai dari daftar dokumen sampai cara merapikannya.', 'lister.co.id', '5 menit', 'https://lister.co.id/blog/bimbingan-dokumen-beasiswa-p/', 'https://kampustimes.com/cara-mempersiapkan-dokumen-beasiswa-dengan-benar-strategi-agar-berkas-lebih-profesional-dan-mudah-lolos-seleksi', '2026-12-01'),
+(3, 'Memilih lomba yang sesuai minat dan jadwalmu', 'Lomba', 'Strategi mempersiapkan diri dan memilih lomba mahasiswa supaya siap dan percaya diri.', 'Strategi mempersiapkan diri dan memilih lomba mahasiswa supaya siap dan percaya diri.', 'masoemuniversity.ac.id', '5 menit', 'https://masoemuniversity.ac.id/artikel/cara-mempersiapkan-diri-untuk-lomba-mahasiswa-strategi-efektif-agar-siap-dan-percaya-diri/', NULL, '2026-12-01'),
+(4, 'Menulis esai motivasi yang meyakinkan', 'Tips Daftar', 'Tips dan strategi membuat esai yang menggugah tim seleksi beasiswa.', 'Tips dan strategi membuat esai yang menggugah tim seleksi beasiswa.', 'puslapdik.kemendikdasmen.go.id', '7 menit', 'https://puslapdik.kemendikdasmen.go.id/tips-dan-strategi-membuat-esai-yang-menggugah-tim-seleksi-beasiswa/', NULL, '2026-12-01'),
+(5, 'Memahami hasil Cek Risiko AI', 'Keamanan', 'Cara kerja AI detector dan bagaimana membaca hasilnya dengan kritis.', 'Cara kerja AI detector dan bagaimana membaca hasilnya dengan kritis.', 'blog.rumahweb.com', '4 menit', 'https://blog.rumahweb.com/cek-ai-detector/', NULL, '2026-12-01'),
+(6, 'Persiapan wawancara beasiswa', 'Beasiswa', 'Cara menjawab pertanyaan yang sering muncul saat wawancara beasiswa.', 'Cara menjawab pertanyaan yang sering muncul saat wawancara beasiswa.', 'idntimes.com', '6 menit', 'https://www.idntimes.com/life/education/cara-menjawab-pertanyaan-saat-wawancara-beasiswa-00-kkpdh-658ql8', NULL, '2026-12-01');
+
+-- paket langganan (backend/api/checkout_paket.php). isinya sama dengan public/data/paket.json
+CREATE TABLE paket_langganan (
+  id_paket INT AUTO_INCREMENT PRIMARY KEY,
+  nama_paket VARCHAR(50) NOT NULL,
+  durasi_hari INT NOT NULL DEFAULT 0,
+  harga INT NOT NULL DEFAULT 0
+) ENGINE=InnoDB;
+
+INSERT INTO paket_langganan (id_paket, nama_paket, durasi_hari, harga) VALUES
+(1, 'Gratis', 0, 0),
+(2, '1 bulan', 30, 20000),
+(3, '6 bulan', 180, 100000),
+(4, '1 tahun', 365, 150000);
+
+-- transaksi checkout. id_user boleh kosong (checkout simulasi tanpa login). pembayarannya simulasi QRIS.
+CREATE TABLE transaksi_langganan (
+  id_transaksi INT AUTO_INCREMENT PRIMARY KEY,
+  id_user INT UNSIGNED NULL,
+  id_paket INT NOT NULL,
+  metode_pembayaran VARCHAR(30) NOT NULL,
+  status_pembayaran VARCHAR(20) NOT NULL DEFAULT 'lunas',
+  total_bayar INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_transaksi_paket FOREIGN KEY (id_paket) REFERENCES paket_langganan(id_paket),
+  CONSTRAINT fk_transaksi_user FOREIGN KEY (id_user) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- booking sesi mentoring (backend/api/mentoring_sessions.php). id_mentor nyambung ke tabel `mentor`.
+CREATE TABLE mentoring_sessions (
+  id_sesi INT AUTO_INCREMENT PRIMARY KEY,
+  id_mentor INT NOT NULL,
+  nama_peserta VARCHAR(100) NOT NULL,
+  email_peserta VARCHAR(150) NOT NULL,
+  jadwal_sesi DATETIME NOT NULL,
+  topik VARCHAR(200) NOT NULL,
+  status_sesi VARCHAR(20) NOT NULL DEFAULT 'terjadwal',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_sesi_mentor FOREIGN KEY (id_mentor) REFERENCES mentor(id_mentor)
+) ENGINE=InnoDB;
+
+-- riwayat Cek Keaslian yang disimpan server (backend/api/risk_check.php)
+CREATE TABLE risk_checks (
+  id_check INT AUTO_INCREMENT PRIMARY KEY,
+  judul VARCHAR(200) NOT NULL,
+  penyelenggara VARCHAR(200) NULL,
+  url VARCHAR(500) NULL,
+  biaya INT NOT NULL DEFAULT 0,
+  deskripsi TEXT NOT NULL,
+  risk_score INT NOT NULL DEFAULT 0,
+  risk_level VARCHAR(10) NOT NULL DEFAULT 'rendah',
+  indicators_json TEXT NULL,
+  recommendation TEXT NULL,
+  source VARCHAR(30) NOT NULL DEFAULT 'heuristic',
+  dibuat_pada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;

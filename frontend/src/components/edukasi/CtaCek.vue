@@ -9,17 +9,16 @@ defineProps({
 
 <template>
   <section class="cta">
-    <div>
-      <h2 class="cta__judul">{{ ajakan.judul }}</h2>
-      <p class="cta__isi">{{ ajakan.isi }}</p>
-    </div>
-    <RouterLink :to="ajakan.tombol.ke" class="btn btn-gold">{{ ajakan.tombol.label }}</RouterLink>
+    <h2 class="cta__judul">{{ ajakan.judul }}</h2>
+    <p class="cta__isi">{{ ajakan.isi }}</p>
+    <RouterLink :to="ajakan.tombol.ke" class="btn cta__tombol">{{ ajakan.tombol.label }}</RouterLink>
   </section>
 </template>
 
 <style scoped>
-.cta { display: grid; gap: var(--space-4); align-items: center; padding: var(--space-5); color: #fff; background: var(--c-navy); border-radius: 16px; }
-.cta__judul { margin: 0 0 var(--space-2); font-size: 1.4rem; }
-.cta__isi { margin: 0; opacity: 0.92; }
-@media (min-width: 760px) { .cta { grid-template-columns: 1fr auto; } }
+.cta { display: grid; gap: var(--space-3); justify-items: center; padding: var(--space-6) var(--space-5); text-align: center; color: #fff; background: var(--c-navy); border-radius: var(--radius-card); }
+.cta__judul { margin: 0; font-size: 1.4rem; }
+.cta__isi { margin: 0; max-width: 60ch; font-size: 0.9rem; opacity: 0.92; }
+.cta__tombol { margin-top: var(--space-2); min-width: 220px; color: #fff; border-color: #fff; background: transparent; }
+.cta__tombol:hover { background: rgba(255, 255, 255, 0.12); }
 </style>
