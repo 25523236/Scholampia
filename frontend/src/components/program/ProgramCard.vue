@@ -24,8 +24,9 @@ const ditutup = computed(() => status.value === 'selesai')
 <template>
   <article class="program card">
     <RouterLink :to="tujuan" class="program__gambar" tabindex="-1" aria-hidden="true">
-      <!-- width/height = ukuran asli file (480x270), cuma buat kasih tau browser rasionya dari awal biar nggak loncat -->
-      <SafeImage :src="program.thumb || program.poster" :alt="''" width="480" height="270" />
+      <!-- sengaja TANPA atribut width/height: tinggi gambar diatur CSS lewat aspect-ratio (16/9),
+           jadi ruangnya tetap kepesan dari awal dan layout nggak loncat -->
+      <SafeImage :src="program.thumb || program.poster" :alt="''" />
     </RouterLink>
     <div class="program__tag">
       <span class="badge" :class="WARNA_KATEGORI[program.kategori]">{{ LABEL_KATEGORI[program.kategori] }}</span>
@@ -49,7 +50,10 @@ const ditutup = computed(() => status.value === 'selesai')
 
 <style scoped>
 .program { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-.program__gambar img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: #e6eaee; }
+/* bingkai yang megang rasio 16:9. gambarnya dipaksa ngisi bingkai (absolute + object-fit cover),
+   jadi tinggi kartu nggak tergantung ukuran asli file gambar sama sekali */
+.program__gambar { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #e6eaee; }
+.program__gambar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .program__tag { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .program__judul { margin: var(--space-1) 0 0; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
 .program__judul a:hover { text-decoration: underline; }
