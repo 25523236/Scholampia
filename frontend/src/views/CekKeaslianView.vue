@@ -1,6 +1,6 @@
 <script setup>
 // halaman cek keaslian (fitur premium). form di kiri, laporan risiko di kanan.
-// alurnya: RiskForm ngirim input -> kirim ke backend risk_check.php -> gabungkan detail indikator lokal (fallback penuh bila offline).
+// alurnya: RiskForm ngirim input -> kirim ke backend risk_check.php (multipart jika ada poster, JSON jika tanpa poster) -> gabungkan detail indikator lokal.
 import { ref } from 'vue'
 import { useAuth } from '../composables/useAuth'
 import { useRiwayatCek } from '../composables/useRiwayatCek'
@@ -25,6 +25,43 @@ const LABEL_LEVEL = {
   tinggi: 'Risiko tinggi',
 }
 
+async function kirimRiskCheck({ judul, deskripsi, url, poster }) {
+  const payload = {
+    judul,
+    deskripsi,
+    url,
+    biaya: 0,
+    source: 'web-client',
+  }
+
+  const isFile = typeof File !== 'undefined' && poster instanceof File
+  const isBlob = typeof Blob !== 'undefined' && poster instanceof Blob
+
+  if (isFile || isBlob) {
+    const fd = new FormData()
+    fd.append('judul', payload.judul)
+    fd.append('deskripsi', payload.deskripsi)
+    fd.append('url', payload.url)
+    fd.append('biaya', String(payload.biaya))
+    fd.append('source', payload.source)
+    fd.append('file', poster, isFile ? poster.name : 'poster.png')
+
+    const response = await fetch('/backend/api/risk_check.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'include',
+    })
+
+    const data = await response.json().catch(() => null)
+    if (!response.ok || data?.ok === false) {
+      throw new Error(data?.message || `HTTP ${response.status}`)
+    }
+    return data
+  }
+
+  return postApi('risk_check.php', payload)
+}
+
 async function analisis({ tautan, deskripsi, poster }) {
   error.value = ''
   loading.value = true
@@ -38,12 +75,11 @@ async function analisis({ tautan, deskripsi, poster }) {
   const lokal = analisisRisiko({ tautan: cleanUrl, deskripsi: cleanDesc, adaPoster: !!poster }, resmi)
 
   try {
-    const res = await postApi('risk_check.php', {
+    const res = await kirimRiskCheck({
       judul,
       deskripsi: deskripsiFinal,
       url: cleanUrl,
-      biaya: 0,
-      source: 'web-client',
+      poster,
     })
 
     const d = res?.data || {}
@@ -55,6 +91,11 @@ async function analisis({ tautan, deskripsi, poster }) {
       ...(Array.isArray(lokal.rekomendasi) ? lokal.rekomendasi : []),
     ]
 
+    const attachmentName = d.attachment?.original_name || d.file_original_name || null
+    const catatanTambahan = attachmentName
+      ? [`Tersimpan ke riwayat database risk_checks (lampiran: ${attachmentName}).`]
+      : ['Tersimpan ke riwayat database risk_checks.']
+
     hasil.value = {
       skor: Number(d.risk_score ?? lokal.skor ?? 0),
       level,
@@ -65,10 +106,14 @@ async function analisis({ tautan, deskripsi, poster }) {
           ? (item.label || item.judul || item.nama || JSON.stringify(item))
           : String(item)
       ),
-      keyakinan: d.source === 'heuristic' ? 'Menengah (Backend MySQL)' : (lokal.keyakinan || 'Menengah'),
+      keyakinan: d.source === 'gemini'
+        ? 'Tinggi (Gemini + MySQL)'
+        : d.source === 'heuristic'
+          ? 'Menengah (Backend MySQL)'
+          : (lokal.keyakinan || 'Menengah'),
       rekomendasi: [...new Set(rekomendasiGabungan)],
       catatan: [
-        'Tersimpan ke riwayat database risk_checks.',
+        ...catatanTambahan,
         ...(Array.isArray(lokal.catatan) ? lokal.catatan : []),
       ],
     }
