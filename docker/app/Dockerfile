@@ -32,3 +32,7 @@ COPY --from=build /app/dist /var/www/html
 # yang dicopy cuma api sama config, biar file .sql nggak bisa dibuka dari browser
 COPY backend/api /var/www/html/backend/api
 COPY backend/config /var/www/html/backend/config
+
+# folder tempat PHP nyimpen berkas upload (risk_check.php). dibikin sekarang dan dikasih ke www-data (user Apache),
+# kalau nggak, PHP nggak punya izin bikin folder di dalam /var/www/html dan upload poster gagal.
+RUN mkdir -p /var/www/html/backend/storage && chown -R www-data:www-data /var/www/html/backend/storage

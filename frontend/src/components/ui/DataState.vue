@@ -11,7 +11,8 @@ defineEmits(['ulang'])
 </script>
 
 <template>
-  <!-- tinggi minimum: sebelum data datang, tempatnya sudah "dipesan" supaya konten di bawahnya nggak loncat (CLS) -->
+  <!-- tinggi minimum 70% layar: sebelum data datang, tempatnya sudah "dipesan" sampai footer ada di luar layar,
+       jadi footer nggak ikut loncat ke bawah pas konten muncul (itu yang bikin skor CLS jelek) -->
   <div v-if="loading" class="state-box state-box--muat" role="status">Memuat data...</div>
   <div v-else-if="error" class="state-box" role="alert">
     <p>{{ error }}</p>
@@ -22,5 +23,5 @@ defineEmits(['ulang'])
 </template>
 
 <style scoped>
-.state-box--muat { min-height: 20rem; display: grid; place-items: center; }
+.state-box--muat { min-height: 70vh; display: grid; place-items: center; }
 </style>

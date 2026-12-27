@@ -27,6 +27,19 @@
         document.head.appendChild(l)
       }
     </script>
+    <!-- halaman Edukasi: file datanya (edukasi.json) diunduh bareng JavaScript, bukan nunggu JavaScript selesai jalan dulu.
+         tanpa ini urutannya berantai (html -> js -> baru minta json), jadi tampilan telat muncul.
+         crossorigin wajib ada biar hasil unduhan ini kepakai sama fetch() di aplikasi. -->
+    <script>
+      if (location.pathname === '%BASE_URL%edukasi') {
+        var d = document.createElement('link')
+        d.rel = 'preload'
+        d.as = 'fetch'
+        d.href = '%BASE_URL%data/edukasi.json'
+        d.setAttribute('crossorigin', 'anonymous')
+        document.head.appendChild(d)
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>
