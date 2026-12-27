@@ -22,7 +22,7 @@ const ringkas = computed(() => {
 
 <template>
   <article class="kartu">
-    <SafeImage class="kartu__poster" :src="program.poster" :alt="'Poster ' + program.judul" />
+    <SafeImage class="kartu__poster" :src="program.thumb || program.poster" :alt="'Poster ' + program.judul" />
     <p class="kartu__tag">
       <span class="kartu__kategori">{{ LABEL_KATEGORI[program.kategori] }}</span>
       <span class="pill pill-aman">Terverifikasi</span>
@@ -41,7 +41,7 @@ const ringkas = computed(() => {
 
 <style scoped>
 .kartu { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius-card); }
-.kartu__poster { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 12px; background: #e6eaee; }
+.kartu__poster { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 12px; background: #fff; }
 .kartu__tag { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) 0 0; font-size: 0.8rem; }
 .kartu__kategori { font-weight: 700; }
 .kartu__judul { margin: 0; font-size: 1.1rem; }

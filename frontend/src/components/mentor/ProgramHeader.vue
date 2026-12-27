@@ -12,7 +12,7 @@ defineProps({
 
 <template>
   <section class="kepala">
-    <SafeImage class="kepala__poster" :src="program.poster" :alt="'Poster ' + program.judul" />
+    <SafeImage class="kepala__poster" :src="program.thumb || program.poster" :alt="'Poster ' + program.judul" />
     <div class="kepala__teks">
       <p class="kepala__tag">
         <span>{{ LABEL_KATEGORI[program.kategori] }}</span>
@@ -27,7 +27,7 @@ defineProps({
 
 <style scoped>
 .kepala { display: grid; gap: var(--space-4); align-items: center; padding: var(--space-5); margin-bottom: var(--space-5); color: #fff; background: var(--c-navy); border-radius: var(--radius-card); }
-.kepala__poster { width: 100%; max-width: 180px; aspect-ratio: 3 / 2; object-fit: cover; background: #fff; border-radius: 12px; }
+.kepala__poster { width: 100%; max-width: 180px; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border-radius: 12px; }
 .kepala__tag { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-1); font-size: 0.8rem; font-weight: 600; }
 .kepala__judul { margin: 0 0 var(--space-1); font-size: 1.5rem; }
 .kepala__info { margin: 0; font-size: 0.9rem; }
