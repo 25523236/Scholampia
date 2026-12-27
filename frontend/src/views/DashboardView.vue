@@ -19,6 +19,10 @@ const mentor = useAsync(() => ambilMentor())
 const kata = ref('')
 const cari = computed(() => kata.value.trim().toLowerCase())
 
+function keHasil() {
+  document.getElementById('hasil')?.scrollIntoView({ behavior: 'smooth' })
+}
+
 // tanpa kata kunci tampil 3 pertama; kalau lagi mencari tampil semua yang cocok
 function tampil(daftar) {
   const arr = daftar ?? []
@@ -36,9 +40,15 @@ const mentorTampil = computed(() => (mentor.data.value ?? []).slice(0, 3))
         <p class="hero__atas">Lomba dan beasiswa terverifikasi</p>
         <h1 class="hero__judul">Raih peluangmu, tanpa takut tertipu.</h1>
         <p>Temukan lomba dan beasiswa yang jelas penyelenggaraannya, lengkap dengan timeline dan syaratnya.</p>
-        <form class="hero__cari" role="search" @submit.prevent>
+        <form class="hero__cari" role="search" @submit.prevent="keHasil">
           <label class="sr-only" for="cari-program">Cari lomba dan beasiswa</label>
-          <input id="cari-program" v-model="kata" class="input" type="search" placeholder="Cari Lomba & Beasiswa" />
+          <div class="hero__kotak">
+            <svg class="hero__ikon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M16.5 16.5L21 21" />
+            </svg>
+            <input id="cari-program" v-model="kata" class="input" type="search" placeholder="Cari Lomba & Beasiswa" />
+          </div>
           <button type="submit" class="btn btn-primary">Cari</button>
         </form>
       </div>
@@ -58,7 +68,7 @@ const mentorTampil = computed(() => (mentor.data.value ?? []).slice(0, 3))
       </div>
     </section>
 
-    <div class="section-head">
+    <div id="hasil" class="section-head">
       <h2 class="section-title">Beasiswa:</h2>
       <RouterLink to="/beasiswa">Lihat semua</RouterLink>
     </div>
@@ -92,7 +102,10 @@ const mentorTampil = computed(() => (mentor.data.value ?? []).slice(0, 3))
 .hero__judul { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: 2.2rem; line-height: 1.15; }
 .hero__teks p { max-width: 46ch; }
 .hero__cari { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
-.hero__cari .input { flex: 1; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
+.hero__kotak { position: relative; flex: 1; }
+.hero__kotak .input { width: 100%; padding-left: 2.75rem; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); }
+.hero__ikon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; pointer-events: none; }
+#hasil { scroll-margin-top: calc(var(--nav-h) + var(--space-4)); }
 /* bingkai rasio 3:2, foto ngisi penuh bingkai. tinggi ditentuin bingkai, bukan file fotonya */
 .hero__gambar { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 20px; }
 .hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
