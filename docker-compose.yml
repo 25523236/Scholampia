@@ -60,6 +60,7 @@ services:
     environment:
       TZ: Asia/Jakarta
       MYSQL_ROOT_PASSWORD: ${DB_PASS:-rahasia}   # password user root (harus sama dengan DB_PASS di service app)
+      MYSQL_DATABASE: scholampia
     volumes:
       - db_data:/var/lib/mysql            # "lemari" permanen buat data MySQL, jadi data nggak hilang walau container dimatikan
       # semua file .sql di folder ini dijalankan OTOMATIS, tapi CUMA sekali: waktu db_data masih kosong.
