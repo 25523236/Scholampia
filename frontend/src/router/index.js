@@ -74,7 +74,8 @@ const router = createRouter({
   // BASE_URL dari Vite, biar tetap jalan kalau situs di-deploy di subfolder
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior: () => ({ top: 0 }),
+  // kalau cuma query yang berubah (mis. ngetik di kolom cari), posisi scroll dibiarin
+  scrollBehavior: (to, from, posisi) => posisi || (to.path === from.path ? false : { top: 0 }),
 })
 
 // penjaga halaman: yang butuh login dilempar ke /login, abis login balik ke halaman tujuan
