@@ -66,7 +66,7 @@
     "keterangan": "Contoh poster · Beasiswa",
     "catatan": "Poster adalah contoh ilustrasi untuk edukasi, bukan program yang sebenarnya.",
     "asli": {
-      "gambar": "assets/img/edukasi/poster-asli.jpg",
+      "gambar": "assets/img/edukasi/poster-asli.webp",
       "alt": "Contoh poster beasiswa asli dengan logo lembaga, kriteria jelas, dan kanal resmi",
       "label": "Beasiswa asli / resmi",
       "poin": [
@@ -89,7 +89,7 @@
       ]
     },
     "palsu": {
-      "gambar": "assets/img/edukasi/poster-palsu.jpg",
+      "gambar": "assets/img/edukasi/poster-palsu.webp",
       "alt": "Contoh poster beasiswa palsu dengan janji pasti lolos dan permintaan biaya administrasi",
       "label": "Beasiswa bodong / palsu",
       "poin": [
@@ -123,13 +123,14 @@
       "url": "https://indbeasiswa.com/hati-hati-penipuan-bermodus-beasiswa/",
       "sumber": "indbeasiswa.com",
       "menitBaca": 6,
-      "gambar": "https://osccdn.medcom.id/images/content/2025/07/30/1cc9b5ed3bdfb5ccbe54765194a7f816.jpg",
+      "gambar": "assets/img/edukasi/artikel/artikel-1.jpg",
       "sumberLain": [
         {
           "label": "osc.medcom.id",
           "url": "https://osc.medcom.id/community/sebelum-daftar-beasiswa-kenali-10-ciri-beasiswa-bodong-ini-sebelum-terlambat-7259"
         }
-      ]
+      ],
+      "gambarLuar": "https://osccdn.medcom.id/images/content/2025/07/30/1cc9b5ed3bdfb5ccbe54765194a7f816.jpg"
     },
     {
       "id": 2,
@@ -139,13 +140,14 @@
       "url": "https://lister.co.id/blog/bimbingan-dokumen-beasiswa-p/",
       "sumber": "lister.co.id",
       "menitBaca": 5,
-      "gambar": "https://lister.co.id/wp-content/uploads/2020/10/BIMBINGAN-DOKUMEN-BEASISWA.jpg",
+      "gambar": "assets/img/edukasi/artikel/artikel-2.jpg",
       "sumberLain": [
         {
           "label": "kampustimes.com",
           "url": "https://kampustimes.com/cara-mempersiapkan-dokumen-beasiswa-dengan-benar-strategi-agar-berkas-lebih-profesional-dan-mudah-lolos-seleksi"
         }
-      ]
+      ],
+      "gambarLuar": "https://lister.co.id/wp-content/uploads/2020/10/BIMBINGAN-DOKUMEN-BEASISWA.jpg"
     },
     {
       "id": 3,
@@ -155,8 +157,9 @@
       "url": "https://masoemuniversity.ac.id/artikel/cara-mempersiapkan-diri-untuk-lomba-mahasiswa-strategi-efektif-agar-siap-dan-percaya-diri/",
       "sumber": "masoemuniversity.ac.id",
       "menitBaca": 5,
-      "gambar": "https://masoemuniversity.ac.id/wp-content/uploads/2026/03/22_20260220_120301_0021.jpg-4.jpeg",
-      "sumberLain": []
+      "gambar": "assets/img/edukasi/artikel/artikel-3.jpg",
+      "sumberLain": [],
+      "gambarLuar": "https://masoemuniversity.ac.id/wp-content/uploads/2026/03/22_20260220_120301_0021.jpg-4.jpeg"
     },
     {
       "id": 4,
@@ -166,8 +169,9 @@
       "url": "https://puslapdik.kemendikdasmen.go.id/tips-dan-strategi-membuat-esai-yang-menggugah-tim-seleksi-beasiswa/",
       "sumber": "puslapdik.kemendikdasmen.go.id",
       "menitBaca": 7,
-      "gambar": "https://puslapdik.kemendikdasmen.go.id/wp-content/uploads/2023/01/image_2023-01-09_095752252.png",
-      "sumberLain": []
+      "gambar": "assets/img/edukasi/artikel/artikel-4.jpg",
+      "sumberLain": [],
+      "gambarLuar": "https://puslapdik.kemendikdasmen.go.id/wp-content/uploads/2023/01/image_2023-01-09_095752252.png"
     },
     {
       "id": 5,
@@ -177,8 +181,9 @@
       "url": "https://blog.rumahweb.com/cek-ai-detector/",
       "sumber": "blog.rumahweb.com",
       "menitBaca": 4,
-      "gambar": "https://blog.rumahweb.com/wp-content/uploads/2026/07/banner-blog-Cek-AI-Detector.webp",
-      "sumberLain": []
+      "gambar": "assets/img/edukasi/artikel/artikel-5.jpg",
+      "sumberLain": [],
+      "gambarLuar": "https://blog.rumahweb.com/wp-content/uploads/2026/07/banner-blog-Cek-AI-Detector.webp"
     },
     {
       "id": 6,
@@ -188,7 +193,7 @@
       "url": "https://www.idntimes.com/life/education/cara-menjawab-pertanyaan-saat-wawancara-beasiswa-00-kkpdh-658ql8",
       "sumber": "idntimes.com",
       "menitBaca": 6,
-      "gambar": null,
+      "gambar": "assets/img/edukasi/artikel/artikel-6.jpg",
       "sumberLain": []
     }
   ],

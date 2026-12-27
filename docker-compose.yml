@@ -1,6 +1,10 @@
 # docker-compose.yml: "resep" yang bilang ke Docker container apa aja yang harus dijalankan.
 # satu perintah `docker compose up -d --build` -> web (frontend + backend), database, dan phpMyAdmin jalan sekaligus.
-# tiap container ngobrol lewat jaringan internal compose, jadi alamat database dari PHP cukup "db" (nama service-nya).
+#
+# RINGKASAN INFRASTRUKTUR (buat laporan):
+#   internet -> Cloudflare Tunnel (cloudflared) -> app (Apache + PHP + Vue) -> db (MySQL)
+#   laptop   -> http://localhost:8081 -> phpMyAdmin (2 lapis login) -> db (MySQL)
+#   semua container ada di satu jaringan Docker "scholampia-net"; antar container saling panggil lewat nama service (DNS internal).
 
 services:
   # ---------------------------------------------------------------------------
@@ -11,12 +15,14 @@ services:
       context: .                          # semua file proyek ini dikirim ke Docker buat dibuild...
       dockerfile: docker/app/Dockerfile   # ...pakai resep build yang ada di file ini
     container_name: scholampia-app        # nama container, biar gampang dicari di Docker Desktop
+    hostname: app                         # nama komputer "di dalam" container
     restart: unless-stopped               # kalau container mati sendiri, nyala lagi otomatis (kecuali kita yang stop)
     environment:
       TZ: Asia/Jakarta                    # zona waktu WIB, biar jam di PHP sama dengan di aplikasi
-      DB_HOST: db                         # PHP (config/koneksi.php) nyambung ke database yang namanya "db"
+      SERVER_NAME: ${DOMAIN:-localhost}   # nama domain buat konfigurasi Apache (ServerName). default: localhost
+      DB_HOST: db                         # PHP (config/koneksi.php) nyambung ke database yang namanya "db" (DNS internal Docker)
       DB_PORT: "3306"
-      DB_USER: root
+      DB_USER: root                       # login database pakai root
       DB_PASS: ${DB_PASS:-rahasia}        # password database. kalau nggak diatur di file .env, dipakai "rahasia"
       GEMINI_API_KEY: ${GEMINI_API_KEY:-} # dibaca otomatis dari file .env di root repo (jangan hardcode di sini)
     ports:
@@ -29,18 +35,26 @@ services:
       - ./backend/config:/var/www/html/backend/config:ro      # koneksi database
       - ./frontend/public/assets/img:/var/www/html/assets/img:ro  # semua gambar (poster, foto tim, logo)
       - ./frontend/public/data:/var/www/html/data:ro          # file JSON data dummy
+      # konfigurasi Apache ikut dipinjamkan. ubah file-nya, lalu `docker compose restart app` (nggak perlu build ulang)
+      - ./docker/app/apache.conf:/etc/apache2/sites-available/000-default.conf:ro
+      # volume biasa (bukan folder laptop) buat berkas hasil upload, supaya nggak hilang walau container dibuat ulang
+      - upload_data:/var/www/html/backend/storage
       # CATATAN: kode Vue (folder frontend/src) TIDAK di-mount karena harus di-build dulu jadi file statis.
       # kalau kamu ubah isi frontend/src, jalankan lagi: docker compose up -d --build
+    networks:
+      - scholampia-net
     depends_on:
       db:
         condition: service_healthy        # app baru dinyalakan setelah database benar-benar siap menerima koneksi
 
   # ---------------------------------------------------------------------------
   # db = database MySQL. isinya dibuat otomatis dari backend/database/scholampia.sql.
+  # port 3306 sengaja TIDAK dibuka ke laptop/internet: cuma container lain di jaringan scholampia-net yang bisa nyambung.
   # ---------------------------------------------------------------------------
   db:
     image: mysql:8.0                      # pakai image MySQL 8.0 resmi dari Docker Hub (nggak perlu install MySQL di laptop)
     container_name: scholampia-db
+    hostname: db
     restart: unless-stopped
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-time-zone=+07:00
     environment:
@@ -51,6 +65,8 @@ services:
       # semua file .sql di folder ini dijalankan OTOMATIS, tapi CUMA sekali: waktu db_data masih kosong.
       # kalau isi scholampia.sql diubah, data lama nggak ikut berubah. kosongkan dulu: docker compose down -v
       - ./backend/database:/docker-entrypoint-initdb.d:ro
+    networks:
+      - scholampia-net
     healthcheck:                          # cara Docker ngecek "database sudah siap belum?"
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 5s                        # dicek tiap 5 detik
@@ -60,22 +76,34 @@ services:
 
   # ---------------------------------------------------------------------------
   # phpmyadmin = tampilan web buat ngelihat/ngedit isi database (sama seperti phpMyAdmin di MAMP).
+  # LOGIN 2 LAPIS (double layer):
+  #   layer 1 = Basic Auth Apache: browser minta username + password (admin / Scholampia2026) sebelum halaman apa pun kebuka
+  #   layer 2 = login MySQL di halaman phpMyAdmin: user root + password database (DB_PASS)
   # ---------------------------------------------------------------------------
   phpmyadmin:
     image: phpmyadmin:5
     container_name: scholampia-pma
+    hostname: pma
     restart: unless-stopped
     environment:
-      PMA_HOST: db                        # phpMyAdmin nyambung ke container "db"
+      PMA_HOST: db                        # phpMyAdmin nyambung ke container "db" (DNS internal Docker)
+      PMA_ARBITRARY: "0"                  # 0 = nggak boleh login ke server database lain, cuma "db"
+      # PMA_USER dan PMA_PASSWORD SENGAJA nggak diisi, jadi nggak ada auto-login: harus ngetik root + password sendiri
       UPLOAD_LIMIT: 64M                   # batas ukuran file buat import .sql lewat phpMyAdmin
+    volumes:
+      - ./docker/pma/auth.conf:/etc/apache2/conf-enabled/pma-auth.conf:ro   # aturan Basic Auth (layer 1)
+      - ./docker/pma/.htpasswd:/etc/apache2/.htpasswd-pma:ro                # daftar user + password layer 1 (sudah di-hash)
     ports:
-      - "127.0.0.1:8081:80"               # buka di http://localhost:8081 (login: root / rahasia). 127.0.0.1 = cuma bisa dibuka dari laptopmu sendiri
+      - "127.0.0.1:8081:80"               # buka di http://localhost:8081. 127.0.0.1 = cuma bisa dibuka dari laptopmu sendiri
+    networks:
+      - scholampia-net
     depends_on:
       - db
 
   # ---------------------------------------------------------------------------
-  # cloudflared = Cloudflare Tunnel. bikin alamat https://xxxx.trycloudflare.com yang bisa dibuka siapa aja
-  # dari internet (dosen, teman) dan diteruskan ke website di laptopmu. nggak perlu daftar akun, nggak perlu buka port router.
+  # cloudflared = Cloudflare Tunnel versi SEMENTARA (tanpa akun, tanpa domain).
+  # bikin alamat https://xxxx.trycloudflare.com yang bisa dibuka siapa aja dari internet (dosen, teman).
+  # alamatnya BERUBAH tiap tunnel dinyalakan ulang. kalau butuh alamat tetap, pakai service cloudflared-domain di bawah.
   # sengaja pakai "profiles": service ini TIDAK ikut nyala kalau cuma `docker compose up`, supaya website kamu
   # nggak terbuka ke internet tanpa sengaja. nyalakan dengan:  docker compose --profile tunnel up -d
   # ---------------------------------------------------------------------------
@@ -89,8 +117,43 @@ services:
     #                kampus yang memblokir QUIC atau IPv6 (sama dengan perintah yang dipakai teman kelompok di terminal)
     # --no-autoupdate : jangan update dirinya sendiri di dalam container
     command: tunnel --no-autoupdate --protocol http2 --edge-ip-version 4 --url http://app:80
+    dns:                                  # server DNS yang dipakai container ini buat nyari alamat server Cloudflare
+      - 1.1.1.1                           # (DNS Cloudflare + Google, jaga-jaga kalau DNS wifi kampus bermasalah)
+      - 8.8.8.8
+    networks:
+      - scholampia-net
     depends_on:
       - app
 
+  # ---------------------------------------------------------------------------
+  # cloudflared-domain = Cloudflare Tunnel versi TETAP (static domain, misal https://scholampia.namadomainmu.com).
+  # butuh: domain yang sudah ditambahkan ke akun Cloudflare + tunnel yang dibuat di dashboard Cloudflare Zero Trust.
+  # token tunnel dari dashboard ditaruh di file .env (TUNNEL_TOKEN). alamat tujuan (http://app:80) diatur di dashboard, bukan di sini.
+  # nyalakan dengan:  docker compose --profile domain up -d
+  # ---------------------------------------------------------------------------
+  cloudflared-domain:
+    image: cloudflare/cloudflared:latest
+    container_name: scholampia-tunnel-domain
+    profiles: ["domain"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --protocol http2 --edge-ip-version 4 run   # "run" = jalankan tunnel yang sudah dibuat di dashboard
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}     # "kunci" yang nyambungin container ini ke tunnel kamu di akun Cloudflare
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    networks:
+      - scholampia-net
+    depends_on:
+      - app
+
+# jaringan Docker buatan sendiri. di dalamnya ada DNS bawaan Docker: nama service (app, db, phpmyadmin) otomatis
+# jadi alamat container-nya, makanya PHP cukup nulis DB_HOST=db.
+networks:
+  scholampia-net:
+    name: scholampia-net
+
+# daftar "lemari" permanen yang dipakai di atas
 volumes:
-  db_data:                                # daftar "lemari" permanen yang dipakai di atas
+  db_data:                                # data MySQL
+  upload_data:                            # berkas hasil upload di fitur Cek Keaslian

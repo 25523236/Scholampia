@@ -4,11 +4,13 @@
 //  - 'biasa'    : kartu kecil di grid "Artikel edukasi terbaru"
 //  - 'unggulan' : kartu lebar di atas grid (artikel pilihan)
 // kalau artikel punya `sumberLain` (sumber tambahan), linknya muncul kecil di bawah kartu.
-// gambar sampul = gambar yang dipakai artikel aslinya di situs sumber (alamat lengkap https://... di edukasi.json).
-// kalau gambarnya kosong atau gagal dimuat (situs sumber lagi down / ngeblok), cover diganti kotak abu polos
-// bertuliskan nama situs sumbernya, jadi kartu nggak pernah kelihatan rusak.
+// gambar sampul diambil dari artikel aslinya. urutan yang dicoba:
+//  1. `gambar`     : salinan di folder aset kita sendiri (cepat dan nggak tergantung situs lain)
+//  2. `gambarLuar` : alamat gambar di situs sumber (cadangan kalau salinan lokal belum ditaruh)
+//  3. kotak abu polos bertuliskan nama situs sumbernya, jadi kartu nggak pernah kelihatan rusak
 import { computed, ref, watch } from 'vue'
 import { WARNA_ARTIKEL } from '../../config/label'
+import { assetUrl } from '../../utils/format'
 
 const props = defineProps({
   artikel: { type: Object, required: true },
@@ -17,10 +19,17 @@ const props = defineProps({
 
 const warna = computed(() => WARNA_ARTIKEL[props.artikel.kategori] ?? 'badge-blue')
 
-// true kalau gambar gagal dimuat; di-reset tiap artikelnya ganti
-const gambarGagal = ref(false)
-watch(() => props.artikel.url, () => (gambarGagal.value = false))
-const adaGambar = computed(() => !!props.artikel.gambar && !gambarGagal.value)
+// daftar gambar yang boleh dicoba, urut dari yang paling diutamakan
+const kandidat = computed(() => {
+  const daftar = []
+  if (props.artikel.gambar) daftar.push(assetUrl(props.artikel.gambar))
+  if (props.artikel.gambarLuar) daftar.push(props.artikel.gambarLuar)
+  return daftar
+})
+// nomor kandidat yang lagi dipakai; tiap gambar gagal dimuat, geser ke kandidat berikutnya
+const urutan = ref(0)
+watch(() => props.artikel.url, () => (urutan.value = 0))
+const srcAktif = computed(() => kandidat.value[urutan.value] ?? null)
 </script>
 
 <template>
@@ -30,13 +39,14 @@ const adaGambar = computed(() => !!props.artikel.gambar && !gambarGagal.value)
       <div class="kartu__cover">
         <!-- referrerpolicy no-referrer: sebagian situs nolak gambarnya dipakai di situs lain kalau tahu asal permintaannya -->
         <img
-          v-if="adaGambar"
-          :src="artikel.gambar"
+          v-if="srcAktif"
+          :key="srcAktif"
+          :src="srcAktif"
           :alt="''"
           loading="lazy"
           decoding="async"
           referrerpolicy="no-referrer"
-          @error="gambarGagal = true"
+          @error="urutan++"
         />
         <span v-else class="kartu__sumber" aria-hidden="true">{{ artikel.sumber }}</span>
       </div>
