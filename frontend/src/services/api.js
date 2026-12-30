@@ -22,17 +22,25 @@ function getBackendBase() {
   return API_URL || DEFAULT_API_BASE
 }
 
+// ambil satu alamat, kalau statusnya bukan 2xx dianggap gagal
+async function ambilDari(url, nama) {
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`Gagal memuat ${nama} (status ${res.status})`)
+  return res.json()
+}
+
 export function ambilJson(nama) {
   if (!cache.has(nama)) {
-    const janji = fetch(alamat(nama))
-      .then((res) => {
-        if (!res.ok) throw new Error(`Gagal memuat ${nama} (status ${res.status})`)
-        return res.json()
-      })
-      .catch((err) => {
-        cache.delete(nama)
-        throw err
-      })
+    const utama = alamat(nama)
+    const cadangan = `${import.meta.env.BASE_URL}data/${nama}.json`
+    const janji = ambilDari(utama, nama).catch((err) => {
+      // jangan disimpan di cache, biar nanti nyoba ke database lagi
+      cache.delete(nama)
+      if (utama === cadangan) throw err
+      // database lagi mati / volumenya kehapus -> pakai data bawaan dulu, jadi halaman nggak error
+      console.warn(`${err.message}, pakai data cadangan`)
+      return ambilDari(cadangan, nama)
+    })
     cache.set(nama, janji)
   }
   return cache.get(nama)
