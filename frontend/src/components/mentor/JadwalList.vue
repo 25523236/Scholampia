@@ -3,7 +3,7 @@
 // semua jam di sini WIB. link sesi (Zoom/Meet) cuma bisa dibuka user premium;
 // user biasa dapat ajakan berlangganan di bawah daftar.
 import { formatRentangJam } from '../../utils/format'
-import { LABEL_STATUS_SESI } from '../../config/label'
+import { LABEL_STATUS_SESI, DESKRIPSI_SESI } from '../../config/label'
 
 defineProps({
   jadwal: { type: Array, required: true },
@@ -17,6 +17,15 @@ const bisaGabung = (s) => ['tersedia', 'terjadwal'].includes(s.status) && s.taut
 </script>
 
 <template>
+  <details class="info">
+    <summary>Bagaimana jadwal bimbingan bekerja?</summary>
+    <p>Bimbingan tetap bisa diikuti sampai 60 hari setelah pendaftaran ditutup, supaya kamu terbantu menghadapi seleksi.</p>
+    <ul>
+      <li v-for="(penjelasan, jenis) in DESKRIPSI_SESI" :key="jenis"><strong>{{ jenis }}:</strong> {{ penjelasan }}.</li>
+    </ul>
+    <p>Status <strong>Tersedia</strong> berarti masih ada kursi, <strong>Kuota penuh</strong> berarti kursi habis, dan <strong>Selesai</strong> berarti jam sesi sudah lewat.</p>
+  </details>
+
   <p v-if="jadwal.length === 0" class="hint-text">Belum ada jadwal bimbingan untuk mentor ini.</p>
   <template v-else>
     <ul class="jadwal">
@@ -27,6 +36,7 @@ const bisaGabung = (s) => ['tersedia', 'terjadwal'].includes(s.status) && s.taut
             <span v-if="s.program" class="jadwal__program">{{ s.program.judul }}</span>
           </p>
           <p class="jadwal__topik">{{ s.topik }}</p>
+          <p v-if="DESKRIPSI_SESI[s.topik]" class="jadwal__kuota">{{ DESKRIPSI_SESI[s.topik] }}</p>
           <p v-if="s.kuota" class="jadwal__kuota">Terisi {{ s.terisi }} dari {{ s.kuota }} kursi</p>
         </div>
         <div class="jadwal__aksi">
@@ -50,6 +60,8 @@ const bisaGabung = (s) => ['tersedia', 'terjadwal'].includes(s.status) && s.taut
 </template>
 
 <style scoped>
+.info { margin-bottom: var(--space-3); color: var(--c-muted); font-size: 0.85rem; }
+.info summary { cursor: pointer; font-weight: 600; }
 .jadwal { margin: 0; padding: 0; list-style: none; }
 .jadwal__baris { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--c-border); }
 .jadwal__atas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }

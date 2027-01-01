@@ -42,7 +42,7 @@
    {
     "id": 0,
     "programId": 1,
-    "topik": "Panduan pendaftaran",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2026-12-14 19:00:00",
     "selesai": "20:30",
     "kuota": 15,
@@ -53,23 +53,12 @@
    {
     "id": 1,
     "programId": 1,
-    "topik": "Sesi bimbingan",
+    "topik": "Review Berkas",
     "waktu": "2027-01-13 19:30:00",
     "selesai": "21:00",
     "kuota": 20,
     "terisi": 7,
     "tautan": "https://meet.example.com/scholampia/nadia-lpdp-sesi2",
-    "status": "tersedia"
-   },
-   {
-    "id": 2,
-    "programId": 17,
-    "topik": "Overview program",
-    "waktu": "2027-01-20 19:00:00",
-    "selesai": "20:00",
-    "kuota": 15,
-    "terisi": 7,
-    "tautan": "https://meet.example.com/scholampia/nadia-chevening-sesi1",
     "status": "tersedia"
    }
   ]
@@ -115,37 +104,15 @@
   ],
   "jadwal": [
    {
-    "id": 0,
-    "programId": 9,
-    "topik": "Tahapan dan timeline seleksi",
-    "waktu": "2026-12-21 20:00:00",
-    "selesai": "21:00",
-    "kuota": 15,
-    "terisi": 11,
-    "tautan": "https://meet.example.com/scholampia/fajar-djarum-sesi1",
-    "status": "selesai"
-   },
-   {
     "id": 1,
     "programId": 24,
-    "topik": "Sesi bimbingan",
+    "topik": "Review Berkas",
     "waktu": "2027-01-12 19:00:00",
     "selesai": "20:30",
     "kuota": 12,
     "terisi": 12,
     "tautan": "https://meet.example.com/scholampia/fajar-gemastik-sesi1",
     "status": "penuh"
-   },
-   {
-    "id": 2,
-    "programId": 9,
-    "topik": "Q&A",
-    "waktu": "2027-01-25 20:00:00",
-    "selesai": "21:00",
-    "kuota": 15,
-    "terisi": 4,
-    "tautan": "https://meet.example.com/scholampia/fajar-djarum-sesi2",
-    "status": "tersedia"
    }
   ]
  },
@@ -188,41 +155,7 @@
     "peran": "pemenang"
    }
   ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 37,
-    "topik": "Overview program",
-    "waktu": "2026-12-28 16:00:00",
-    "selesai": "17:30",
-    "kuota": 20,
-    "terisi": 12,
-    "tautan": "https://meet.example.com/scholampia/salsabila-nudc-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 38,
-    "topik": "Sesi bimbingan",
-    "waktu": "2027-01-14 16:30:00",
-    "selesai": "18:00",
-    "kuota": 10,
-    "terisi": 4,
-    "tautan": "https://meet.example.com/scholampia/salsabila-kdmi-sesi1",
-    "status": "tersedia"
-   },
-   {
-    "id": 2,
-    "programId": 37,
-    "topik": "Q&A",
-    "waktu": "2027-01-27 16:00:00",
-    "selesai": "17:00",
-    "kuota": 20,
-    "terisi": 3,
-    "tautan": "https://meet.example.com/scholampia/salsabila-nudc-sesi2",
-    "status": "dibatalkan"
-   }
-  ]
+  "jadwal": []
  },
  {
   "id": 4,
@@ -263,41 +196,7 @@
     "peran": "penerima"
    }
   ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 16,
-    "topik": "Panduan pendaftaran",
-    "waktu": "2026-12-24 19:30:00",
-    "selesai": "21:00",
-    "kuota": 15,
-    "terisi": 11,
-    "tautan": "https://meet.example.com/scholampia/rizky-iisma-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 11,
-    "topik": "Overview program",
-    "waktu": "2027-01-16 19:30:00",
-    "selesai": "20:30",
-    "kuota": 15,
-    "terisi": 4,
-    "tautan": "https://meet.example.com/scholampia/rizky-bi-sesi1",
-    "status": "tersedia"
-   },
-   {
-    "id": 2,
-    "programId": 16,
-    "topik": "Sesi bimbingan",
-    "waktu": "2027-01-30 19:30:00",
-    "selesai": "21:00",
-    "kuota": 12,
-    "terisi": 4,
-    "tautan": "https://meet.example.com/scholampia/rizky-iisma-sesi2",
-    "status": "tersedia"
-   }
-  ]
+  "jadwal": []
  },
  {
   "id": 5,
@@ -328,41 +227,7 @@
     "peran": "pemenang"
    }
   ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 29,
-    "topik": "Overview program",
-    "waktu": "2026-12-12 15:30:00",
-    "selesai": "16:30",
-    "kuota": 20,
-    "terisi": 15,
-    "tautan": "https://meet.example.com/scholampia/dewi-osn-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 29,
-    "topik": "Sesi bimbingan",
-    "waktu": "2027-01-15 15:30:00",
-    "selesai": "17:00",
-    "kuota": 20,
-    "terisi": 20,
-    "tautan": "https://meet.example.com/scholampia/dewi-osn-sesi2",
-    "status": "penuh"
-   },
-   {
-    "id": 2,
-    "programId": 29,
-    "topik": "Penutup",
-    "waktu": "2027-02-02 15:30:00",
-    "selesai": "16:30",
-    "kuota": 20,
-    "terisi": 9,
-    "tautan": "https://meet.example.com/scholampia/dewi-osn-sesi3",
-    "status": "tersedia"
-   }
-  ]
+  "jadwal": []
  },
  {
   "id": 6,
@@ -397,7 +262,7 @@
    {
     "id": 0,
     "programId": 25,
-    "topik": "Panduan pendaftaran",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2026-12-17 18:30:00",
     "selesai": "20:00",
     "kuota": 15,
@@ -408,7 +273,7 @@
    {
     "id": 1,
     "programId": 25,
-    "topik": "Sesi bimbingan",
+    "topik": "Review Berkas",
     "waktu": "2027-01-17 18:30:00",
     "selesai": "20:00",
     "kuota": 15,
@@ -419,7 +284,7 @@
    {
     "id": 2,
     "programId": 25,
-    "topik": "Q&A",
+    "topik": "Tanya Jawab",
     "waktu": "2027-02-01 18:30:00",
     "selesai": "19:30",
     "kuota": 15,
@@ -458,41 +323,7 @@
     "peran": "penerima"
    }
   ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 2,
-    "topik": "Overview program",
-    "waktu": "2026-12-09 19:00:00",
-    "selesai": "20:00",
-    "kuota": 15,
-    "terisi": 11,
-    "tautan": "https://meet.example.com/scholampia/kevin-unggulan-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 2,
-    "topik": "Panduan pendaftaran",
-    "waktu": "2027-01-18 19:00:00",
-    "selesai": "20:30",
-    "kuota": 15,
-    "terisi": 7,
-    "tautan": "https://meet.example.com/scholampia/kevin-unggulan-sesi2",
-    "status": "tersedia"
-   },
-   {
-    "id": 2,
-    "programId": 2,
-    "topik": "Sesi bimbingan",
-    "waktu": "2027-02-04 19:00:00",
-    "selesai": "20:30",
-    "kuota": 15,
-    "terisi": 8,
-    "tautan": "https://meet.example.com/scholampia/kevin-unggulan-sesi3",
-    "status": "tersedia"
-   }
-  ]
+  "jadwal": []
  },
  {
   "id": 9,
@@ -523,30 +354,7 @@
     "peran": "penerima"
    }
   ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 19,
-    "topik": "Tahapan dan timeline seleksi",
-    "waktu": "2027-01-05 17:00:00",
-    "selesai": "18:00",
-    "kuota": 15,
-    "terisi": 11,
-    "tautan": "https://meet.example.com/scholampia/ayu-mext-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 19,
-    "topik": "Sesi bimbingan",
-    "waktu": "2027-01-21 17:00:00",
-    "selesai": "18:30",
-    "kuota": 15,
-    "terisi": 7,
-    "tautan": "https://meet.example.com/scholampia/ayu-mext-sesi2",
-    "status": "tersedia"
-   }
-  ]
+  "jadwal": []
  },
  {
   "id": 10,
@@ -591,29 +399,18 @@
    {
     "id": 0,
     "programId": 26,
-    "topik": "Tahapan dan timeline seleksi",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2027-01-01 13:00:00",
     "selesai": "14:00",
     "kuota": 20,
     "terisi": 12,
     "tautan": "https://meet.example.com/scholampia/tari-arkavidia-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 41,
-    "topik": "Sesi bimbingan",
-    "waktu": "2027-01-11 15:00:00",
-    "selesai": "16:30",
-    "kuota": 15,
-    "terisi": 8,
-    "tautan": "https://meet.example.com/scholampia/tari-compfest-sesi1",
     "status": "tersedia"
    },
    {
     "id": 2,
     "programId": 26,
-    "topik": "Q&A",
+    "topik": "Tanya Jawab",
     "waktu": "2027-01-23 13:00:00",
     "selesai": "14:00",
     "kuota": 20,
@@ -656,18 +453,18 @@
    {
     "id": 0,
     "programId": 5,
-    "topik": "Panduan pendaftaran",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2027-01-07 19:00:00",
     "selesai": "20:00",
     "kuota": 20,
     "terisi": 16,
     "tautan": "https://meet.example.com/scholampia/daffa-utg1tel-sesi1",
-    "status": "selesai"
+    "status": "tersedia"
    },
    {
     "id": 1,
     "programId": 5,
-    "topik": "Sesi bimbingan",
+    "topik": "Review Berkas",
     "waktu": "2027-01-22 19:00:00",
     "selesai": "20:30",
     "kuota": 20,
@@ -710,7 +507,7 @@
    {
     "id": 0,
     "programId": 6,
-    "topik": "Overview program",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2026-12-16 14:00:00",
     "selesai": "15:00",
     "kuota": 15,
@@ -721,7 +518,7 @@
    {
     "id": 1,
     "programId": 6,
-    "topik": "Panduan pendaftaran",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2026-12-20 14:00:00",
     "selesai": "15:00",
     "kuota": 15,
@@ -760,30 +557,7 @@
     "peran": "lembaga"
    }
   ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 3,
-    "topik": "Overview program",
-    "waktu": "2026-12-30 15:00:00",
-    "selesai": "16:00",
-    "kuota": 15,
-    "terisi": 11,
-    "tautan": "https://meet.example.com/scholampia/fikri-hafizah-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 3,
-    "topik": "Q&A",
-    "waktu": "2027-01-24 15:00:00",
-    "selesai": "16:00",
-    "kuota": 15,
-    "terisi": 8,
-    "tautan": "https://meet.example.com/scholampia/fikri-hafizah-sesi2",
-    "status": "tersedia"
-   }
-  ]
+  "jadwal": []
  },
  {
   "id": 14,
@@ -814,30 +588,7 @@
     "peran": "penerima"
    }
   ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 4,
-    "topik": "Panduan pendaftaran",
-    "waktu": "2026-12-26 15:30:00",
-    "selesai": "16:30",
-    "kuota": 15,
-    "terisi": 12,
-    "tautan": "https://meet.example.com/scholampia/naufal-santriuii-sesi1",
-    "status": "selesai"
-   },
-   {
-    "id": 1,
-    "programId": 4,
-    "topik": "Sesi bimbingan",
-    "waktu": "2027-01-26 15:30:00",
-    "selesai": "17:00",
-    "kuota": 15,
-    "terisi": 4,
-    "tautan": "https://meet.example.com/scholampia/naufal-santriuii-sesi2",
-    "status": "tersedia"
-   }
-  ]
+  "jadwal": []
  },
  {
   "id": 15,
@@ -872,18 +623,18 @@
    {
     "id": 0,
     "programId": 27,
-    "topik": "Sesi bimbingan",
+    "topik": "Persiapan Seleksi",
     "waktu": "2027-01-08 19:30:00",
     "selesai": "21:00",
     "kuota": 15,
     "terisi": 9,
     "tautan": "https://meet.example.com/scholampia/alya-pilmapres-sesi1",
-    "status": "selesai"
+    "status": "tersedia"
    },
    {
     "id": 1,
     "programId": 27,
-    "topik": "Penutup",
+    "topik": "Persiapan Seleksi",
     "waktu": "2027-01-28 19:30:00",
     "selesai": "20:30",
     "kuota": 15,
@@ -926,7 +677,7 @@
    {
     "id": 0,
     "programId": 28,
-    "topik": "Overview program",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2026-12-16 10:00:00",
     "selesai": "11:00",
     "kuota": 15,
@@ -937,7 +688,7 @@
    {
     "id": 1,
     "programId": 28,
-    "topik": "Panduan pendaftaran",
+    "topik": "Panduan Pendaftaran",
     "waktu": "2026-12-23 10:00:00",
     "selesai": "11:30",
     "kuota": 15,

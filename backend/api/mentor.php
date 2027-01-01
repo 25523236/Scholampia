@@ -3,12 +3,27 @@
 // (bentuknya sama dengan public/data/mentor.json). jam jadwal = WIB.
 require_once __DIR__ . '/_bantu.php';
 
+// status sesi dihitung dari jam (WIB) dan sisa kursi, cuma 'dibatalkan' yang diisi manual
+function statusSesi(array $j): string
+{
+    if ($j['status'] === 'dibatalkan') return 'dibatalkan';
+    $zona = new DateTimeZone('Asia/Jakarta');
+    $akhir = new DateTime(substr($j['mulai'], 0, 10) . ' ' . $j['selesai'], $zona);
+    if ($akhir < new DateTime('now', $zona)) return 'selesai';
+    return ($j['kuota'] > 0 && $j['terisi'] >= $j['kuota']) ? 'penuh' : 'tersedia';
+}
+
 jalankan(function () {
     $db = koneksi();
     $mentor = $db->query('SELECT * FROM mentor ORDER BY id_mentor')->fetchAll();
     $riwayat = kelompok($db->query('SELECT * FROM mentor_riwayat ORDER BY tahun')->fetchAll(), 'id_mentor');
     $bimbingan = kelompok($db->query('SELECT * FROM mentor_program ORDER BY id_program')->fetchAll(), 'id_mentor');
-    $jadwal = kelompok($db->query('SELECT * FROM jadwal_sesi ORDER BY mulai')->fetchAll(), 'id_mentor');
+    // sesi cuma tampil sampai 60 hari setelah pendaftaran programnya ditutup
+    $jadwal = kelompok($db->query(
+        'SELECT j.* FROM jadwal_sesi j JOIN program p ON p.id_program = j.id_program
+         WHERE p.tanggal_tutup IS NULL OR DATEDIFF(j.mulai, p.tanggal_tutup) <= 60
+         ORDER BY j.mulai'
+    )->fetchAll(), 'id_mentor');
 
     return array_map(function ($m) use ($riwayat, $bimbingan, $jadwal) {
         $k = $m['id_mentor'];
@@ -33,7 +48,7 @@ jalankan(function () {
                 'kuota' => (int) $j['kuota'],
                 'terisi' => (int) $j['terisi'],
                 'tautan' => $j['tautan'],
-                'status' => $j['status'],
+                'status' => statusSesi($j),
             ], $jadwal[$k] ?? []),
         ];
     }, $mentor);
