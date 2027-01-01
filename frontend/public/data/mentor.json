@@ -495,60 +495,6 @@
   ]
  },
  {
-  "id": 8,
-  "nama": "Laras Kusuma",
-  "jenis": "lembaga_resmi",
-  "email": null,
-  "kontak": null,
-  "website": null,
-  "sosmed": null,
-  "foto": "assets/img/mentor/mentor-laras.png",
-  "kampus": "Yayasan Cahaya Nusantara (lembaga FIKTIF) — Koordinator Program",
-  "bio": "Koordinator program di Yayasan Cahaya Nusantara, lembaga fiktif yang dibuat khusus untuk simulasi Scholampia. Menjelaskan alur seleksi dari sisi penyelenggara.",
-  "riwayat": "Koordinator program di Yayasan Cahaya Nusantara, lembaga fiktif yang dibuat khusus untuk simulasi Scholampia. Menjelaskan alur seleksi dari sisi penyelenggara.",
-  "riwayatList": [
-   {
-    "tahun": null,
-    "nama": "DATA DUMMY — simulasi koordinator program beasiswa yayasan fiktif",
-    "hasil": null,
-    "tingkat": null
-   }
-  ],
-  "statusVerifikasi": "terverifikasi",
-  "fiktif": true,
-  "keahlian": "Pengelolaan program beasiswa yayasan, seleksi berkas, dan pendampingan penerima",
-  "bimbingan": [
-   {
-    "programId": 21,
-    "peran": "lembaga"
-   }
-  ],
-  "jadwal": [
-   {
-    "id": 0,
-    "programId": 21,
-    "topik": "Overview program",
-    "waktu": "2027-01-19 10:00:00",
-    "selesai": "11:00",
-    "kuota": 10,
-    "terisi": 2,
-    "tautan": "https://meet.example.com/scholampia/laras-cahaya-sesi1",
-    "status": "tersedia"
-   },
-   {
-    "id": 1,
-    "programId": 21,
-    "topik": "Q&A",
-    "waktu": "2027-02-06 10:00:00",
-    "selesai": "11:00",
-    "kuota": 10,
-    "terisi": 3,
-    "tautan": "https://meet.example.com/scholampia/laras-cahaya-sesi2",
-    "status": "tersedia"
-   }
-  ]
- },
- {
   "id": 9,
   "nama": "Ayu Lestari",
   "jenis": "alumni_pemenang",

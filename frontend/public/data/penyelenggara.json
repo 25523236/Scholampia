@@ -408,23 +408,6 @@
   "jadwal": []
  },
  {
-  "id": 25,
-  "nama": "Yayasan Cahaya Nusantara",
-  "jenis": "lembaga_resmi",
-  "email": "info@cahayanusantara.example.com",
-  "kontak": null,
-  "website": "https://cahayanusantara.example.com",
-  "sosmed": null,
-  "foto": "assets/img/logo/logo-yayasan-cahaya-nusantara.png",
-  "riwayat": "Yayasan fiktif untuk simulasi Scholampia. Tidak ada kaitannya dengan lembaga nyata mana pun.",
-  "alamat": null,
-  "statusVerifikasi": "terverifikasi",
-  "fiktif": true,
-  "keahlian": null,
-  "bimbingan": [],
-  "jadwal": []
- },
- {
   "id": 26,
   "nama": "Komunitas Pelajar Emas Nusantara",
   "jenis": "lembaga_resmi",
