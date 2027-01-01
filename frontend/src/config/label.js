@@ -72,6 +72,14 @@ export const LABEL_STATUS_SESI = {
   dibatalkan: 'Dibatalkan',
 }
 
+// penjelasan singkat tiap jenis sesi (kuncinya sama dengan kolom topik di jadwal_sesi)
+export const DESKRIPSI_SESI = {
+  'Panduan Pendaftaran': 'Alur, syarat, dan jadwal seleksi',
+  'Review Berkas': 'Cek esai, CV, proposal, atau portofolio',
+  'Persiapan Seleksi': 'Latihan tes, wawancara, atau presentasi',
+  'Tanya Jawab': 'Bahas kendala masing-masing peserta',
+}
+
 // warna badge kategori artikel edukasi
 export const FORMAT_PROGRAM = { dalam_negeri: 'Dalam negeri', luar_negeri: 'Luar negeri', online: 'Online', campuran: 'Campuran' }
 
